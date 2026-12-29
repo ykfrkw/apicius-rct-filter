@@ -1,0 +1,27 @@
+dataset,labels,method,indexed,sensitivity_percent,sensitivity_percent_ci_low,sensitivity_percent_ci_high,specificity_percent,specificity_percent_ci_low,specificity_percent_ci_high,rct_reports_missed,rct_reports,retained,records
+StudyTypeTeller,155 confirmed changes applied,PubMed RCT tag,2543,97.16,92.93,98.89,98.59,98.03,98.99,4,141,171,2547
+StudyTypeTeller,155 confirmed changes applied,Cochrane balanced,2543,100.00,97.35,100.00,92.56,91.44,93.54,0,141,320,2547
+StudyTypeTeller,155 confirmed changes applied,Cochrane high-sensitivity filter,2543,100.00,97.35,100.00,72.82,71.00,74.56,0,141,795,2547
+StudyTypeTeller,155 confirmed changes applied,Jev (recommended),2543,100.00,97.35,100.00,96.59,95.79,97.25,0,141,223,2547
+Clinical Hedges,155 confirmed changes applied,PubMed RCT tag,926,95.09,92.62,96.77,97.19,95.34,98.32,21,428,421,926
+Clinical Hedges,155 confirmed changes applied,Cochrane balanced,926,98.13,96.36,99.05,90.36,87.45,92.65,8,428,468,926
+Clinical Hedges,155 confirmed changes applied,Cochrane high-sensitivity filter,926,98.60,96.98,99.36,76.31,72.38,79.83,6,428,540,926
+Clinical Hedges,155 confirmed changes applied,Jev (recommended),926,98.83,97.29,99.50,95.18,92.93,96.74,5,428,447,926
+Seven journals,155 confirmed changes applied,PubMed RCT tag,868,96.88,94.74,98.17,97.47,95.64,98.55,13,417,416,892
+Seven journals,155 confirmed changes applied,Cochrane balanced,868,99.52,98.27,99.87,83.37,79.75,86.45,2,417,494,892
+Seven journals,155 confirmed changes applied,Cochrane high-sensitivity filter,868,100.00,99.09,100.00,53.05,48.56,57.50,0,417,640,892
+Seven journals,155 confirmed changes applied,Jev (recommended),868,100.00,99.09,100.00,94.95,92.59,96.58,0,417,441,892
+CREAT random,155 confirmed changes applied,PubMed RCT tag,4226,71.99,68.12,75.56,94.23,93.51,94.88,156,557,657,4995
+CREAT random,155 confirmed changes applied,Cochrane balanced,4226,98.03,96.50,98.89,82.72,81.58,83.80,11,557,1313,4995
+CREAT random,155 confirmed changes applied,Jev (recommended),4226,99.10,97.92,99.62,90.96,90.09,91.77,5,557,953,4995
+CREAT cancer,155 confirmed changes applied,PubMed RCT tag,4024,75.00,69.00,80.17,97.26,96.72,97.71,57,228,287,4459
+CREAT cancer,155 confirmed changes applied,Cochrane balanced,4024,97.37,94.38,98.79,87.57,86.54,88.53,6,228,748,4459
+CREAT cancer,155 confirmed changes applied,Jev (recommended),4024,99.56,97.56,99.92,95.25,94.57,95.85,1,228,428,4459
+Thrombectomy,as distributed,PubMed RCT tag,2230,63.95,55.92,71.26,99.28,98.82,99.56,53,147,109,2230
+Thrombectomy,as distributed,Cochrane balanced,2230,97.96,94.17,99.30,87.61,86.13,88.96,3,147,402,2230
+Thrombectomy,as distributed,Cochrane high-sensitivity filter,2230,99.32,96.25,99.88,59.48,57.36,61.57,1,147,990,2230
+Thrombectomy,as distributed,Jev (recommended),2230,82.31,75.35,87.63,98.56,97.95,98.99,26,147,151,2230
+Thrombectomy,27 protocols relabeled,PubMed RCT tag,2230,77.50,69.24,84.05,99.24,98.77,99.53,27,120,109,2230
+Thrombectomy,27 protocols relabeled,Cochrane balanced,2230,97.50,92.91,99.15,86.49,84.97,87.89,3,120,402,2230
+Thrombectomy,27 protocols relabeled,Cochrane high-sensitivity filter,2230,99.17,95.43,99.85,58.72,56.61,60.80,1,120,990,2230
+Thrombectomy,27 protocols relabeled,Jev (recommended),2230,100.00,96.90,100.00,98.53,97.92,98.96,0,120,151,2230

@@ -1,0 +1,10 @@
+# The paper that reports the validation is in preparation. It will be added here.
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below. A paper is in preparation."
+type: software
+title: "APICIUS RCT Filter"
+version: 0.1.0
+license: Apache-2.0
+authors:
+  - family-names: Furukawa
+    given-names: Yuki

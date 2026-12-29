@@ -1,0 +1,5 @@
+records_analyzed,method,rct_kept,rct_missed,other_kept,other_removed,sensitivity_percent,sensitivity_percent_ci_low,sensitivity_percent_ci_high,specificity_percent,specificity_percent_ci_low,specificity_percent_ci_high,retained,difference_points,difference_ci_low,difference_ci_high,verdict
+Main analysis,Jev 0.12,121,26,30,2053,82.31,75.35,87.63,98.56,97.95,98.99,151,,,,
+Main analysis,Cochrane balanced,144,3,258,1825,97.96,94.17,99.30,87.61,86.13,88.96,402,-15.65,-22.97,-9.23,criterion not met
+Main analysis,Cochrane high-sensitivity,146,1,844,1239,99.32,96.25,99.88,59.48,57.36,61.57,990,-17.01,-24.09,-11.24,criterion not met
+Main analysis,Cochrane RCT Classifier,145,2,540,1543,98.64,95.18,99.63,74.08,72.15,75.91,685,-16.33,-23.53,-10.21,

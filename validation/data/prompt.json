@@ -1,0 +1,17 @@
+{
+  "models": ["jev-1.14.0", "jev-1.16.0"],
+  "state_fields": ["title", "abstract"],
+  "questions": {
+    "trial": {
+      "type": "noul",
+      "instructions": "Is this a report of a randomized trial in humans?",
+      "criteria": {
+        "true": "People, or groups of people, were allocated at random to the interventions or treatment periods compared, and the record reports that trial. Secondary analyses and follow-ups of one trial count.",
+        "false": "Allocation was not random or was quasi-random; the subjects were animals, cells or cadavers; or the record is a review or meta-analysis of trials, or a protocol without results."
+      }
+    }
+  },
+  "response_score_path": "answers.trial.noul",
+  "retain_if": "score >= cutoff",
+  "recommended_cutoff_for_1_16_0": 0.12
+}

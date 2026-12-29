@@ -1,0 +1,7 @@
+datasets,version,cutoff,sensitivity_percent,specificity_percent,rct_reports_missed,retained
+Five,1.14.0,0.12,99.55,92.07,8,2718
+Five,1.16.0,0.12,99.38,93.92,11,2492
+Five,1.16.0,0.07,99.66,92.36,6,2686
+Three external,1.14.0,0.12,99.83,91.00,2,2023
+Three external,1.16.0,0.12,99.50,93.15,6,1822
+Three external,1.16.0,0.07,99.75,91.36,3,1989

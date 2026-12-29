@@ -1,0 +1,15 @@
+# Purpose: Keep local build and test artifacts out of version control.
+# Inputs: Generated file paths.
+# Outputs: Ignore rules.
+# Depends: Git.
+.venv/
+.uv-cache/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+dist/
+original_sources/
+reference_local.csv
+Final_evaluation.xlsx
+*.zip
+local_input.jsonl

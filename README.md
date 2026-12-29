@@ -1,0 +1,159 @@
+<!--
+Purpose: Explain how to score references and prepare a screening file.
+Inputs: A local bibliography and a Jev API key.
+Outputs: Scores, screening files, methods and PRISMA counts.
+Depends: Python 3.12 or later and APICIUS RCT Filter.
+-->
+
+# APICIUS RCT Filter
+
+APICIUS RCT Filter scores how closely a title and abstract resemble a report of a
+randomized trial in humans. It groups records that share a DOI or PMID,
+checks for conflicting details, and keeps records without scores for manual
+review. You choose whether to apply a cutoff after scoring.
+
+A score is not a probability. The model can miss trial reports and give high
+scores to other publications. It does not assess full texts, eligibility for
+your review, or risk of bias. Check the records left out before relying on
+a cutoff. Notice checks may be incomplete and do not change scores.
+
+The filter looks for reports of trial results. Protocols without results and
+ongoing trials are meant to score low, so search for them separately, for
+example in trial registries.
+
+## Install
+
+Use Python 3.12 or later. Run these commands in a virtual environment.
+
+```sh
+git clone https://github.com/ykfrkw/apicius-rct-filter.git
+cd apicius-rct-filter
+python -m pip install .
+```
+
+Set `TYPESAFE_AI_API_KEY` in your shell environment using your own Jev key.
+Keep it out of command arguments, reference files, and shared folders.
+
+## Score a file
+
+```sh
+rct-filter score references.ris
+```
+
+Use RIS, NBIB, CSV, TSV, or a list of PMIDs or DOIs. For a small example,
+save these lines as `example.csv` and run `rct-filter score example.csv`.
+
+```csv
+title,abstract
+Study A,We randomly assigned participants to two treatment groups.
+Study B,We reviewed published studies.
+Study C,
+```
+
+By default the program looks up identifiers, estimates the cost of scoring
+the remaining records and asks for confirmation. Press Enter to decline.
+You pay the API provider for requests made with your key. The estimate
+uses half the serialized request length in characters, rounded up to a whole
+token, at $0.042 per million input tokens. Displayed estimates round up to
+cents. Actual usage and provider charges may differ.
+
+- `--no-lookup` skips PubMed and Crossref for a new list.
+- `--output results` chooses a folder. The default is beside the input, with
+  `-rct` appended to its stem.
+- `--max-usd 1.00` sets the cumulative limit for the folder. The default is
+  $1.00. Scoring will not start if the estimate exceeds the remaining limit.
+- `--yes` accepts the estimate without a prompt.
+- `--score-titles` also scores records without an abstract. A resumed folder
+  keeps this choice.
+
+By default records without an abstract are not sent, and all of them stay in
+the screening list. With `--score-titles` they are scored from the title alone
+and selected by the same cutoff; those without a title still stay in the list.
+
+The histogram runs from 0 to 1 in ten bins. Higher scores indicate a closer
+match. Inspect `all-scores.csv` or `all-scores.ris` for scores and hold
+reasons. `row-map.csv` links each readable input row to a unique record.
+The methods paragraph and settings are in `method-report.txt` and
+`method-report.json`.
+
+Press Ctrl+C to stop. Run the same command again to resume. Keep
+`state.json` and `checkpoints/` together. A resume uses the saved lookup
+results and completed scores. Use a new output folder if you change the
+input, want to repeat lookups or change lookup settings. Run only one
+command per folder at a time.
+
+A lost response can mean that the provider processed the request. Its
+estimated cost counts against the limit. Such records remain on hold unless
+you explicitly add `--retry-uncertain`, which can cause a second charge.
+
+## Choose records for screening
+
+```sh
+rct-filter split references-rct --all
+rct-filter split references-rct --cutoff 0.12 --complete-search yes
+```
+
+Use one command at a time. We recommend a cutoff of 0.12 for the model
+version and question built into this release. We had come to prefer it with an
+earlier model version and adopted it after seeing the validation results; the
+rule fixed before scoring gave 0.02. It does not guarantee that no trial is missed. You can
+choose another number from 0 to 1 or keep all records. Splitting uses saved scores offline
+and replaces the selection files and method report. After resuming scoring,
+run the split again to update the selection.
+
+Import `for-screening.ris` or `for-screening.csv` into your screening tool.
+These files include all held records and every score at or above the cutoff.
+The other RIS and CSV files contain the scored records retained
+(`at-or-above`), the lower scores (`left-out`), and the unscored records
+(`held`). With `--all`, every scored record is retained.
+
+Use `prisma-counts.csv` or `prisma-counts.txt` for the flow diagram.
+Set `--complete-search yes` only when all search results were imported.
+Use `no` to leave the identified count unrecorded or `unknown` (the default)
+if unsure. Counts refer to records. Enter the actual number screened
+separately.
+
+## What leaves your computer
+
+Lookup sends PMIDs and DOIs to PubMed and DOIs to Crossref before the cost
+prompt. Scoring sends the title and full abstract of each eligible record, or
+the title alone with `--score-titles`, to Jev with the fixed question and model
+identifier, using your key for authentication. Author fields, affiliations and notes are not sent separately.
+Check that you may share the text. Local files contain the original references
+and abstracts in plain text. Protect the output folder.
+
+## Validation
+
+The paper pools six datasets (16,049 records). The main pooled analysis was added
+after the results were known: it counts 27 thrombectomy protocols, which their
+dataset labels as randomized trials, as other records. In the other five
+datasets, only 155 label changes confirmed by a clinician were applied; most
+labels were not reviewed. The planned analysis of
+the thrombectomy dataset with its original labels did not meet our criterion for
+being at least as good as either Cochrane filter. The criterion against the
+balanced filter was met only after all 27 protocols were relabeled, not with the
+26 found by title.
+
+[validation/](validation/README.md) holds our scores and the filter decisions,
+the clinician's decisions, and scripts that recalculate the results. It does not
+redistribute the labels of the source datasets.
+
+## Development
+
+With [uv](https://docs.astral.sh/uv/), run the tests and the lint check:
+
+```sh
+uv sync --frozen
+uv run pytest
+uv run ruff check .
+```
+
+## License and citation
+
+The code is available under the [Apache License 2.0](LICENSE). The license does
+not grant permission to use the name APICIUS. The data in `validation/data/`
+and the results and figures in `validation/` have their own terms, described in
+[validation/data/LICENSE.md](validation/data/LICENSE.md).
+
+The paper is in preparation. Until it is available, cite the software as
+described in [CITATION.cff](CITATION.cff).

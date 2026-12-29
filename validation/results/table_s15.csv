@@ -1,0 +1,9 @@
+records_analyzed,method,rct_kept,rct_missed,other_kept,other_removed,sensitivity_percent,sensitivity_percent_ci_low,sensitivity_percent_ci_high,specificity_percent,specificity_percent_ci_low,specificity_percent_ci_high,retained,difference_points,difference_ci_low,difference_ci_high,verdict
+Without the 26 RCT-labeled records with protocol wording in the title,Jev 0.12,120,1,30,2053,99.17,95.47,99.85,98.56,97.95,98.99,150,,,,
+Without the 26 RCT-labeled records with protocol wording in the title,Cochrane balanced,118,3,258,1825,97.52,92.96,99.15,87.61,86.13,88.96,376,1.65,-2.34,6.33,criterion not met
+Without the 26 RCT-labeled records with protocol wording in the title,Cochrane high-sensitivity,120,1,844,1239,99.17,95.47,99.85,59.48,57.36,61.57,964,0.00,-3.79,3.79,inconclusive
+Without the 26 RCT-labeled records with protocol wording in the title,Cochrane RCT Classifier,119,2,540,1543,98.35,94.17,99.55,74.08,72.15,75.91,659,0.83,-3.06,5.11,
+Without all 27 protocols,Jev 0.12,120,0,30,2053,100.00,96.90,100.00,98.56,97.95,98.99,150,,,,
+Without all 27 protocols,Cochrane balanced,117,3,258,1825,97.50,92.91,99.15,87.61,86.13,88.96,375,2.50,-0.68,7.09,at least as good
+Without all 27 protocols,Cochrane high-sensitivity,119,1,844,1239,99.17,95.43,99.85,59.48,57.36,61.57,963,0.83,-2.29,4.57,inconclusive
+Without all 27 protocols,Cochrane RCT Classifier,118,2,540,1543,98.33,94.13,99.54,74.08,72.15,75.91,658,1.67,-1.49,5.87,
