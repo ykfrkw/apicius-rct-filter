@@ -1,0 +1,21 @@
+file,datasets,method,cutoff,sensitivity_percent,sensitivity_percent_ci_low,sensitivity_percent_ci_high,specificity_percent,specificity_percent_ci_low,specificity_percent_ci_high,rct_reports_missed,retained,rct_reports,records
+six_datasets,Six,PubMed RCT tag,,85.39,83.72,86.91,96.84,96.53,97.11,276,2061,1889,16049
+six_datasets,Six,Cochrane balanced,,98.52,97.87,98.97,86.69,86.13,87.24,28,3745,1889,16049
+six_datasets,Six,Jev (recommended),0.12,99.42,98.96,99.67,94.60,94.21,94.96,11,2643,1889,16049
+six_datasets,Six,Jev (matched to balanced),0.31,98.52,97.87,98.97,95.99,95.65,96.30,28,2429,1889,16049
+six_datasets,Four,PubMed RCT tag,,94.29,92.77,95.51,98.62,98.27,98.89,63,1117,1104,6595
+six_datasets,Four,Cochrane balanced,,99.00,98.22,99.44,89.24,88.39,90.03,11,1684,1104,6595
+six_datasets,Four,Cochrane high-sensitivity filter,,99.46,98.82,99.75,66.00,64.74,67.24,6,2965,1104,6595
+six_datasets,Four,Jev (recommended),0.12,99.55,98.94,99.81,97.03,96.55,97.45,5,1262,1104,6595
+six_datasets,Four,Jev (matched to balanced),0.31,99.09,98.34,99.51,97.94,97.53,98.29,10,1207,1104,6595
+six_datasets,Four,Jev (matched to high-sensitivity filter),0.18,99.46,98.82,99.75,97.41,96.96,97.80,6,1240,1104,6595
+external_datasets,Four external,PubMed RCT tag,,80.98,78.78,83.01,96.45,96.09,96.77,251,1469,1320,12576
+external_datasets,Four external,Cochrane balanced,,98.48,97.67,99.02,85.28,84.61,85.92,20,2957,1320,12576
+external_datasets,Four external,Jev (recommended),0.12,99.55,99.01,99.79,94.15,93.70,94.56,6,1973,1320,12576
+external_datasets,Four external,Jev (matched to balanced),0.33,98.56,97.76,99.08,95.65,95.25,96.01,19,1791,1320,12576
+external_datasets,Two external,PubMed RCT tag,,92.90,90.40,94.78,98.92,98.44,99.25,38,525,535,3122
+external_datasets,Two external,Cochrane balanced,,99.44,98.36,99.81,85.93,84.54,87.22,3,896,535,3122
+external_datasets,Two external,Cochrane high-sensitivity filter,,100.00,99.29,100.00,57.67,55.76,59.56,0,1630,535,3122
+external_datasets,Two external,Jev (recommended),0.12,100.00,99.29,100.00,97.80,97.16,98.30,0,592,535,3122
+external_datasets,Two external,Jev (matched to balanced),0.85,99.44,98.36,99.81,99.27,98.86,99.53,3,551,535,3122
+external_datasets,Two external,Jev (matched to high-sensitivity filter),0.60,100.00,99.29,100.00,98.92,98.44,99.25,0,563,535,3122

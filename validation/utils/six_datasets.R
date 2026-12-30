@@ -80,8 +80,10 @@ build_accuracy_table <- function(records, groups) {
     })
     map(c(fixed, matched), \(method) {
       method_row(records, cohorts, method, tibble(datasets = group))
-    }) %>% bind_rows()
-  }) %>% bind_rows()
+    }) %>%
+      bind_rows()
+  }) %>%
+    bind_rows()
 }
 
 measure_area <- function(records) {
@@ -119,8 +121,10 @@ build_area_table <- function(records) {
         tibble(datasets = group, labels = labels),
         measure_area(labeled %>% filter(cohort %in% cohorts))
       )
-    }) %>% bind_rows()
-  }) %>% bind_rows()
+    }) %>%
+      bind_rows()
+  }) %>%
+    bind_rows()
 }
 
 pooled_settings <- function(cohorts) {
@@ -164,9 +168,12 @@ build_pooled_sensitivity_table <- function(records) {
           tibble(datasets = group, labels = labels, method = setting$name),
           describe_accuracy(labeling[[1]], cohorts, setting$keeps)
         )
-      }) %>% bind_rows()
-    }) %>% bind_rows()
-  }) %>% bind_rows()
+      }) %>%
+        bind_rows()
+    }) %>%
+      bind_rows()
+  }) %>%
+    bind_rows()
 }
 
 # Table S3: each dataset on its own, with corrected and original labels.
@@ -182,7 +189,10 @@ build_dataset_table <- function(records) {
           tibble(dataset = dataset_name, labels = labels, method = setting$name, indexed = indexed),
           describe_accuracy(in_dataset, dataset_name, setting$keeps)
         )
-      }) %>% bind_rows()
-    }) %>% bind_rows()
-  }) %>% bind_rows()
+      }) %>%
+        bind_rows()
+    }) %>%
+      bind_rows()
+  }) %>%
+    bind_rows()
 }

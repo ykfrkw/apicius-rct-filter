@@ -116,7 +116,8 @@ read_study_type_teller <- function(source_folder, records) {
 
 read_clinical_hedges <- function(source_folder) {
   groups <- jsonlite::fromJSON(
-    file.path(source_folder, "pubmed_expected.json"), simplifyVector = FALSE
+    file.path(source_folder, "pubmed_expected.json"),
+    simplifyVector = FALSE
   )
   reports <- list_flatten(list_flatten(unname(map(groups, unname))))
   tibble(

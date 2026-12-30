@@ -77,7 +77,8 @@ mark_methods <- function(records, keys) {
   shown <- SERIES %>% filter(method %in% keys)
   map2(shown$method, shown$name, function(key, name) {
     locate(records, METHODS[[key]]$keeps) %>% mutate(series = name)
-  }) %>% bind_rows()
+  }) %>%
+    bind_rows()
 }
 
 series_values <- function(column) set_names(SERIES[[column]], SERIES$name)

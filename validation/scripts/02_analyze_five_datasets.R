@@ -55,7 +55,8 @@ compare_versions <- function(records) {
   map(VERSION_GROUPS, function(group) {
     map(settings, \(setting) describe_version(records, group, setting[[1]], setting[[2]])) %>%
       bind_rows()
-  }) %>% bind_rows()
+  }) %>%
+    bind_rows()
 }
 
 analyze_five <- function() {

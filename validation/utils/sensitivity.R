@@ -96,8 +96,10 @@ analyze_five_datasets <- function(records) {
     map(five_dataset_methods(records, group, pooled_rates), function(setting) {
       tibble(datasets = group, method = setting$name, cutoff = setting$cutoff) %>%
         bind_cols(describe_accuracy(records, cohorts, setting$keeps))
-    }) %>% bind_rows()
-  }) %>% bind_rows()
+    }) %>%
+      bind_rows()
+  }) %>%
+    bind_rows()
 }
 
 analyze_references <- function(records) {
@@ -118,9 +120,12 @@ analyze_references <- function(records) {
         rates <- do.call(estimate, c(list(records, cohorts, method$keeps), options))
         analysis <- paste("Reference labels and averaging:", reference_name)
         new_row(group, analysis, method, !!!rate_cells(rates))
-      }) %>% bind_rows()
-    }) %>% bind_rows()
-  }) %>% bind_rows()
+      }) %>%
+        bind_rows()
+    }) %>%
+      bind_rows()
+  }) %>%
+    bind_rows()
 }
 
 analyze_missing_abstracts <- function(records) {
@@ -152,7 +157,8 @@ analyze_missing_abstracts <- function(records) {
       )
     }
     bind_rows(map(whole, describe, part = records), map(restricted, describe, part = with_abstract))
-  }) %>% bind_rows()
+  }) %>%
+    bind_rows()
 }
 
 analyze_weighted <- function(records) {
@@ -170,8 +176,10 @@ analyze_weighted <- function(records) {
         group, "Weighted by sampling weights", method, !!!rate_cells(rates),
         retained = as.character(counts[["retained"]])
       )
-    }) %>% bind_rows()
-  }) %>% bind_rows()
+    }) %>%
+      bind_rows()
+  }) %>%
+    bind_rows()
 }
 
 use_first_review_labels <- function(records) {
@@ -199,7 +207,8 @@ analyze_cautious_cutoff <- function(records) {
         "Development-rule cutoff, first review only", method
       )
     )
-  }) %>% bind_rows()
+  }) %>%
+    bind_rows()
 }
 
 analyze_without_hedges <- function(records) {
@@ -211,8 +220,10 @@ analyze_without_hedges <- function(records) {
     methods <- c(methods, list(new_method("Jev 0.12", RECOMMENDED_TEXT, JEV_RECOMMENDED)))
     map(methods, \(method) {
       full_rows(records, group, cohorts, "Without Clinical Hedges", method)
-    }) %>% bind_rows()
-  }) %>% bind_rows()
+    }) %>%
+      bind_rows()
+  }) %>%
+    bind_rows()
 }
 
 # The high-sensitivity filter followed by Jev, and the two CREAT datasets pooled.
@@ -240,7 +251,8 @@ analyze_filter_then_jev <- function(records) {
         bind_rows()
     })
     bind_rows(followed, bind_rows(creat))
-  }) %>% bind_rows()
+  }) %>%
+    bind_rows()
 }
 
 build_sensitivity_analyses <- function(records) {
