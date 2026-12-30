@@ -37,22 +37,27 @@ python scripts/reproduce_six_datasets.py reference_local.csv path/to/download.zi
 
 Both scripts also accept `Final_evaluation.xlsx` taken from the zip file. They
 check the SHA-256 of the file, read the labels and classifier decisions, apply the
-rule for protocols (supplement section S9) and write counts and rates only.
+rule for protocols (supplement section S3) and write counts and rates only.
 
 | In the paper | Output | Script |
 |---|---|---|
 | Table 1, Figure 1 | `results/six_datasets.csv`, `figures/figure1.png` | `reproduce_six_datasets.py` |
 | Table 2, Figure 2 | `results/external_datasets.csv`, `figures/figure2.png` | `reproduce_six_datasets.py` |
 | AUCs with 95% CIs (DeLong) | `results/auc.csv` | `reproduce_six_datasets.py` |
-| Table S3 | `results/original_labels_by_dataset.csv` | `reproduce_results.py` |
-| Table S4A | `results/pooled_sensitivity_analyses.csv` | `reproduce_six_datasets.py` |
-| Table S4B, except the AI-only rows | `results/sensitivity_analyses.csv` | `reproduce_results.py` |
-| Table S5 | `results/versions.csv` | `reproduce_results.py` |
-| Table S6 | `results/thrombectomy_planned.csv`, `results/thrombectomy_without_protocols.csv` | `reproduce_thrombectomy.py` |
-| Table S7 | `results/five_datasets.csv` | `reproduce_results.py` |
-| Table S8 | `results/by_dataset.csv` | `reproduce_six_datasets.py` |
-| Table S9, Figure S4 | `results/six_datasets_labels_as_distributed.csv`, `figures/figureS4.png` | `reproduce_six_datasets.py` |
-| Figures S1 and S3 | `figures/figureS1.*`, `figures/figureS3.*` (points in `results/roc_points.csv`) | `draw_figures.py` |
+| Table S3 | `results/by_dataset.csv` | `reproduce_six_datasets.py` |
+| Table S4, datasets with thrombectomy | `results/pooled_sensitivity_analyses.csv` | `reproduce_six_datasets.py` |
+| Table S4, datasets without thrombectomy | `results/sensitivity_analyses.csv` | `reproduce_results.py` |
+| Supplement S4, versions of Jev | `results/versions.csv` | `reproduce_results.py` |
+| Supplement S5 | `results/thrombectomy_planned.csv`, `results/thrombectomy_without_protocols.csv` | `reproduce_thrombectomy.py` |
+
+These further results are not in the paper:
+
+| Contents | Output | Script |
+|---|---|---|
+| Five datasets without thrombectomy | `results/five_datasets.csv`, `figures/figureS3.*` | `reproduce_results.py`, `draw_figures.py` |
+| Five datasets, original labels, with a cutoff of 0.02 | `results/original_labels_by_dataset.csv` | `reproduce_results.py` |
+| ROC curves of both Jev versions | `figures/figureS1.*` (points in `results/roc_points.csv`) | `draw_figures.py` |
+| Six datasets, thrombectomy labels as distributed | `results/six_datasets_labels_as_distributed.csv`, `figures/figureS4.png` | `reproduce_six_datasets.py` |
 
 ## Data files
 
@@ -200,7 +205,26 @@ rests on our own records, which cannot be checked from here.
   dataset was scored. AI assistants had by then seen the numbers of labels and
   example titles, some with labels, but no Jev score or filter decision.
 - Departures from the protocol of the later dataset search are listed in
-  supplement section S8.
+  supplement section S2.
+
+## Questions compared during development
+
+The final question is in `data/prompt.json`. Before it, we compared these with
+Jev 1.14.0. The "three questions" version used the lowest of three scores.
+
+| Question | Instruction | True criterion | False criterion |
+|---|---|---|---|
+| Short | Does this record report the results of a randomized controlled trial? | None | None |
+| With definition | Does this record report the results of a randomized controlled trial? | Reports results of a trial in which people, or groups of people, were allocated at random. Includes cluster and crossover trials, and follow-up reports or secondary analyses that compare the randomized groups. | Not randomized, quasi-randomized (for example by alternation or date), a review or meta-analysis, or a protocol without results. |
+| Allocation | Does this record report results comparing groups or treatment periods to which people were randomly allocated? | Allocation at random is stated or strongly implied. Clusters and crossover periods count. | Allocation was not random, was quasi-random, or no results are reported. |
+| Three questions, 1 | As the allocation question | As the allocation question | As the allocation question |
+| Three questions, 2 | Were the subjects of this study living people? | The study enrolled or analysed living people. | The subjects were animals, cells, tissues or cadavers. |
+| Three questions, 3 | Does this record report an individual study, rather than a review of several studies? | It reports the results of one study, including secondary analyses and follow-ups. | It is a narrative review, systematic review, meta-analysis, guideline, commentary or protocol. |
+
+In a later exploratory run, we also sent the PubMed publication types to Jev
+1.16.0 for the 13,819 records of the five datasets. At 0.12 this did not improve
+the results: 13 rather than 11 RCT reports were missed, and 2,497 rather than
+2,492 records retained.
 
 ## Records without an abstract
 

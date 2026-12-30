@@ -1,4 +1,4 @@
-"""Purpose: Recalculate Tables 1, 2, S4A, S8 and S9, Figures 1, 2 and S4 and the AUCs of the paper.
+"""Purpose: Recalculate Tables 1, 2, S3 and S4 (pooled datasets), Figures 1 and 2 and the AUCs of the paper.
 Inputs:  1 = reference_local.csv, made by reconstruct_reference.py; 2 = the thrombectomy dataset, your own download
          (zip file or Final_evaluation.xlsx); ../data/{scores,thrombectomy_rows,label_changes}.csv.
 Outputs: ../results/{six_datasets,external_datasets,pooled_sensitivity_analyses,auc,by_dataset,
@@ -71,12 +71,16 @@ def table(rows, groups):
             yield [group, MATCHED[key], f"{cutoff / 100:.2f}", *accuracy_with_intervals(rows, cohorts, keeps_by_score("1.16", cutoff))]
 
 
+def with_original_labels(rows):
+    return [{**r, "corrected_rct": r["distributed_rct" if r["cohort"] == THROMBECTOMY else "original_rct"]} for r in rows]
+
+
 def areas(rows):
     """AUC with corrected labels, with thrombectomy as distributed, and with every original label."""
     labelings = {
         "corrected": rows,
         "thrombectomy as distributed": [{**r, "corrected_rct": r["distributed_rct"]} if r["cohort"] == THROMBECTOMY else r for r in rows],
-        "original": [{**r, "corrected_rct": r["distributed_rct" if r["cohort"] == THROMBECTOMY else "original_rct"]} for r in rows],
+        "original": with_original_labels(rows),
     }
     for labels, labeled_rows in labelings.items():
         for group, cohorts in AUC_GROUPS.items():
@@ -88,24 +92,28 @@ def areas(rows):
 
 
 def pooled_sensitivity(rows, has_abstract):
-    """Original labels, a cutoff of 0.02, records without an abstract, and Jev after the high-sensitivity filter."""
-    original = [{**r, "corrected_rct": r["distributed_rct" if r["cohort"] == THROMBECTOMY else "original_rct"]} for r in rows]
+    """Other labels, a cutoff of 0.02, records without an abstract, and Jev after the high-sensitivity filter."""
+    original = with_original_labels(rows)
+    distributed = [o if o["cohort"] == THROMBECTOMY else r for r, o in zip(rows, original, strict=True)]
     recommended, high = METHODS["jev"][1], METHODS["high"][1]
     for group, cohorts in {**GROUPS, "Four external": EXTERNAL_GROUPS["Four external"]}.items():
         settings = [("Jev 0.12", recommended), ("Jev 0.02", keeps_by_score("1.16", CAUTIOUS))]
         settings += [(METHODS[key][0], METHODS[key][1]) for key in comparators(cohorts)]
         always = ("Jev 0.12, no abstract: always retained", lambda r: not has_abstract[r["cohort"], r["pmid"]] or recommended(r))
         after_filter = [("High-sensitivity filter, then Jev 0.12", lambda r: high(r) and recommended(r))] if "high" in comparators(cohorts) else []
-        for labels, labeled_rows, methods in (("corrected", rows, [*settings, always, *after_filter]), ("original", original, settings)):
+        for labels, labeled_rows, methods in (
+            ("corrected", rows, [*settings, always, *after_filter]),
+            ("original", original, settings),
+            ("original in thrombectomy only", distributed, settings),
+        ):
             for name, keeps in methods:
                 yield [group, labels, name, *accuracy_with_intervals(labeled_rows, cohorts, keeps)]
 
 
-def by_dataset(relabeled, as_distributed, indexed):
-    """Each dataset on its own, with the PubMed RCT tag."""
-    parts = [(cohort, "155 confirmed changes applied", relabeled) for cohort in FIVE]
-    parts += [("Thrombectomy", "as distributed", as_distributed), ("Thrombectomy", "29 records relabeled", relabeled)]
-    for cohort, labels, rows in parts:
+def by_dataset(relabeled, indexed):
+    """Each dataset on its own, with corrected and original labels."""
+    labelings = (("corrected", relabeled), ("original", with_original_labels(relabeled)))
+    for cohort, (labels, rows) in ((cohort, labeling) for cohort in GROUPS["Six"] for labeling in labelings):
         is_creat = cohort.startswith("CREAT")
         for key in ("tag", "balanced", *([] if is_creat else ["high"]), "jev"):
             name, keeps = METHODS[key]
@@ -175,7 +183,7 @@ def main():
     has_abstract = {(r["dataset"], r["pmid"]): r["has_abstract"] == "1" for r in scored}
     write_csv("pooled_sensitivity_analyses.csv", ["datasets", "labels", "method", *ACCURACY_HEADER], pooled_sensitivity(relabeled, has_abstract))
     header = ["dataset", "labels", "method", "indexed", *ACCURACY_HEADER]
-    write_csv("by_dataset.csv", header, by_dataset(relabeled, as_distributed, indexed))
+    write_csv("by_dataset.csv", header, by_dataset(relabeled, indexed))
 
 if __name__ == "__main__":
     main()

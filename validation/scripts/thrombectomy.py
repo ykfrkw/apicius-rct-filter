@@ -14,7 +14,7 @@ from benchmark import DATA, THROMBECTOMY, read_csv, read_scores
 ZIP_SHA256 = "cb6a0e40ee2cf33832cc632a293469b0b4c45bb5a1eb3665040dec6de0e63a5f"
 WORKBOOK_SHA256 = "c737ebf87f5af5cf663ba8da1872decfbf35b67fc6e5b2790b3897eaa76dd3dc"
 WORKBOOK_NAME = "Final_evaluation.xlsx"
-# The rule of supplement section S9, applied to the records labeled as RCTs.
+# The rule of supplement section S3, applied to the records labeled as RCTs.
 PROTOCOL_TITLE = re.compile(r"\bprotocol|\brationale\b|\bdesign of\b|\band design\b", re.IGNORECASE)
 PROTOCOL_BY_ABSTRACT = "37740419"
 # Other RCT-labeled records that the author judged not to report one randomized trial or its secondary analysis.

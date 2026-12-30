@@ -1,4 +1,4 @@
-"""Purpose: Draw Figures S1 and S3 of the paper.
+"""Purpose: Draw ROC curves of the five datasets other than thrombectomy (not in the paper).
 Inputs:  ../results/roc_points.csv, made by reproduce_results.py.
 Outputs: ../figures/{figureS1,figureS3}.{png,svg}.
 Depends: Python 3.12, matplotlib. The font is Arial where it is installed."""
