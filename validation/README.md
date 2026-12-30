@@ -81,7 +81,7 @@ Figures use Arial where it is installed.
 | Table S4, datasets without thrombectomy | `results/sensitivity_analyses.csv` | `02_analyze_five_datasets.R` |
 | Supplement S4, matched cutoffs 0.31 and 0.25 without weights | `results/five_datasets.csv` | `02_analyze_five_datasets.R` |
 | Supplement S4, versions of Jev | `results/versions.csv` | `02_analyze_five_datasets.R` |
-| Supplement S5 | `results/thrombectomy_planned.csv`, `results/thrombectomy_without_protocols.csv` | `03_analyze_thrombectomy.R` |
+| Supplement S5 | `results/thrombectomy_planned.csv`, `results/thrombectomy_without_protocols.csv`, `results/thrombectomy_corrected_labels.csv` | `03_analyze_thrombectomy.R` |
 | Matched cutoffs of the six datasets and their subsets | `results/matched_cutoffs.csv` | `04_analyze_six_datasets.R` |
 | Results by MEDLINE indexing and abstract | `results/by_index_and_abstract.csv` | `04_analyze_six_datasets.R` |
 | Each dataset with its original labels | `results/original_labels_by_dataset.csv` | `04_analyze_six_datasets.R` |
@@ -255,6 +255,11 @@ step 2. It does not use the 3 changes to RCT. Against the balanced filter, Jev
 met the criterion with only the 27 protocols left out, but not with only the 26
 found by title, and the comparison was inconclusive with all 29 left out. The
 comparison with the high-sensitivity filter was inconclusive in all three.
+
+`thrombectomy_corrected_labels.csv` is also post hoc. It gives the same
+comparison with the final labels, including the Cochrane RCT Classifier, whose
+decisions come with the dataset. The rule of the planned analysis was fixed for
+the original labels, so this file gives no verdict.
 
 The repository does not reproduce the analysis of all 2,252 distributed rows. It
 needs our scores of the rows outside the main analysis, which would reveal their

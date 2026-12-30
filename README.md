@@ -147,6 +147,46 @@ Use `no` to leave the identified count unrecorded or `unknown` (the default)
 if unsure. Counts refer to records. Enter the actual number screened
 separately.
 
+## Report your use
+
+You can adapt this text for the Methods and Results of your review. Fill in the
+items in brackets and delete those that do not apply. For a protocol, use the
+future tense. Supplement S6 of the paper (in preparation) gives the same text.
+Until the paper is available, cite the software as described in
+[CITATION.cff](CITATION.cff). The `method-report.txt` and `prisma-counts.csv`
+files hold most of the details.
+
+The accuracy figures are for scoring records without an abstract from the title
+alone (`--score-titles`). If you retain all of these records, as the software
+does by default, use 99.89% and 90.72% instead.
+
+> **Methods (selection process).** We used the APICIUS RCT Filter [citation] for
+> the initial screening of the search results, to identify reports of randomized
+> trials. The filter sends the title and abstract of each record to an AI model,
+> Jev (TypeSafe AI, version jev-1.16.0), with one fixed question, and returns a
+> score from 0 to 1. We ran it on [date] with version [number] of the software
+> and retained records with a score of 0.12 or higher, the recommended cutoff
+> [or: another cutoff, with the reason]. We chose this filter because, in six
+> datasets (16,049 records), it had a sensitivity of 99.79% and a specificity of
+> 94.61% at this cutoff, with labels corrected by its developer [citation].
+> Records without an abstract were [all retained / scored from the title alone].
+> Records that could not be scored were screened by [the authors]. Records below
+> the cutoff were excluded without individual human screening. As a check, the
+> filter retained [number] of the [number] RCT reports that we already knew[, and
+> [initials] screened a random sample of [number] excluded records]. Because the
+> filter is designed to remove protocols without results, we searched for ongoing
+> and unpublished trials in [trial registries].
+>
+> **Results (study selection).** The searches identified [number] records. After
+> removal of [number] duplicates, the APICIUS RCT Filter excluded [number] records
+> and retained [number][, including [number] without an abstract and [number] that
+> could not be scored for other reasons]. We then screened the titles and
+> abstracts of the retained records. [Of the [number] excluded records that we
+> checked, [number] were RCT reports.]
+
+In the PRISMA 2020 flow diagram, report the excluded records as "Records marked
+as ineligible by automation tools".
+
 ## What leaves your computer
 
 Lookup sends PMIDs and DOIs to PubMed and DOIs to Crossref before the cost
@@ -171,6 +211,13 @@ did not meet our criterion for being at least as good as either Cochrane filter.
 In post hoc analyses that leave records out, the criterion against the balanced filter was met with only
 the 27 protocols left out, but not with only the 26 found by title, and the
 comparison was inconclusive with all 29 left out.
+
+That dataset also comes with the decisions of the Cochrane RCT Classifier. With
+the corrected labels (post hoc), the classifier missed 2 of 121 RCT reports, with
+a specificity of 73.16%; Jev at 0.12 missed none, with a specificity of 98.58%
+(difference in sensitivity, 1.65 points; 95% CI, -1.48 to 5.83). With the
+original labels, the classifier missed 2 of the 147 records labeled as RCTs and
+Jev missed 26; all 26 were protocols or design papers.
 
 [validation/](validation/README.md) holds our scores and the filter decisions,
 every label the author changed, and scripts that recalculate the results. The
