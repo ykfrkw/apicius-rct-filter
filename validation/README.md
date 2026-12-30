@@ -44,16 +44,25 @@ into `original_sources/`, checks that they are the versions used in the study,
 and rebuilds the reference labels on your computer (`reference_local.csv`). No
 model is called and nothing is charged. Stages 03 to 06 also accept
 `Final_evaluation.xlsx` taken from the zip file. They check the SHA-256 of the
-file, read the labels and classifier decisions, apply the rule for protocols
-(supplement section S3) and write counts and rates only. Each analysis stage
+file, read the labels and classifier decisions, apply the label changes of
+`data/label_changes.csv` and write counts and rates only. Each analysis stage
 writes the versions it used to `session_info.txt`.
 
-The tables of the paper can be checked against `results/` without any source
-data:
+`run_all.R` also stops if a regenerated `results/*.csv` differs from the file
+that was there before the run, so a run from a clean checkout checks that the
+committed results are the ones these scripts give.
+
+Counts in `results/` that were made independently of these scripts, and the
+differences of supplement S5, can be checked without any source data:
 
 ```sh
 Rscript -e 'testthat::test_dir("tests")'
 ```
+
+The tests need the `zip` program on your `PATH`.
+
+The revised text of the paper has not yet been compared with these results.
+`06_check_paper.R` prints the numbers for that comparison and says it is pending.
 
 The results in this directory were calculated with R 4.5.1, dplyr 1.2.1,
 ggplot2 4.0.3, readxl 1.4.5, pROC 1.19.0.1, patchwork 1.3.2 and ragg 1.5.0.
@@ -68,10 +77,13 @@ Figures use Arial where it is installed.
 | Table S3 | `results/by_dataset.csv` | `04_analyze_six_datasets.R` |
 | Table S4, datasets with thrombectomy | `results/pooled_sensitivity_analyses.csv` | `04_analyze_six_datasets.R` |
 | Table S4, datasets without thrombectomy | `results/sensitivity_analyses.csv` | `02_analyze_five_datasets.R` |
-| Supplement S4, matched cutoffs 0.30 and 0.18 without weights | `results/five_datasets.csv` | `02_analyze_five_datasets.R` |
+| Supplement S4, matched cutoffs 0.31 and 0.25 without weights | `results/five_datasets.csv` | `02_analyze_five_datasets.R` |
 | Supplement S4, versions of Jev | `results/versions.csv` | `02_analyze_five_datasets.R` |
 | Supplement S5 | `results/thrombectomy_planned.csv`, `results/thrombectomy_without_protocols.csv` | `03_analyze_thrombectomy.R` |
-| Numbers in the text of the main paper and supplement | printed on the console | `06_check_paper.R` |
+| Matched cutoffs of the six datasets and their subsets | `results/matched_cutoffs.csv` | `04_analyze_six_datasets.R` |
+| Results by MEDLINE indexing and abstract | `results/by_index_and_abstract.csv` | `04_analyze_six_datasets.R` |
+| Each dataset with its original labels | `results/original_labels_by_dataset.csv` | `04_analyze_six_datasets.R` |
+| Selected numbers in the text of the main paper and supplement | printed on the console | `06_check_paper.R` |
 
 `sensitivity_analyses.csv`, `five_datasets.csv`, `versions.csv` and `auc.csv`
 also hold rows that are not in the paper.
@@ -86,7 +98,8 @@ any result. Functions shared by the scripts are in `utils/`.
 - The numbers of records excluded from each dataset (Table S1).
 - The judgments of the six AI models: the 175 flagged records, the agreement
   columns of Table S2, the 157 unanimous changes, the 18 that the clinician
-  first declined and the 334 sampled records below 0.12 (supplement S3).
+  first declined and the 334 sampled records below 0.12 (supplement S3), and
+  their judgments on the thrombectomy records.
 - The split of the 120 CREAT records into 81 protocols or design papers and 39
   others.
 - The other questions compared during development, and the RobotSearch results
@@ -98,7 +111,7 @@ any result. Functions shared by the scripts are in `utils/`.
 | File in `data/` | Contents |
 |---|---|
 | `scores.csv` | One row for each of the 16,049 records |
-| `label_changes.csv` | Every label the author changed (184) |
+| `label_changes.csv` | Every label the author changed (196) |
 | `open_license_abstracts.csv` | The 2,405 abstracts that carry a CC BY or CC0 license |
 | `audit_weights.csv` | Sampling weights of the 733 reassessed records, used only for the weighted results |
 | `thrombectomy_rows.csv` | Row number of each thrombectomy record in the distributor's file |
@@ -122,7 +135,7 @@ Columns of `label_changes.csv`:
 |---|---|
 | `dataset`, `pmid`, `doi` | The record |
 | `label_before`, `label_after` | `RCT` or `non-RCT` |
-| `when` | `first review`, `second look` or `after the results` |
+| `when` | `first review`, `second look` or `review of missed records` |
 | `reason` | Why the label was changed |
 
 `open_license_abstracts.csv` gives title, authors, journal, year, abstract,
@@ -154,10 +167,17 @@ wording of the question.
 
 ## Label changes
 
-### Five datasets: 155 changes
+The final labels differ from the original labels in 196 records: 168 from RCT to
+non-RCT and 28 from non-RCT to RCT. All of this was done after results had been
+seen. `label_changes.csv` alone sets the changed labels in all six datasets.
 
-Six AI models agreed on 157 label changes. One clinician, the author, reviewed
-them twice.
+### Step 1: six AI models, then the author
+
+Six AI models judged records of all six datasets, and one clinician, the author,
+judged the changes they proposed. This step changed 185 labels.
+
+In the five datasets the six models agreed on 157 changes, which the author
+reviewed twice.
 
 1. The first review was blinded to the original labels, the scores, the filter
    decisions and the AI judgments. It confirmed 139 changes and declined 18.
@@ -170,27 +190,42 @@ them twice.
 The second look therefore changed 16 labels: 7 from RCT to non-RCT and 9 from
 non-RCT to RCT. This favored Jev. All 7 were records that Jev had missed at 0.12,
 so its missed reports fell from 18 to 11; those of the balanced filter fell from
-28 to 27. The two proposals that were not applied are PMID 23503652 and
-PMID 26568850 (both CREAT cancer).
+28 to 27. The two proposals that were not applied then are PMID 23503652 and
+PMID 26568850 (both CREAT cancer). PMID 26568850 was changed later, in step 2.
 
-### Thrombectomy: 29 changes
+The thrombectomy dataset went through the same check later. The six models judged
+all 147 records labeled RCT and 320 of the others: all 15 retained by both Jev at
+0.12 and the balanced filter, all 15 retained by Jev only, 90 of 243 retained by
+the balanced filter only and 200 of 1,810 retained by neither (seed 20261230).
+The author judged the 31 records on which all six disagreed with the label,
+blinded to the label, the score, the filter decision and the votes. The author
+confirmed 27 changes to non-RCT (all protocols) and 3 to RCT (PMID 38165676,
+38511330 and 39758043), and declined 1 (PMID 35428739). These 30 changes are
+marked `first review`.
 
-All 29 changes are from RCT to non-RCT, and were made after the results were
-known: 27 protocols, 1 pooled analysis of several trials and 1 analysis of a
-cohort study. An AI assistant picked the four most doubtful of the remaining RCT
-labels and the author judged them. Two were relabeled (PMID 35169030 and
-39462241); two stayed protocols (PMID 37740419 and 35924814).
+### Step 2: review of the missed records
+
+Last, the author judged every record still labeled RCT that Jev at 0.12 or the
+balanced filter had missed, 37 in all (34 in the five datasets and 3 in the
+thrombectomy dataset), without being told which of the two had missed it. 11
+became non-RCT: 9 in the five datasets, and in the thrombectomy dataset a pooled
+analysis of several trials (PMID 35169030) and an analysis of a cohort study
+(PMID 39462241).
+
+This review looked only at records that a method had missed, so only false
+negatives could be removed: it can raise a sensitivity but not lower it. The
+results without it are given beside the main results, as rows or a `labels`
+value named "without the review of missed records" (the final labels minus
+these 11).
 
 ## Which analysis was planned
 
 ### The six datasets pooled
 
-This analysis was added after the results were known. `six_datasets.csv` counts
-the 29 relabeled thrombectomy records as other records. The rows "original in
-thrombectomy only" of `pooled_sensitivity_analyses.csv` keep their labels as
-distributed. With those labels, the cutoffs that matched the filters were below
-0.12: 0.06 (balanced filter, six datasets), 0.04 (balanced filter, four datasets)
-and 0.03 (high-sensitivity filter, four datasets).
+This analysis was added after the results were known. `six_datasets.csv` uses the
+final labels. `pooled_sensitivity_analyses.csv`, `by_dataset.csv`, `auc.csv`,
+`matched_cutoffs.csv` and `by_index_and_abstract.csv` also give the results
+without the review of missed records and with the original labels.
 
 ### The thrombectomy dataset on its own
 
@@ -198,9 +233,12 @@ The planned analysis, with the labels as distributed, is in
 `thrombectomy_planned.csv`: Jev did not meet the criterion against either
 Cochrane filter.
 
-`thrombectomy_without_protocols.csv` is post hoc. Against the balanced filter,
-Jev met the criterion with only the 27 protocols left out, but not with only the
-26 found by title, and the comparison was inconclusive with all 29 left out. The
+`thrombectomy_without_protocols.csv` is post hoc and was made before the label
+check of step 1. It leaves records out: 26 RCT-labeled records found by the
+wording of their title, all 27 protocols, or those 27 with the 2 other records of
+step 2. It does not use the 3 changes to RCT. Against the balanced filter, Jev
+met the criterion with only the 27 protocols left out, but not with only the 26
+found by title, and the comparison was inconclusive with all 29 left out. The
 comparison with the high-sensitivity filter was inconclusive in all three.
 
 The repository does not reproduce the analysis of all 2,252 distributed rows. It
@@ -209,20 +247,19 @@ labels.
 
 ### The five datasets
 
-"Corrected" and "human-confirmed" labels mean the original labels with the 155
-changes; most labels were not reviewed by a person. `five_datasets.csv` counts
-every record once, without weights. The 95% confidence intervals are Wilson
-intervals and do not include differences between datasets. This was made the main
-analysis of these datasets after seeing the results. It does not correct errors
-that remain in labels that were not reassessed, and larger datasets have more
-influence.
+"Corrected" labels mean the final labels; most labels were not reviewed by a
+person. `five_datasets.csv` counts every record once, without weights. The 95%
+confidence intervals are Wilson intervals and do not include differences between
+datasets. This was made the main analysis of these datasets after seeing the
+results. It does not correct errors that remain in labels that were not
+reassessed, and larger datasets have more influence.
 
 `sensitivity_analyses.csv` has one row for each method in each analysis; the
 `analysis` column names it. A cell is empty where the analysis does not report
 that number. In the weighted analysis, which gives each dataset equal weight, the
-cutoffs that match the sensitivity of the Cochrane filters are higher: 0.53
-rather than 0.30 for the balanced filter (five datasets) and 0.31 rather than
-0.18 for the high-sensitivity filter (three datasets).
+cutoffs that match the sensitivity of the Cochrane filters are higher: 0.58
+rather than 0.31 for the balanced filter (five datasets) and 0.58 rather than
+0.25 for the high-sensitivity filter (three datasets).
 
 ## What was fixed beforehand
 
@@ -267,29 +304,30 @@ Jev 1.14.0. The "three questions" version used the lowest of three scores.
 In a later exploratory run, we also sent the PubMed publication types to Jev
 1.16.0 for the 13,819 records of the five datasets. At 0.12 this did not improve
 the results: 13 rather than 11 RCT reports were missed, and 2,497 rather than
-2,492 records retained.
+2,492 records retained. These counts were made with the labels before the review
+of missed records; the scores of that run are not included.
 
 ## Records without an abstract
 
 In this evaluation, 652 records without an abstract were scored from the title
-alone. At a cutoff of 0.12, this missed 5 of the 34 trial reports among them; the
-balanced filter missed 2. Our recommended cutoff refers to this title-only scoring.
+alone. At a cutoff of 0.12, this missed 2 of the 31 trial reports among them; the
+balanced filter missed none. Our recommended cutoff refers to this title-only scoring.
 
 Keeping all such records for screening is an optional, more cautious setting. In
-the five datasets it avoided those 5 misses (6 rather than 11) but kept 553 more
+the five datasets it avoided those 2 misses (2 rather than 4) but kept 553 more
 records (3,045 rather than 2,492), so the reduction against the balanced filter
 was 9% rather than 25%. By default, the software keeps all these records without
 scoring them; use `--score-titles` for the title-only scoring evaluated here.
 
 Lowering the overall cutoff gave the same number of misses with fewer records: at
-0.07, 6 were missed and 2,686 records kept. We do not recommend 0.07, because we
+0.10, 2 were missed and 2,548 records kept. We do not recommend 0.10, because we
 identified it after seeing these results.
 
 ## Terms
 
 Our scores, filter decisions, PubMed tag results, label decisions and weights,
 and the files in `results/` and `figures/`, are available under CC BY 4.0.
-`label_changes.csv` shows the original labels of the records in it. The 29
+`label_changes.csv` shows the original labels of the records in it. The 32
 thrombectomy labels among them come from a
 [CC BY-NC 4.0 dataset](https://doi.org/10.17632/2mnnrd7nwb.1) and keep that
 license. Abstracts carry the license named in each row. See
