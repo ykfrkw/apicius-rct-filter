@@ -1,11 +1,11 @@
-"""Purpose: Recalculate Tables S14 and S15 of the paper (the thrombectomy dataset on its own).
+"""Purpose: Recalculate Table S6 of the paper (the thrombectomy dataset on its own).
 Inputs:  1 = the thrombectomy dataset, your own download (zip file or Final_evaluation.xlsx);
-         ../data/thrombectomy.csv.
-Outputs: ../results/{table_s14,table_s15}.csv. Counts and rates only.
+         ../data/{scores,thrombectomy_rows,label_changes}.csv.
+Outputs: ../results/{thrombectomy_planned,thrombectomy_without_protocols}.csv. Counts and rates only.
 Depends: Python 3.12, openpyxl. No model is called.
 
-S14 is the planned analysis with the labels as distributed; only its main analysis of 2,230 records is
-recalculated. S15 is post hoc.
+thrombectomy_planned.csv is the planned analysis with the labels as distributed; only its main analysis of
+2,230 records is recalculated. thrombectomy_without_protocols.csv is post hoc.
 
 Example: python reproduce_thrombectomy.py thrombectomy.zip
 """
@@ -20,7 +20,7 @@ from benchmark import (
     write_csv,
 )
 from paired import tango_interval, verdict
-from thrombectomy import thrombectomy_rows
+from thrombectomy import NOT_ONE_TRIAL, thrombectomy_rows
 
 JEV = ("Jev 0.12", keeps_by_score("1.16", 12))
 CLASSIFIER = ("Cochrane RCT Classifier", keeps_by_filter("classifier"))
@@ -68,15 +68,16 @@ def block(label, rows, methods):
         yield [label, name, *cells, *difference, "" if name == CLASSIFIER[0] else decision]
 
 
-def table_s14(main):
+def planned(main):
     yield from block("Main analysis", main, [*FILTERS, CLASSIFIER])
 
 
-def table_s15(main):
+def without_protocols(main):
     methods = [*FILTERS, CLASSIFIER]
     left_out = {
         "Without the 26 RCT-labeled records with protocol wording in the title": lambda r: r["distributed_rct"] == "1" and r["has_protocol_title"],
-        "Without all 27 protocols": lambda r: r["distributed_rct"] != r["corrected_rct"],
+        "Without all 27 protocols": lambda r: r["distributed_rct"] != r["corrected_rct"] and r["pmid"] not in NOT_ONE_TRIAL,
+        "Without all 29 records relabeled as non-RCT": lambda r: r["distributed_rct"] != r["corrected_rct"],
     }
     for label, is_left_out in left_out.items():
         yield from block(label, [r for r in main if not is_left_out(r)], methods)
@@ -86,7 +87,7 @@ def main():
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
     main_rows = thrombectomy_rows(sys.argv[1])
-    for name, table in (("table_s14.csv", table_s14(main_rows)), ("table_s15.csv", table_s15(main_rows))):
+    for name, table in (("thrombectomy_planned.csv", planned(main_rows)), ("thrombectomy_without_protocols.csv", without_protocols(main_rows))):
         write_csv(name, HEADER, table)
         print((VALIDATION / "results" / name).read_text())
 

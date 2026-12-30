@@ -1,6 +1,0 @@
-datasets,method,sensitivity_percent,sensitivity_percent_ci_low,sensitivity_percent_ci_high,specificity_percent,specificity_percent_ci_low,specificity_percent_ci_high,rct_reports_missed,rct_reports,retained,records
-All except Clinical Hedges,Cochrane balanced,98.59,97.80,99.09,86.57,85.94,87.18,19,1343,2875,12893
-All except Clinical Hedges,Jev 0.12,99.55,99.03,99.80,93.87,93.42,94.29,6,1343,2045,12893
-"Unconditioned, except Clinical Hedges",Cochrane balanced,99.64,98.70,99.90,91.04,89.95,92.03,2,558,814,3439
-"Unconditioned, except Clinical Hedges",Cochrane high-sensitivity filter,100.00,99.32,100.00,69.56,67.85,71.21,0,558,1435,3439
-"Unconditioned, except Clinical Hedges",Jev 0.12,100.00,99.32,100.00,96.32,95.57,96.95,0,558,664,3439

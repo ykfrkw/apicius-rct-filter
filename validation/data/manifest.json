@@ -2,61 +2,41 @@
   "version": "0.1.0",
   "files": {
     "LICENSE.md": {
-      "sha256": "89c64c4d2ef11eaf0a0a4d020294ac237a9210a43bc673f286020165fae79446",
-      "bytes": 1980
+      "sha256": "e26aaa337ca650ec2018d65ee8c99e9488f5b671259d1db4d20b34037582aaaf",
+      "bytes": 2293
     },
     "audit_weights.csv": {
       "sha256": "547a59732a983a36d40c8930581b6cd1e40a53a14945f56b31c9ebafed6c9c66",
       "bytes": 34737,
       "records": 733
     },
-    "clinical_hedges.csv": {
-      "sha256": "20f8139c1dda0a9c548a907a62915a5c00d614da099a04c30a88f4efa9d03e93",
-      "bytes": 295138,
-      "records": 926
+    "label_changes.csv": {
+      "sha256": "101f9b6f3ae33f77d2e233634160cb998e20c6a978b509b3d10592c47d92d8ff",
+      "bytes": 23071,
+      "records": 184
     },
-    "clinician_adjudications.csv": {
-      "sha256": "ddfb54225475b03f99731953af9efa5f083ff06614f161cda7977f8c1664576f",
-      "bytes": 6114,
-      "records": 157
-    },
-    "creat_cancer.csv": {
-      "sha256": "1d9f0d692b7f56fde301d23b5e426f58b8b5da2d079ccc9921dd04285c658b10",
-      "bytes": 3581097,
-      "records": 4459
-    },
-    "creat_random.csv": {
-      "sha256": "eaeffb2024f8ccf13710eed390d5d913dc7963692f73b52020f3e71c29da3583",
-      "bytes": 3862599,
-      "records": 4995
+    "open_license_abstracts.csv": {
+      "sha256": "0c12be032551f723729155d94d947988ba119580de78e8c6117d3c3c37ae3503",
+      "bytes": 5607832,
+      "records": 2405
     },
     "prompt.json": {
       "sha256": "38ada7374042661e55a272cea3e8a0f1a75147ed55c87f979af663e63a316fc1",
       "bytes": 787
     },
-    "pubmed_tags.csv": {
-      "sha256": "24f6ad8cfc2f35877ee9dac5324c4ef096f4f6a56dc2d59a11e46b5ebec647f4",
-      "bytes": 179175,
-      "records": 13819
+    "scores.csv": {
+      "sha256": "1785afa22165af258a265d2e99d39dac18dc72876e4debe729c62da6a9db1fb8",
+      "bytes": 1048347,
+      "records": 16049
     },
-    "records_without_abstract.csv": {
-      "sha256": "4bce21575503c1bd0bf7fa7e3d57bfbe37d4702a50ac581e0c5a099b206b8d74",
-      "bytes": 14884,
-      "records": 652
+    "study_type_teller_title_keys.csv": {
+      "sha256": "8827aa4c2502a93c4d1ca7b2778cc4fd0d8d50db63fa91c51af59c7c50206bd9",
+      "bytes": 3918,
+      "records": 151
     },
-    "seven_journals.csv": {
-      "sha256": "41964431f3caadd163383fff57a1f8a16c899b93016a5ce53a2833b686c1e7c5",
-      "bytes": 678296,
-      "records": 892
-    },
-    "study_type_teller.csv": {
-      "sha256": "7d5405b0309845a87f1e20a9168f5eb34cd7c11a3c9e8a849ba1dacb386291af",
-      "bytes": 1310047,
-      "records": 2547
-    },
-    "thrombectomy.csv": {
-      "sha256": "87ff1936c835543f3afe60283e3573dd64127fe84aa6ecc3e470af8a273d3a9c",
-      "bytes": 58953,
+    "thrombectomy_rows.csv": {
+      "sha256": "0d0a4aaf484edeb3838417dce4a458a3501bf8135df7917cc891829db7c3f4ba",
+      "bytes": 30146,
       "records": 2230
     }
   }

@@ -94,9 +94,10 @@ rct-filter split references-rct --cutoff 0.12 --complete-search yes
 ```
 
 Use one command at a time. We recommend a cutoff of 0.12 for the model
-version and question built into this release. We had come to prefer it with an
-earlier model version and adopted it after seeing the validation results; the
-rule fixed before scoring gave 0.02. It does not guarantee that no trial is missed. You can
+version and question built into this release. We came to prefer 0.12 with
+version 1.14.0 after seeing results from the same datasets and from our living
+systematic review, and adopted it for 1.16.0. The rule fixed before scoring
+gave 0.02. A cutoff does not guarantee that no trial is missed. You can
 choose another number from 0 to 1 or keep all records. Splitting uses saved scores offline
 and replaces the selection files and method report. After resuming scoring,
 run the split again to update the selection.
@@ -125,18 +126,22 @@ and abstracts in plain text. Protect the output folder.
 ## Validation
 
 The paper pools six datasets (16,049 records). The main pooled analysis was added
-after the results were known: it counts 27 thrombectomy protocols, which their
-dataset labels as randomized trials, as other records. In the other five
-datasets, only 155 label changes confirmed by a clinician were applied; most
-labels were not reviewed. The planned analysis of
-the thrombectomy dataset with its original labels did not meet our criterion for
-being at least as good as either Cochrane filter. The criterion against the
-balanced filter was met only after all 27 protocols were relabeled, not with the
-26 found by title.
+after the results were known. It counts 29 thrombectomy records, which their
+dataset labels as randomized trials, as other records: 27 protocols, 1 pooled
+analysis and 1 analysis of a cohort study. In the other five datasets, only 155
+label changes confirmed by a clinician were applied; most labels were not
+reviewed.
+
+On the thrombectomy dataset alone, the planned analysis with its original labels
+did not meet our criterion for being at least as good as either Cochrane filter.
+In post hoc analyses, the criterion against the balanced filter was met with only
+the 27 protocols left out, but not with only the 26 found by title, and the
+comparison was inconclusive with all 29 left out.
 
 [validation/](validation/README.md) holds our scores and the filter decisions,
-the clinician's decisions, and scripts that recalculate the results. It does not
-redistribute the labels of the source datasets.
+every label the author changed, and scripts that recalculate the results. The
+changed records show their original label; the other labels of the source
+datasets are not redistributed.
 
 ## Development
 

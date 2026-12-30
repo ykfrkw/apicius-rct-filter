@@ -1,0 +1,11 @@
+datasets,method,cutoff,sensitivity_percent,sensitivity_percent_ci_low,sensitivity_percent_ci_high,specificity_percent,specificity_percent_ci_low,specificity_percent_ci_high,rct_reports_missed,rct_reports,retained,records
+Six,PubMed RCT tag,,85.39,83.72,86.91,96.84,96.53,97.11,276,1889,2061,16049
+Six,Cochrane balanced,,98.52,97.87,98.97,86.69,86.13,87.24,28,1889,3745,16049
+Six,Jev (recommended),0.12,99.42,98.96,99.67,94.60,94.21,94.96,11,1889,2643,16049
+Six,Jev (matched to balanced),0.31,98.52,97.87,98.97,95.99,95.65,96.30,28,1889,2429,16049
+Four,PubMed RCT tag,,94.29,92.77,95.51,98.62,98.27,98.89,63,1104,1117,6595
+Four,Cochrane balanced,,99.00,98.22,99.44,89.24,88.39,90.03,11,1104,1684,6595
+Four,Cochrane high-sensitivity filter,,99.46,98.82,99.75,66.00,64.74,67.24,6,1104,2965,6595
+Four,Jev (recommended),0.12,99.55,98.94,99.81,97.03,96.55,97.45,5,1104,1262,6595
+Four,Jev (matched to balanced),0.31,99.09,98.34,99.51,97.94,97.53,98.29,10,1104,1207,6595
+Four,Jev (matched to high-sensitivity filter),0.18,99.46,98.82,99.75,97.41,96.96,97.80,6,1104,1240,6595
