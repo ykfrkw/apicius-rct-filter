@@ -169,3 +169,33 @@ test_that("AUCs", {
     }
   }
 })
+
+test_that("Supplement S4, versions of Jev", {
+  found <- read_result("versions") %>% filter(cutoff == "0.12")
+  expect_identical(found$rct_reports_missed, c("8", "11", "2", "6"))
+  expect_identical(found$retained, c("2718", "2492", "2023", "1822"))
+})
+
+test_that("Supplement S5, differences from the Cochrane filters and the classifier", {
+  differences <- function(name) {
+    read_result(name) %>%
+      filter(method != "Jev 0.12") %>%
+      mutate(cell = paste(difference_points, difference_ci_low, difference_ci_high, verdict))
+  }
+  expect_identical(
+    str_trim(differences("thrombectomy_planned")$cell),
+    c(
+      "-15.65 -22.97 -9.23 criterion not met", "-17.01 -24.09 -11.24 criterion not met",
+      "-16.33 -23.53 -10.21"
+    )
+  )
+  post_hoc <- differences("thrombectomy_without_protocols") %>%
+    filter(method != "Cochrane RCT Classifier")
+  expect_identical(
+    post_hoc$cell[c(1, 3, 5, 6)],
+    c(
+      "1.65 -2.34 6.33 criterion not met", "2.50 -0.68 7.09 at least as good",
+      "0.85 -2.33 4.64 inconclusive", "0.00 -3.15 3.15 inconclusive"
+    )
+  )
+})
