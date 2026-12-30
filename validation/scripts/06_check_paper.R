@@ -6,10 +6,11 @@
 # Date: 2026-12-30
 
 #3. File description -----
-# Purpose: Check the numbers given in the text of the paper and its supplement that are not cells
-#          of results/*.csv. tests/test_paper.R checks Tables 1, 2, S3, S4 and the AUCs.
+# Purpose: Recalculate selected numbers given in the text of the paper and its supplement that are
+#          not cells of results/*.csv. PENDING: they are not yet compared with the revised text, so
+#          this script checks nothing until values are filled into `paper`.
 # Inputs:  reference_local.csv; your thrombectomy download as the first argument; data/*.csv.
-# Outputs: One line per number on the console; stops if any differs.
+# Outputs: One line per number on the console; stops if a compared number differs.
 # Depends: scripts/00_prepare.R, utils/{thrombectomy,six_datasets,text_numbers}.R.
 # Usage:   Rscript scripts/06_check_paper.R path/to/download.zip
 
@@ -27,11 +28,21 @@ check_paper <- function(thrombectomy_path) {
     check_medline(records), check_original_labels(records), check_versions(records),
     check_unblinded_changes(records), check_cutoffs(records)
   )
-  print(checks %>% mutate(result = if_else(paper == computed, "ok", "DIFFERENT")), n = Inf)
-  if (any(checks$paper != checks$computed)) {
+  report <- checks %>%
+    mutate(result = case_when(
+      is.na(paper) ~ "not compared",
+      paper == computed ~ "ok",
+      .default = "DIFFERENT"
+    ))
+  print(report, n = Inf)
+  if (any(report$result == "DIFFERENT")) {
     stop("Some numbers differ from the paper")
   }
-  message(nrow(checks), " numbers match the paper")
+  message(
+    "PENDING: ", sum(report$result == "not compared"), " of ", nrow(report),
+    " numbers are not yet compared with the revised text of the paper; ",
+    sum(report$result == "ok"), " match it."
+  )
 }
 
 #6. Executed statements -----

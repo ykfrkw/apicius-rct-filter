@@ -110,7 +110,7 @@ describe_block <- function(records, label) {
 }
 
 analyze_without_protocols <- function(records) {
-  is_relabeled <- records$distributed_rct != records$corrected_rct
+  is_relabeled <- records$distributed_rct == "1" & records$corrected_rct == "0"
   left_out <- list(
     "Without the 26 RCT-labeled records with protocol wording in the title" =
       records$distributed_rct == "1" & records$has_protocol_title,

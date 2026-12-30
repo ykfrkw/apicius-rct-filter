@@ -1,31 +1,31 @@
 datasets,analysis,method,cutoff,sensitivity_percent,sensitivity_percent_ci_low,sensitivity_percent_ci_high,specificity_percent,specificity_percent_ci_low,specificity_percent_ci_high,rct_reports_missed,rct_reports,retained,records
-Five,"Reference labels and averaging: Human-confirmed, pooled",Jev 0.12,0.12,99.38,,,93.92,,,,,,
-Five,"Reference labels and averaging: Human-confirmed, pooled",Jev 0.02,0.02,100.00,,,81.03,,,,,,
-Five,"Reference labels and averaging: Human-confirmed, pooled",Balanced filter,,98.48,,,86.73,,,,,,
-Five,"Reference labels and averaging: Human-confirmed, equal-dataset",Jev 0.12,0.12,99.50,,,94.59,,,,,,
-Five,"Reference labels and averaging: Human-confirmed, equal-dataset",Jev 0.02,0.02,100.00,,,80.22,,,,,,
-Five,"Reference labels and averaging: Human-confirmed, equal-dataset",Balanced filter,,98.61,,,87.32,,,,,,
-Five,"Reference labels and averaging: Human-confirmed, weighted",Jev 0.12,0.12,99.58,,,96.15,,,,,,
-Five,"Reference labels and averaging: Human-confirmed, weighted",Jev 0.02,0.02,100.00,,,79.92,,,,,,
-Five,"Reference labels and averaging: Human-confirmed, weighted",Balanced filter,,98.41,,,88.54,,,,,,
+Five,"Reference labels and averaging: Human-confirmed, pooled",Jev 0.12,0.12,99.77,,,93.91,,,,,,
+Five,"Reference labels and averaging: Human-confirmed, pooled",Jev 0.02,0.02,100.00,,,80.97,,,,,,
+Five,"Reference labels and averaging: Human-confirmed, pooled",Balanced filter,,98.81,,,86.71,,,,,,
+Five,"Reference labels and averaging: Human-confirmed, equal-dataset",Jev 0.12,0.12,99.83,,,94.59,,,,,,
+Five,"Reference labels and averaging: Human-confirmed, equal-dataset",Jev 0.02,0.02,100.00,,,80.11,,,,,,
+Five,"Reference labels and averaging: Human-confirmed, equal-dataset",Balanced filter,,98.95,,,87.32,,,,,,
+Five,"Reference labels and averaging: Human-confirmed, weighted",Jev 0.12,0.12,99.89,,,96.14,,,,,,
+Five,"Reference labels and averaging: Human-confirmed, weighted",Jev 0.02,0.02,100.00,,,79.81,,,,,,
+Five,"Reference labels and averaging: Human-confirmed, weighted",Balanced filter,,98.72,,,88.54,,,,,,
 Five,"Reference labels and averaging: Original, pooled",Jev 0.12,0.12,93.28,,,93.79,,,,,,
 Five,"Reference labels and averaging: Original, pooled",Jev 0.02,0.02,99.04,,,81.59,,,,,,
 Five,"Reference labels and averaging: Original, pooled",Balanced filter,,98.19,,,87.43,,,,,,
 Five,"Reference labels and averaging: Original, equal-dataset",Jev 0.12,0.12,93.64,,,94.46,,,,,,
 Five,"Reference labels and averaging: Original, equal-dataset",Jev 0.02,0.02,98.95,,,80.50,,,,,,
 Five,"Reference labels and averaging: Original, equal-dataset",Balanced filter,,98.36,,,87.66,,,,,,
-Three unconditioned,"Reference labels and averaging: Human-confirmed, pooled",Jev 0.12,0.12,99.49,,,96.15,,,,,,
-Three unconditioned,"Reference labels and averaging: Human-confirmed, pooled",Jev 0.02,0.02,100.00,,,85.82,,,,,,
-Three unconditioned,"Reference labels and averaging: Human-confirmed, pooled",Balanced filter,,98.99,,,90.94,,,,,,
-Three unconditioned,"Reference labels and averaging: Human-confirmed, pooled",High-sensitivity filter,,99.39,,,70.55,,,,,,
-Three unconditioned,"Reference labels and averaging: Human-confirmed, equal-dataset",Jev 0.12,0.12,99.61,,,95.57,,,,,,
-Three unconditioned,"Reference labels and averaging: Human-confirmed, equal-dataset",Jev 0.02,0.02,100.00,,,80.88,,,,,,
-Three unconditioned,"Reference labels and averaging: Human-confirmed, equal-dataset",Balanced filter,,99.22,,,88.76,,,,,,
-Three unconditioned,"Reference labels and averaging: Human-confirmed, equal-dataset",High-sensitivity filter,,99.53,,,67.39,,,,,,
-Three unconditioned,"Reference labels and averaging: Human-confirmed, weighted",Jev 0.12,0.12,99.69,,,97.38,,,,,,
-Three unconditioned,"Reference labels and averaging: Human-confirmed, weighted",Jev 0.02,0.02,100.00,,,79.81,,,,,,
-Three unconditioned,"Reference labels and averaging: Human-confirmed, weighted",Balanced filter,,99.23,,,90.21,,,,,,
-Three unconditioned,"Reference labels and averaging: Human-confirmed, weighted",High-sensitivity filter,,99.54,,,60.90,,,,,,
+Three unconditioned,"Reference labels and averaging: Human-confirmed, pooled",Jev 0.12,0.12,99.80,,,96.16,,,,,,
+Three unconditioned,"Reference labels and averaging: Human-confirmed, pooled",Jev 0.02,0.02,100.00,,,85.75,,,,,,
+Three unconditioned,"Reference labels and averaging: Human-confirmed, pooled",Balanced filter,,99.29,,,90.95,,,,,,
+Three unconditioned,"Reference labels and averaging: Human-confirmed, pooled",High-sensitivity filter,,99.59,,,70.55,,,,,,
+Three unconditioned,"Reference labels and averaging: Human-confirmed, equal-dataset",Jev 0.12,0.12,99.84,,,95.58,,,,,,
+Three unconditioned,"Reference labels and averaging: Human-confirmed, equal-dataset",Jev 0.02,0.02,100.00,,,80.73,,,,,,
+Three unconditioned,"Reference labels and averaging: Human-confirmed, equal-dataset",Balanced filter,,99.45,,,88.78,,,,,,
+Three unconditioned,"Reference labels and averaging: Human-confirmed, equal-dataset",High-sensitivity filter,,99.69,,,67.37,,,,,,
+Three unconditioned,"Reference labels and averaging: Human-confirmed, weighted",Jev 0.12,0.12,99.92,,,97.38,,,,,,
+Three unconditioned,"Reference labels and averaging: Human-confirmed, weighted",Jev 0.02,0.02,100.00,,,79.66,,,,,,
+Three unconditioned,"Reference labels and averaging: Human-confirmed, weighted",Balanced filter,,99.46,,,90.23,,,,,,
+Three unconditioned,"Reference labels and averaging: Human-confirmed, weighted",High-sensitivity filter,,99.69,,,60.85,,,,,,
 Three unconditioned,"Reference labels and averaging: Original, pooled",Jev 0.12,0.12,98.79,,,96.12,,,,,,
 Three unconditioned,"Reference labels and averaging: Original, pooled",Jev 0.02,0.02,99.70,,,85.89,,,,,,
 Three unconditioned,"Reference labels and averaging: Original, pooled",Balanced filter,,98.59,,,90.99,,,,,,
@@ -34,55 +34,55 @@ Three unconditioned,"Reference labels and averaging: Original, equal-dataset",Je
 Three unconditioned,"Reference labels and averaging: Original, equal-dataset",Jev 0.02,0.02,99.77,,,80.86,,,,,,
 Three unconditioned,"Reference labels and averaging: Original, equal-dataset",Balanced filter,,98.91,,,88.71,,,,,,
 Three unconditioned,"Reference labels and averaging: Original, equal-dataset",High-sensitivity filter,,99.30,,,67.37,,,,,,
-Three external,"Reference labels and averaging: Human-confirmed, pooled",Jev 0.12,0.12,99.50,,,93.15,,,,,,
-Three external,"Reference labels and averaging: Human-confirmed, pooled",Jev 0.02,0.02,100.00,,,79.30,,,,,,
-Three external,"Reference labels and averaging: Human-confirmed, pooled",Balanced filter,,98.42,,,85.00,,,,,,
-Three external,"Reference labels and averaging: Human-confirmed, equal-dataset",Jev 0.12,0.12,99.55,,,93.72,,,,,,
-Three external,"Reference labels and averaging: Human-confirmed, equal-dataset",Jev 0.02,0.02,100.00,,,80.12,,,,,,
-Three external,"Reference labels and averaging: Human-confirmed, equal-dataset",Balanced filter,,98.30,,,84.55,,,,,,
-Three external,"Reference labels and averaging: Human-confirmed, weighted",Jev 0.12,0.12,99.60,,,95.26,,,,,,
-Three external,"Reference labels and averaging: Human-confirmed, weighted",Jev 0.02,0.02,100.00,,,78.17,,,,,,
-Three external,"Reference labels and averaging: Human-confirmed, weighted",Balanced filter,,97.96,,,86.11,,,,,,
+Three external,"Reference labels and averaging: Human-confirmed, pooled",Jev 0.12,0.12,99.83,,,93.14,,,,,,
+Three external,"Reference labels and averaging: Human-confirmed, pooled",Jev 0.02,0.02,100.00,,,79.25,,,,,,
+Three external,"Reference labels and averaging: Human-confirmed, pooled",Balanced filter,,98.66,,,84.97,,,,,,
+Three external,"Reference labels and averaging: Human-confirmed, equal-dataset",Jev 0.12,0.12,99.88,,,93.71,,,,,,
+Three external,"Reference labels and averaging: Human-confirmed, equal-dataset",Jev 0.02,0.02,100.00,,,80.09,,,,,,
+Three external,"Reference labels and averaging: Human-confirmed, equal-dataset",Balanced filter,,98.65,,,84.54,,,,,,
+Three external,"Reference labels and averaging: Human-confirmed, weighted",Jev 0.12,0.12,99.89,,,95.24,,,,,,
+Three external,"Reference labels and averaging: Human-confirmed, weighted",Jev 0.02,0.02,100.00,,,78.13,,,,,,
+Three external,"Reference labels and averaging: Human-confirmed, weighted",Balanced filter,,98.26,,,86.10,,,,,,
 Three external,"Reference labels and averaging: Original, pooled",Jev 0.12,0.12,91.24,,,92.98,,,,,,
 Three external,"Reference labels and averaging: Original, pooled",Jev 0.02,0.02,98.85,,,80.00,,,,,,
 Three external,"Reference labels and averaging: Original, pooled",Balanced filter,,98.23,,,85.88,,,,,,
 Three external,"Reference labels and averaging: Original, equal-dataset",Jev 0.12,0.12,90.80,,,93.59,,,,,,
 Three external,"Reference labels and averaging: Original, equal-dataset",Jev 0.02,0.02,98.48,,,80.61,,,,,,
 Three external,"Reference labels and averaging: Original, equal-dataset",Balanced filter,,98.11,,,85.11,,,,,,
-Five,Records without an abstract,Balanced filter,,98.48,,,86.73,,,27,,3343,13819
-Five,Records without an abstract,"Jev 0.12, title alone if no abstract (recommended)",0.12,99.38,,,93.92,,,11,,2492,13819
-Five,Records without an abstract,"Jev 0.12, always retained if no abstract (optional)",0.12,99.66,,,89.38,,,6,,3045,13819
-Five,Records without an abstract,"Balanced filter, records with an abstract",,98.56,,,86.47,,,25,,3258,13167
-Five,Records without an abstract,"Jev 0.12, records with an abstract",0.12,99.65,,,94.21,,,6,,2393,13167
-Three unconditioned,Records without an abstract,Balanced filter,,98.99,,,90.94,,,10,,1282,4365
-Three unconditioned,Records without an abstract,High-sensitivity filter,,99.39,,,70.55,,,6,,1975,4365
-Three unconditioned,Records without an abstract,"Jev 0.12, title alone if no abstract (recommended)",0.12,99.49,,,96.15,,,5,,1111,4365
-Three unconditioned,Records without an abstract,"Jev 0.12, always retained if no abstract (optional)",0.12,99.80,,,91.45,,,2,,1273,4365
-Three unconditioned,Records without an abstract,"Balanced filter, records with an abstract",,99.08,,,90.63,,,9,,1269,4189
-Three unconditioned,Records without an abstract,"High-sensitivity filter, records with an abstract",,99.39,,,69.58,,,6,,1948,4189
-Three unconditioned,Records without an abstract,"Jev 0.12, records with an abstract",0.12,99.80,,,96.20,,,2,,1097,4189
-Three external,Records without an abstract,Balanced filter,,98.42,,,85.00,,,19,,2555,10346
-Three external,Records without an abstract,"Jev 0.12, title alone if no abstract (recommended)",0.12,99.50,,,93.15,,,6,,1822,10346
-Three external,Records without an abstract,"Jev 0.12, always retained if no abstract (optional)",0.12,99.67,,,88.89,,,4,,2214,10346
-Three external,Records without an abstract,"Balanced filter, records with an abstract",,98.47,,,84.77,,,18,,2483,9869
-Three external,Records without an abstract,"Jev 0.12, records with an abstract",0.12,99.66,,,93.51,,,4,,1737,9869
-Five,Weighted by sampling weights,Cochrane balanced,,98.41,,,88.54,,,,,3343,
-Five,Weighted by sampling weights,"Jev, title alone if no abstract (recommended)",0.12,99.58,,,96.15,,,,,2492,
-Five,Weighted by sampling weights,"Jev, always retained if no abstract (optional)",0.12,99.78,,,83.56,,,,,3045,
-Five,Weighted by sampling weights,Jev (development rule),0.02,100.00,,,79.92,,,,,4057,
-Five,Weighted by sampling weights,Jev (matched to balanced),0.53,98.46,,,98.33,,,,,2176,
-Three unconditioned,Weighted by sampling weights,Cochrane balanced,,99.23,,,90.21,,,,,1282,
-Three unconditioned,Weighted by sampling weights,Cochrane high-sensitivity filter,,99.54,,,60.90,,,,,1975,
-Three unconditioned,Weighted by sampling weights,"Jev, title alone if no abstract (recommended)",0.12,99.69,,,97.38,,,,,1111,
-Three unconditioned,Weighted by sampling weights,"Jev, always retained if no abstract (optional)",0.12,99.85,,,79.01,,,,,1273,
-Three unconditioned,Weighted by sampling weights,Jev (development rule),0.02,100.00,,,79.81,,,,,1465,
-Three unconditioned,Weighted by sampling weights,Jev (matched to balanced),0.84,99.23,,,99.75,,,,,990,
-Three unconditioned,Weighted by sampling weights,Jev (matched to high-sensitivity filter),0.31,99.54,,,98.70,,,,,1070,
-Three external,Weighted by sampling weights,Cochrane balanced,,97.96,,,86.11,,,,,2555,
-Three external,Weighted by sampling weights,"Jev, title alone if no abstract (recommended)",0.12,99.60,,,95.26,,,,,1822,
-Three external,Weighted by sampling weights,"Jev, always retained if no abstract (optional)",0.12,99.79,,,92.64,,,,,2214,
-Three external,Weighted by sampling weights,Jev (development rule),0.02,100.00,,,78.17,,,,,3095,
-Three external,Weighted by sampling weights,Jev (matched to balanced),0.53,97.97,,,97.93,,,,,1563,
+Five,Records without an abstract,Balanced filter,,98.81,,,86.71,,,21,,3343,13819
+Five,Records without an abstract,"Jev 0.12, title alone if no abstract (recommended)",0.12,99.77,,,93.91,,,4,,2492,13819
+Five,Records without an abstract,"Jev 0.12, always retained if no abstract (optional)",0.12,99.89,,,89.34,,,2,,3045,13819
+Five,Records without an abstract,"Balanced filter, records with an abstract",,98.79,,,86.46,,,21,,3258,13167
+Five,Records without an abstract,"Jev 0.12, records with an abstract",0.12,99.88,,,94.19,,,2,,2393,13167
+Three unconditioned,Records without an abstract,Balanced filter,,99.29,,,90.95,,,7,,1282,4365
+Three unconditioned,Records without an abstract,High-sensitivity filter,,99.59,,,70.55,,,4,,1975,4365
+Three unconditioned,Records without an abstract,"Jev 0.12, title alone if no abstract (recommended)",0.12,99.80,,,96.16,,,2,,1111,4365
+Three unconditioned,Records without an abstract,"Jev 0.12, always retained if no abstract (optional)",0.12,100.00,,,91.43,,,0,,1273,4365
+Three unconditioned,Records without an abstract,"Balanced filter, records with an abstract",,99.28,,,90.63,,,7,,1269,4189
+Three unconditioned,Records without an abstract,"High-sensitivity filter, records with an abstract",,99.59,,,69.60,,,4,,1948,4189
+Three unconditioned,Records without an abstract,"Jev 0.12, records with an abstract",0.12,100.00,,,96.20,,,0,,1097,4189
+Three external,Records without an abstract,Balanced filter,,98.66,,,84.97,,,16,,2555,10346
+Three external,Records without an abstract,"Jev 0.12, title alone if no abstract (recommended)",0.12,99.83,,,93.14,,,2,,1822,10346
+Three external,Records without an abstract,"Jev 0.12, always retained if no abstract (optional)",0.12,99.83,,,88.85,,,2,,2214,10346
+Three external,Records without an abstract,"Balanced filter, records with an abstract",,98.64,,,84.75,,,16,,2483,9869
+Three external,Records without an abstract,"Jev 0.12, records with an abstract",0.12,99.83,,,93.49,,,2,,1737,9869
+Five,Weighted by sampling weights,Cochrane balanced,,98.72,,,88.54,,,,,3343,
+Five,Weighted by sampling weights,"Jev, title alone if no abstract (recommended)",0.12,99.89,,,96.14,,,,,2492,
+Five,Weighted by sampling weights,"Jev, always retained if no abstract (optional)",0.12,99.94,,,83.57,,,,,3045,
+Five,Weighted by sampling weights,Jev (development rule),0.02,100.00,,,79.81,,,,,4057,
+Five,Weighted by sampling weights,Jev (matched to balanced),0.58,98.73,,,98.38,,,,,2150,
+Three unconditioned,Weighted by sampling weights,Cochrane balanced,,99.46,,,90.23,,,,,1282,
+Three unconditioned,Weighted by sampling weights,Cochrane high-sensitivity filter,,99.69,,,60.85,,,,,1975,
+Three unconditioned,Weighted by sampling weights,"Jev, title alone if no abstract (recommended)",0.12,99.92,,,97.38,,,,,1111,
+Three unconditioned,Weighted by sampling weights,"Jev, always retained if no abstract (optional)",0.12,100.00,,,79.06,,,,,1273,
+Three unconditioned,Weighted by sampling weights,Jev (development rule),0.02,100.00,,,79.66,,,,,1465,
+Three unconditioned,Weighted by sampling weights,Jev (matched to balanced),0.76,99.54,,,99.49,,,,,1010,
+Three unconditioned,Weighted by sampling weights,Jev (matched to high-sensitivity filter),0.58,99.69,,,99.22,,,,,1039,
+Three external,Weighted by sampling weights,Cochrane balanced,,98.26,,,86.10,,,,,2555,
+Three external,Weighted by sampling weights,"Jev, title alone if no abstract (recommended)",0.12,99.89,,,95.24,,,,,1822,
+Three external,Weighted by sampling weights,"Jev, always retained if no abstract (optional)",0.12,99.89,,,92.61,,,,,2214,
+Three external,Weighted by sampling weights,Jev (development rule),0.02,100.00,,,78.13,,,,,3095,
+Three external,Weighted by sampling weights,Jev (matched to balanced),0.53,98.37,,,97.92,,,,,1563,
 Five,First review only,Cochrane balanced,,98.42,97.72,98.90,86.71,86.09,87.30,28,1769,3343,13819
 Five,First review only,"Jev, title alone if no abstract (recommended)",0.12,98.98,98.40,99.36,93.85,93.41,94.27,18,1769,2492,13819
 Five,First review only,"Jev, always retained if no abstract (optional)",0.12,99.27,98.75,99.57,89.30,88.74,89.84,13,1769,3045,13819
@@ -97,20 +97,57 @@ Three external,First review only,Cochrane balanced,,98.34,97.44,98.92,84.98,84.2
 Three external,First review only,"Jev, title alone if no abstract (recommended)",0.12,98.92,98.16,99.37,93.08,92.54,93.58,13,1202,1822,10346
 Three external,First review only,"Jev, always retained if no abstract (optional)",0.12,99.08,98.37,99.49,88.81,88.15,89.44,11,1202,2214,10346
 Three external,First review only,Jev (matched to balanced),0.21,98.42,97.54,98.99,94.08,93.58,94.55,19,1202,1724,10346
-Five,"Development-rule cutoff, final labels",Jev,0.02,100.00,99.78,100.00,81.03,80.32,81.72,0,1771,4057,13819
+Five,Without the review of missed records,Cochrane balanced,,98.48,97.79,98.95,86.73,86.11,87.32,27,1771,3343,13819
+Five,Without the review of missed records,"Jev, title alone if no abstract (recommended)",0.12,99.38,98.89,99.65,93.92,93.48,94.34,11,1771,2492,13819
+Five,Without the review of missed records,"Jev, always retained if no abstract (optional)",0.12,99.66,99.26,99.84,89.38,88.81,89.91,6,1771,3045,13819
+Five,Without the review of missed records,Jev (matched to balanced),0.30,98.48,97.79,98.95,95.39,95.00,95.75,27,1771,2300,13819
+Three unconditioned,Without the review of missed records,Cochrane balanced,,98.99,98.14,99.45,90.94,89.93,91.87,10,986,1282,4365
+Three unconditioned,Without the review of missed records,Cochrane high-sensitivity filter,,99.39,98.68,99.72,70.55,68.99,72.07,6,986,1975,4365
+Three unconditioned,Without the review of missed records,"Jev, title alone if no abstract (recommended)",0.12,99.49,98.82,99.78,96.15,95.45,96.75,5,986,1111,4365
+Three unconditioned,Without the review of missed records,"Jev, always retained if no abstract (optional)",0.12,99.80,99.26,99.94,91.45,90.46,92.34,2,986,1273,4365
+Three unconditioned,Without the review of missed records,Jev (matched to balanced),0.31,98.99,98.14,99.45,97.22,96.61,97.72,10,986,1070,4365
+Three unconditioned,Without the review of missed records,Jev (matched to high-sensitivity filter),0.18,99.39,98.68,99.72,96.57,95.90,97.13,6,986,1096,4365
+Three external,Without the review of missed records,Cochrane balanced,,98.42,97.54,98.99,85.00,84.25,85.71,19,1202,2555,10346
+Three external,Without the review of missed records,"Jev, title alone if no abstract (recommended)",0.12,99.50,98.92,99.77,93.15,92.62,93.65,6,1202,1822,10346
+Three external,Without the review of missed records,"Jev, always retained if no abstract (optional)",0.12,99.67,99.15,99.87,88.89,88.23,89.52,4,1202,2214,10346
+Three external,Without the review of missed records,Jev (matched to balanced),0.33,98.42,97.54,98.99,94.85,94.38,95.28,19,1202,1654,10346
+Five,"Weighted, without the review of missed records",Cochrane balanced,,98.41,,,88.54,,,,,3343,
+Five,"Weighted, without the review of missed records","Jev, title alone if no abstract (recommended)",0.12,99.58,,,96.15,,,,,2492,
+Five,"Weighted, without the review of missed records","Jev, always retained if no abstract (optional)",0.12,99.78,,,83.56,,,,,3045,
+Five,"Weighted, without the review of missed records",Jev (development rule),0.02,100.00,,,79.92,,,,,4057,
+Five,"Weighted, without the review of missed records",Jev (matched to balanced),0.53,98.46,,,98.33,,,,,2176,
+Three unconditioned,"Weighted, without the review of missed records",Cochrane balanced,,99.23,,,90.21,,,,,1282,
+Three unconditioned,"Weighted, without the review of missed records",Cochrane high-sensitivity filter,,99.54,,,60.90,,,,,1975,
+Three unconditioned,"Weighted, without the review of missed records","Jev, title alone if no abstract (recommended)",0.12,99.69,,,97.38,,,,,1111,
+Three unconditioned,"Weighted, without the review of missed records","Jev, always retained if no abstract (optional)",0.12,99.85,,,79.01,,,,,1273,
+Three unconditioned,"Weighted, without the review of missed records",Jev (development rule),0.02,100.00,,,79.81,,,,,1465,
+Three unconditioned,"Weighted, without the review of missed records",Jev (matched to balanced),0.84,99.23,,,99.75,,,,,990,
+Three unconditioned,"Weighted, without the review of missed records",Jev (matched to high-sensitivity filter),0.31,99.54,,,98.70,,,,,1070,
+Three external,"Weighted, without the review of missed records",Cochrane balanced,,97.96,,,86.11,,,,,2555,
+Three external,"Weighted, without the review of missed records","Jev, title alone if no abstract (recommended)",0.12,99.60,,,95.26,,,,,1822,
+Three external,"Weighted, without the review of missed records","Jev, always retained if no abstract (optional)",0.12,99.79,,,92.64,,,,,2214,
+Three external,"Weighted, without the review of missed records",Jev (development rule),0.02,100.00,,,78.17,,,,,3095,
+Three external,"Weighted, without the review of missed records",Jev (matched to balanced),0.53,97.97,,,97.93,,,,,1563,
+Five,"Development-rule cutoff, final labels",Jev,0.02,100.00,99.78,100.00,80.97,80.25,81.66,0,1762,4057,13819
 Five,"Development-rule cutoff, first review only",Jev,0.02,99.83,99.50,99.94,80.99,80.28,81.68,3,1769,4057,13819
-Three unconditioned,"Development-rule cutoff, final labels",Jev,0.02,100.00,99.61,100.00,85.82,84.61,86.96,0,986,1465,4365
+Five,"Development-rule cutoff, without the review of missed records",Jev,0.02,100.00,99.78,100.00,81.03,80.32,81.72,0,1771,4057,13819
+Three unconditioned,"Development-rule cutoff, final labels",Jev,0.02,100.00,99.61,100.00,85.75,84.53,86.89,0,983,1465,4365
 Three unconditioned,"Development-rule cutoff, first review only",Jev,0.02,100.00,99.61,100.00,85.77,84.56,86.91,0,984,1465,4365
-Three external,"Development-rule cutoff, final labels",Jev,0.02,100.00,99.68,100.00,79.30,78.46,80.12,0,1202,3095,10346
+Three unconditioned,"Development-rule cutoff, without the review of missed records",Jev,0.02,100.00,99.61,100.00,85.82,84.61,86.96,0,986,1465,4365
+Three external,"Development-rule cutoff, final labels",Jev,0.02,100.00,99.68,100.00,79.25,78.40,80.06,0,1196,3095,10346
 Three external,"Development-rule cutoff, first review only",Jev,0.02,99.75,99.27,99.92,79.27,78.42,80.08,3,1202,3095,10346
-All except Clinical Hedges,Without Clinical Hedges,Cochrane balanced,,98.59,97.80,99.09,86.57,85.94,87.18,19,1343,2875,12893
-All except Clinical Hedges,Without Clinical Hedges,Jev 0.12,0.12,99.55,99.03,99.80,93.87,93.42,94.29,6,1343,2045,12893
+Three external,"Development-rule cutoff, without the review of missed records",Jev,0.02,100.00,99.68,100.00,79.30,78.46,80.12,0,1202,3095,10346
+All except Clinical Hedges,Without Clinical Hedges,Cochrane balanced,,98.80,98.06,99.26,86.55,85.92,87.16,16,1337,2875,12893
+All except Clinical Hedges,Without Clinical Hedges,Jev 0.12,0.12,99.85,99.46,99.96,93.86,93.40,94.28,2,1337,2045,12893
 "Unconditioned, except Clinical Hedges",Without Clinical Hedges,Cochrane balanced,,99.64,98.70,99.90,91.04,89.95,92.03,2,558,814,3439
 "Unconditioned, except Clinical Hedges",Without Clinical Hedges,Cochrane high-sensitivity filter,,100.00,99.32,100.00,69.56,67.85,71.21,0,558,1435,3439
 "Unconditioned, except Clinical Hedges",Without Clinical Hedges,Jev 0.12,0.12,100.00,99.32,100.00,96.32,95.57,96.95,0,558,664,3439
-Three unconditioned,"Filter followed by Jev, corrected labels",High-sensitivity filter followed by Jev 0.12,0.12,99.09,98.27,99.52,96.57,95.90,97.13,9,986,1093,4365
-Two CREAT,"CREAT datasets pooled, corrected labels",Cochrane balanced,,97.83,96.56,98.64,85.08,84.32,85.82,17,785,2061,9454
-Two CREAT,"CREAT datasets pooled, corrected labels",Jev 0.12,0.12,99.24,98.34,99.65,93.06,92.50,93.57,6,785,1381,9454
+Three unconditioned,"Filter followed by Jev, corrected labels",High-sensitivity filter followed by Jev 0.12,0.12,99.39,98.67,99.72,96.57,95.90,97.13,6,983,1093,4365
+Two CREAT,"CREAT datasets pooled, corrected labels",Cochrane balanced,,98.20,97.01,98.93,85.06,84.29,85.80,14,779,2061,9454
+Two CREAT,"CREAT datasets pooled, corrected labels",Jev 0.12,0.12,99.74,99.07,99.93,93.04,92.48,93.55,2,779,1381,9454
+Three unconditioned,"Filter followed by Jev, labels before the review of missed records",High-sensitivity filter followed by Jev 0.12,0.12,99.09,98.27,99.52,96.57,95.90,97.13,9,986,1093,4365
+Two CREAT,"CREAT datasets pooled, labels before the review of missed records",Cochrane balanced,,97.83,96.56,98.64,85.08,84.32,85.82,17,785,2061,9454
+Two CREAT,"CREAT datasets pooled, labels before the review of missed records",Jev 0.12,0.12,99.24,98.34,99.65,93.06,92.50,93.57,6,785,1381,9454
 Three unconditioned,"Filter followed by Jev, original labels",High-sensitivity filter followed by Jev 0.12,0.12,98.39,97.40,99.00,96.53,95.86,97.10,16,992,1093,4365
 Two CREAT,"CREAT datasets pooled, original labels",Cochrane balanced,,97.74,96.53,98.53,86.03,85.28,86.75,20,884,2061,9454
 Two CREAT,"CREAT datasets pooled, original labels",Jev 0.12,0.12,87.10,84.73,89.15,92.87,92.31,93.40,114,884,1381,9454

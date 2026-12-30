@@ -32,7 +32,8 @@ FROZEN_LABELS <- tribble(
 )
 LABEL_NAMES <- c("1" = "RCT", "0" = "non-RCT")
 FIRST_REVIEW_CHANGES <- 139
-CONFIRMED_CHANGES <- 155
+CHANGES_BEFORE_MISSED_REVIEW <- 155
+FINAL_CHANGES <- 164
 
 #6. Function definitions -----
 # One label for every record, identical to the labels used in the study.
@@ -67,9 +68,10 @@ check_labels <- function(dataset_name, records, found) {
   labeled
 }
 
-# Adds the label after the first review only, and the final label.
+# Adds the final label, the label after the first review only, and the label before the review of
+# missed records.
 apply_label_changes <- function(labeled) {
-  # The thrombectomy rows of label_changes.csv are checked against your own download instead.
+  # The thrombectomy rows of label_changes.csv are applied by utils/thrombectomy.R.
   changes <- read_data("label_changes.csv") %>%
     filter(dataset != THROMBECTOMY) %>%
     select(dataset, pmid, label_before, label_after, when)
@@ -87,17 +89,23 @@ apply_label_changes <- function(labeled) {
       corrected_rct = if_else(
         is.na(when), label, if_else(label_after == "RCT", "1", "0")
       ),
-      first_review_rct = if_else(when %in% "first review", corrected_rct, label)
+      first_review_rct = if_else(when %in% "first review", corrected_rct, label),
+      before_missed_review_rct =
+        if_else(when %in% "review of missed records", label, corrected_rct)
     )
 }
 
 check_change_counts <- function(reference) {
-  first_review <- sum(reference$original_rct != reference$first_review_rct)
-  confirmed <- sum(reference$original_rct != reference$corrected_rct)
-  if (first_review != FIRST_REVIEW_CHANGES || confirmed != CONFIRMED_CHANGES) {
+  changed <- c(
+    sum(reference$original_rct != reference$first_review_rct),
+    sum(reference$original_rct != reference$before_missed_review_rct),
+    sum(reference$original_rct != reference$corrected_rct)
+  )
+  expected <- c(FIRST_REVIEW_CHANGES, CHANGES_BEFORE_MISSED_REVIEW, FINAL_CHANGES)
+  if (any(changed != expected)) {
     stop(
-      "Expected ", FIRST_REVIEW_CHANGES, " and ", CONFIRMED_CHANGES,
-      " corrected labels, found ", first_review, " and ", confirmed
+      "Expected ", paste(expected, collapse = ", "), " changed labels, found ",
+      paste(changed, collapse = ", ")
     )
   }
 }
@@ -124,13 +132,14 @@ rebuild_reference <- function(may_download) {
     mutate(across(c(sample_weight, cohort_weight), \(weight) replace_na(weight, ""))) %>%
     select(
       cohort = dataset, pmid, original_rct = label, corrected_rct, first_review_rct,
+      before_missed_review_rct,
       jev_1_14_0_score, jev_1_16_0_score, balanced, high_sensitivity,
       sample_weight, cohort_weight
     )
   check_change_counts(reference)
   readr::write_csv(reference, REFERENCE_FILE, eol = "\n")
   message(
-    "Wrote ", nrow(reference), " records with ", CONFIRMED_CHANGES,
+    "Wrote ", nrow(reference), " records with ", FINAL_CHANGES,
     " corrected labels. Keep this file on your computer."
   )
 }

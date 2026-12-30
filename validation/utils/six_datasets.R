@@ -54,9 +54,13 @@ use_original_labels <- function(records) {
     mutate(corrected_rct = if_else(cohort == THROMBECTOMY, distributed_rct, original_rct))
 }
 
-use_distributed_thrombectomy <- function(records) {
-  records %>%
-    mutate(corrected_rct = if_else(cohort == THROMBECTOMY, distributed_rct, corrected_rct))
+# The label versions reported side by side.
+label_versions <- function(records) {
+  list(
+    "corrected" = records,
+    "without the review of missed records" = use_labels_before_missed_review(records),
+    "original" = use_original_labels(records)
+  )
 }
 
 method_row <- function(records, cohorts, setting, leading) {
@@ -103,19 +107,10 @@ measure_area <- function(records) {
   )
 }
 
-# AUC with corrected labels, with thrombectomy as distributed, and with every original label.
+# AUC of every pooled group and every dataset, with each label version.
 build_area_table <- function(records) {
-  labelings <- list(
-    "corrected" = records,
-    "thrombectomy as distributed" = use_distributed_thrombectomy(records),
-    "original" = use_original_labels(records)
-  )
-  imap(labelings, function(labeled, labels) {
-    groups <- AUC_GROUPS
-    # A grouping without thrombectomy does not change when only its labels do.
-    if (labels == "thrombectomy as distributed") {
-      groups <- keep(groups, \(cohorts) THROMBECTOMY %in% cohorts)
-    }
+  groups <- c(AUC_GROUPS, set_names(as.list(SIX_GROUPS$Six), SIX_GROUPS$Six))
+  imap(label_versions(records), function(labeled, labels) {
     imap(groups, function(cohorts, group) {
       bind_cols(
         tibble(datasets = group, labels = labels),
@@ -154,19 +149,17 @@ corrected_only_settings <- function(cohorts) {
 
 # Other labels, a cutoff of 0.02, records without an abstract, and Jev after the filter.
 build_pooled_sensitivity_table <- function(records) {
-  groups <- c(SIX_GROUPS, EXTERNAL_GROUPS["Four external"])
+  groups <- c(SIX_GROUPS, EXTERNAL_GROUPS)
   imap(groups, function(cohorts, group) {
-    settings <- pooled_settings(cohorts)
-    labelings <- list(
-      "corrected" = list(records, c(settings, corrected_only_settings(cohorts))),
-      "original" = list(use_original_labels(records), settings),
-      "original in thrombectomy only" = list(use_distributed_thrombectomy(records), settings)
-    )
-    imap(labelings, function(labeling, labels) {
-      map(labeling[[2]], function(setting) {
+    imap(label_versions(records), function(labeled, labels) {
+      settings <- pooled_settings(cohorts)
+      if (labels != "original") {
+        settings <- c(settings, corrected_only_settings(cohorts))
+      }
+      map(settings, function(setting) {
         bind_cols(
           tibble(datasets = group, labels = labels, method = setting$name),
-          describe_accuracy(labeling[[1]], cohorts, setting$keeps)
+          describe_accuracy(labeled, cohorts, setting$keeps)
         )
       }) %>%
         bind_rows()
@@ -176,9 +169,9 @@ build_pooled_sensitivity_table <- function(records) {
     bind_rows()
 }
 
-# Table S3: each dataset on its own, with corrected and original labels.
+# Table S3: each dataset on its own, with each label version.
 build_dataset_table <- function(records) {
-  labelings <- list("corrected" = records, "original" = use_original_labels(records))
+  labelings <- label_versions(records)
   map(SIX_GROUPS$Six, function(dataset_name) {
     keys <- c("tag", comparator_keys(dataset_name), "jev")
     imap(labelings, function(labeled, labels) {

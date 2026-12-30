@@ -3,14 +3,22 @@ StudyTypeTeller,corrected,PubMed RCT tag,2543,97.16,92.93,98.89,98.59,98.03,98.9
 StudyTypeTeller,corrected,Cochrane balanced,2543,100.00,97.35,100.00,92.56,91.44,93.54,0,141,320,2547
 StudyTypeTeller,corrected,Cochrane high-sensitivity filter,2543,100.00,97.35,100.00,72.82,71.00,74.56,0,141,795,2547
 StudyTypeTeller,corrected,Jev (recommended),2543,100.00,97.35,100.00,96.59,95.79,97.25,0,141,223,2547
+StudyTypeTeller,without the review of missed records,PubMed RCT tag,2543,97.16,92.93,98.89,98.59,98.03,98.99,4,141,171,2547
+StudyTypeTeller,without the review of missed records,Cochrane balanced,2543,100.00,97.35,100.00,92.56,91.44,93.54,0,141,320,2547
+StudyTypeTeller,without the review of missed records,Cochrane high-sensitivity filter,2543,100.00,97.35,100.00,72.82,71.00,74.56,0,141,795,2547
+StudyTypeTeller,without the review of missed records,Jev (recommended),2543,100.00,97.35,100.00,96.59,95.79,97.25,0,141,223,2547
 StudyTypeTeller,original,PubMed RCT tag,2543,95.83,91.21,98.08,98.63,98.08,99.02,6,144,171,2547
 StudyTypeTeller,original,Cochrane balanced,2543,100.00,97.40,100.00,92.68,91.56,93.65,0,144,320,2547
 StudyTypeTeller,original,Cochrane high-sensitivity filter,2543,100.00,97.40,100.00,72.91,71.10,74.65,0,144,795,2547
 StudyTypeTeller,original,Jev (recommended),2543,97.92,94.05,99.29,96.59,95.78,97.24,3,144,223,2547
-Clinical Hedges,corrected,PubMed RCT tag,926,95.09,92.62,96.77,97.19,95.34,98.32,21,428,421,926
-Clinical Hedges,corrected,Cochrane balanced,926,98.13,96.36,99.05,90.36,87.45,92.65,8,428,468,926
-Clinical Hedges,corrected,Cochrane high-sensitivity filter,926,98.60,96.98,99.36,76.31,72.38,79.83,6,428,540,926
-Clinical Hedges,corrected,Jev (recommended),926,98.83,97.29,99.50,95.18,92.93,96.74,5,428,447,926
+Clinical Hedges,corrected,PubMed RCT tag,926,95.76,93.41,97.30,97.21,95.36,98.33,18,425,421,926
+Clinical Hedges,corrected,Cochrane balanced,926,98.82,97.28,99.50,90.42,87.53,92.70,5,425,468,926
+Clinical Hedges,corrected,Cochrane high-sensitivity filter,926,99.06,97.61,99.63,76.25,72.33,79.77,4,425,540,926
+Clinical Hedges,corrected,Jev (recommended),926,99.53,98.30,99.87,95.21,92.97,96.76,2,425,447,926
+Clinical Hedges,without the review of missed records,PubMed RCT tag,926,95.09,92.62,96.77,97.19,95.34,98.32,21,428,421,926
+Clinical Hedges,without the review of missed records,Cochrane balanced,926,98.13,96.36,99.05,90.36,87.45,92.65,8,428,468,926
+Clinical Hedges,without the review of missed records,Cochrane high-sensitivity filter,926,98.60,96.98,99.36,76.31,72.38,79.83,6,428,540,926
+Clinical Hedges,without the review of missed records,Jev (recommended),926,98.83,97.29,99.50,95.18,92.93,96.74,5,428,447,926
 Clinical Hedges,original,PubMed RCT tag,926,94.43,91.85,96.23,97.17,95.31,98.31,24,431,421,926
 Clinical Hedges,original,Cochrane balanced,926,97.45,95.49,98.57,90.30,87.38,92.61,11,431,468,926
 Clinical Hedges,original,Cochrane high-sensitivity filter,926,97.91,96.08,98.90,76.16,72.22,79.70,9,431,540,926
@@ -19,26 +27,40 @@ Seven journals,corrected,PubMed RCT tag,868,96.88,94.74,98.17,97.47,95.64,98.55,
 Seven journals,corrected,Cochrane balanced,868,99.52,98.27,99.87,83.37,79.75,86.45,2,417,494,892
 Seven journals,corrected,Cochrane high-sensitivity filter,868,100.00,99.09,100.00,53.05,48.56,57.50,0,417,640,892
 Seven journals,corrected,Jev (recommended),868,100.00,99.09,100.00,94.95,92.59,96.58,0,417,441,892
+Seven journals,without the review of missed records,PubMed RCT tag,868,96.88,94.74,98.17,97.47,95.64,98.55,13,417,416,892
+Seven journals,without the review of missed records,Cochrane balanced,868,99.52,98.27,99.87,83.37,79.75,86.45,2,417,494,892
+Seven journals,without the review of missed records,Cochrane high-sensitivity filter,868,100.00,99.09,100.00,53.05,48.56,57.50,0,417,640,892
+Seven journals,without the review of missed records,Jev (recommended),868,100.00,99.09,100.00,94.95,92.59,96.58,0,417,441,892
 Seven journals,original,PubMed RCT tag,868,96.64,94.44,97.99,97.26,95.37,98.39,14,417,416,892
 Seven journals,original,Cochrane balanced,868,99.28,97.91,99.76,83.16,79.53,86.25,3,417,494,892
 Seven journals,original,Cochrane high-sensitivity filter,868,100.00,99.09,100.00,53.05,48.56,57.50,0,417,640,892
 Seven journals,original,Jev (recommended),868,100.00,99.09,100.00,94.95,92.59,96.58,0,417,441,892
-CREAT random,corrected,PubMed RCT tag,4226,71.99,68.12,75.56,94.23,93.51,94.88,156,557,657,4995
-CREAT random,corrected,Cochrane balanced,4226,98.03,96.50,98.89,82.72,81.58,83.80,11,557,1313,4995
-CREAT random,corrected,Jev (recommended),4226,99.10,97.92,99.62,90.96,90.09,91.77,5,557,953,4995
+CREAT random,corrected,PubMed RCT tag,4226,72.51,68.65,76.07,94.24,93.51,94.88,152,553,657,4995
+CREAT random,corrected,Cochrane balanced,4226,98.19,96.70,99.01,82.67,81.52,83.75,10,553,1313,4995
+CREAT random,corrected,Jev (recommended),4226,99.64,98.69,99.90,90.95,90.07,91.76,2,553,953,4995
+CREAT random,without the review of missed records,PubMed RCT tag,4226,71.99,68.12,75.56,94.23,93.51,94.88,156,557,657,4995
+CREAT random,without the review of missed records,Cochrane balanced,4226,98.03,96.50,98.89,82.72,81.58,83.80,11,557,1313,4995
+CREAT random,without the review of missed records,Jev (recommended),4226,99.10,97.92,99.62,90.96,90.09,91.77,5,557,953,4995
 CREAT random,original,PubMed RCT tag,4226,66.45,62.63,70.06,94.36,93.64,95.00,207,617,657,4995
 CREAT random,original,Cochrane balanced,4226,98.06,96.63,98.88,83.83,82.71,84.89,12,617,1313,4995
 CREAT random,original,Jev (recommended),4226,88.49,85.73,90.78,90.70,89.81,91.53,71,617,953,4995
-CREAT cancer,corrected,PubMed RCT tag,4024,75.00,69.00,80.17,97.26,96.72,97.71,57,228,287,4459
-CREAT cancer,corrected,Cochrane balanced,4024,97.37,94.38,98.79,87.57,86.54,88.53,6,228,748,4459
-CREAT cancer,corrected,Jev (recommended),4024,99.56,97.56,99.92,95.25,94.57,95.85,1,228,428,4459
+CREAT cancer,corrected,PubMed RCT tag,4024,75.66,69.67,80.80,97.26,96.72,97.71,55,226,287,4459
+CREAT cancer,corrected,Cochrane balanced,4024,98.23,95.54,99.31,87.57,86.55,88.53,4,226,748,4459
+CREAT cancer,corrected,Jev (recommended),4024,100.00,98.33,100.00,95.23,94.54,95.83,0,226,428,4459
+CREAT cancer,without the review of missed records,PubMed RCT tag,4024,75.00,69.00,80.17,97.26,96.72,97.71,57,228,287,4459
+CREAT cancer,without the review of missed records,Cochrane balanced,4024,97.37,94.38,98.79,87.57,86.54,88.53,6,228,748,4459
+CREAT cancer,without the review of missed records,Jev (recommended),4024,99.56,97.56,99.92,95.25,94.57,95.85,1,228,428,4459
 CREAT cancer,original,PubMed RCT tag,4024,69.29,63.51,74.52,97.57,97.06,97.99,82,267,287,4459
 CREAT cancer,original,Cochrane balanced,4024,97.00,94.20,98.47,88.33,87.33,89.27,8,267,748,4459
 CREAT cancer,original,Jev (recommended),4024,83.90,79.01,87.82,95.13,94.44,95.74,43,267,428,4459
-Thrombectomy,corrected,PubMed RCT tag,2230,78.81,70.59,85.22,99.24,98.77,99.53,25,118,109,2230
-Thrombectomy,corrected,Cochrane balanced,2230,99.15,95.36,99.85,86.51,84.98,87.90,1,118,402,2230
-Thrombectomy,corrected,Cochrane high-sensitivity filter,2230,100.00,96.85,100.00,58.71,56.60,60.79,0,118,990,2230
-Thrombectomy,corrected,Jev (recommended),2230,100.00,96.85,100.00,98.44,97.81,98.89,0,118,151,2230
+Thrombectomy,corrected,PubMed RCT tag,2230,78.51,70.38,84.89,99.34,98.89,99.60,26,121,109,2230
+Thrombectomy,corrected,Cochrane balanced,2230,99.17,95.47,99.85,86.63,85.11,88.01,1,121,402,2230
+Thrombectomy,corrected,Cochrane high-sensitivity filter,2230,100.00,96.92,100.00,58.80,56.68,60.88,0,121,990,2230
+Thrombectomy,corrected,Jev (recommended),2230,100.00,96.92,100.00,98.58,97.98,99.00,0,121,151,2230
+Thrombectomy,without the review of missed records,PubMed RCT tag,2230,77.24,69.07,83.75,99.34,98.89,99.60,28,123,109,2230
+Thrombectomy,without the review of missed records,Cochrane balanced,2230,97.56,93.07,99.17,86.62,85.10,88.00,3,123,402,2230
+Thrombectomy,without the review of missed records,Cochrane high-sensitivity filter,2230,99.19,95.54,99.86,58.80,56.69,60.89,1,123,990,2230
+Thrombectomy,without the review of missed records,Jev (recommended),2230,100.00,96.97,100.00,98.67,98.09,99.08,0,123,151,2230
 Thrombectomy,original,PubMed RCT tag,2230,63.95,55.92,71.26,99.28,98.82,99.56,53,147,109,2230
 Thrombectomy,original,Cochrane balanced,2230,97.96,94.17,99.30,87.61,86.13,88.96,3,147,402,2230
 Thrombectomy,original,Cochrane high-sensitivity filter,2230,99.32,96.25,99.88,59.48,57.36,61.57,1,147,990,2230

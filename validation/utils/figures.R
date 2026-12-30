@@ -33,8 +33,9 @@ SERIES <- tibble(
 )
 # The axis starts at 80% because the PubMed tag has a sensitivity of 84% in the six datasets.
 SENSITIVITY_RANGE <- c(80, 100.4)
-# Position of the inset as shares of the panel: left, right, bottom, top.
-INSET_BOX <- c(0.38, 0.99, 0.04, 0.68)
+# The inset box starts and ends on gridlines of the main panel, so it cuts none of them short.
+INSET_TOP <- 96
+INSET_BOTTOM <- 80.3
 BASE_TEXT_SIZE <- 15
 FIGURE_WIDTH_INCHES <- 12
 FIGURE_HEIGHT_INCHES <- 6.8
@@ -43,15 +44,17 @@ FIGURES <- list(
   "figure1.png" = list(
     groups = SIX_GROUPS,
     panels = list(
-      "Six" = list(title = "A  Six datasets", largest = 25),
-      "Four" = list(title = "B  Four datasets, without CREAT", largest = 45)
+      "Six" = list(title = "A  Six datasets", largest = 25, inset_left = 10),
+      "Four" = list(title = "B  Four datasets, without CREAT", largest = 45, inset_left = 20)
     )
   ),
   "figure2.png" = list(
     groups = EXTERNAL_GROUPS,
     panels = list(
-      "Four external" = list(title = "A  Four external datasets", largest = 25),
-      "Two external" = list(title = "B  Two external datasets, without CREAT", largest = 45)
+      "Four external" = list(title = "A  Four external datasets", largest = 25, inset_left = 10),
+      "Two external" = list(
+        title = "B  Two external datasets, without CREAT", largest = 45, inset_left = 20
+      )
     )
   )
 )
@@ -114,18 +117,15 @@ draw_inset <- function(curve) {
       axis.line = element_line(linewidth = 0.3),
       axis.text.x = element_text(margin = margin(t = 5)),
       axis.text.y = element_text(margin = margin(r = 6)),
-      plot.background = element_rect(fill = "white", colour = NA),
+      plot.background = element_rect(fill = "white", colour = GRID),
       plot.margin = margin(t = 2, r = 14, b = 2, l = 2)
     )
 }
 
-place_inset <- function(curve, largest) {
-  height <- diff(SENSITIVITY_RANGE)
+place_inset <- function(curve, left, right) {
   annotation_custom(
     ggplotGrob(draw_inset(curve)),
-    xmin = INSET_BOX[[1]] * largest, xmax = INSET_BOX[[2]] * largest,
-    ymin = SENSITIVITY_RANGE[[1]] + INSET_BOX[[3]] * height,
-    ymax = SENSITIVITY_RANGE[[1]] + INSET_BOX[[4]] * height
+    xmin = left, xmax = right, ymin = INSET_BOTTOM, ymax = INSET_TOP
   )
 }
 
@@ -144,7 +144,7 @@ panel_theme <- function() {
     )
 }
 
-draw_panel <- function(records, cohorts, title, largest) {
+draw_panel <- function(records, cohorts, title, largest, inset_left) {
   in_group <- records %>% filter(cohort %in% cohorts)
   curve <- trace_curve(in_group)
   marks <- mark_methods(in_group, c("jev", "tag", comparator_keys(cohorts)))
@@ -157,7 +157,7 @@ draw_panel <- function(records, cohorts, title, largest) {
       shape = marks_by_shape$shape, size = marks_by_shape$size, stroke = 0.7
     ) +
     geom_point(data = marks, alpha = 0, show.legend = TRUE) +
-    place_inset(curve, largest) +
+    place_inset(curve, inset_left, largest) +
     scale_y_continuous(breaks = seq(SENSITIVITY_RANGE[[1]], 100, by = 4)) +
     coord_cartesian(
       xlim = c(0, largest), ylim = SENSITIVITY_RANGE, expand = FALSE, clip = "on"
@@ -176,7 +176,9 @@ draw_figure <- function(records, file_name) {
   )
   on.exit(grDevices::dev.off())
   panels <- imap(layout$panels, function(panel, group) {
-    draw_panel(records, layout$groups[[group]], panel$title, panel$largest)
+    draw_panel(
+      records, layout$groups[[group]], panel$title, panel$largest, panel$inset_left
+    )
   })
   # The shared legend gets its own row above both panel titles.
   figure <- patchwork::guide_area() + panels[[1]] + panels[[2]] +

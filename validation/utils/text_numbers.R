@@ -6,8 +6,8 @@
 # Date: 2026-12-30
 
 #3. File description -----
-# Purpose: Recalculate numbers given in the text of the paper (main text and supplement S1-S4).
-#          `paper` is the number as printed there.
+# Purpose: Recalculate selected numbers given in the text of the paper (main text and supplement
+#          S1-S4). `paper` is the number as printed there; NA until the revised text is compared.
 # Inputs:  Records of the six datasets; data/{label_changes,audit_weights}.csv.
 # Outputs: Functions and constants only; each check returns rows of name, paper, computed.
 # Depends: utils/{tables,accuracy,six_datasets}.R.
@@ -19,8 +19,8 @@ PRIMARY_CUTOFF_1_14 <- 16
 RULE_STEP_BELOW <- 4 # hundredths; the rule fixed before scoring with 1.16.0
 
 #5. Function definitions -----
-checked <- function(name, paper, computed) {
-  tibble(name = name, paper = as.character(paper), computed = as.character(computed))
+checked <- function(name, computed, paper = NA) {
+  tibble(name = name, computed = as.character(computed), paper = as.character(paper))
 }
 
 # Records of the given datasets that are labeled as RCTs in `label` and not retained.
@@ -34,15 +34,15 @@ check_label_changes <- function() {
   five <- changes %>% filter(dataset != THROMBECTOMY)
   creat <- five %>% filter(dataset %in% CREAT_DATASETS)
   bind_rows(
-    checked("labels changed in all", 184, nrow(changes)),
-    checked("RCT to non-RCT", 159, sum(changes$label_after == "non-RCT")),
-    checked("non-RCT to RCT", 25, sum(changes$label_after == "RCT")),
-    checked("confirmed in the first review", 139, sum(changes$when == "first review")),
-    checked("confirmed in the second look", 16, sum(changes$when == "second look")),
-    checked("changed in five datasets", 155, nrow(five)),
-    checked("five datasets, RCT to non-RCT", 130, sum(five$label_after == "non-RCT")),
-    checked("CREAT, RCT to non-RCT", 120, sum(creat$label_after == "non-RCT")),
-    checked("CREAT, non-RCT to RCT", 21, sum(creat$label_after == "RCT"))
+    checked("labels changed in all", nrow(changes)),
+    checked("RCT to non-RCT", sum(changes$label_after == "non-RCT")),
+    checked("non-RCT to RCT", sum(changes$label_after == "RCT")),
+    checked("confirmed in the first review", sum(changes$when == "first review")),
+    checked("confirmed in the second look", sum(changes$when == "second look")),
+    checked("changed in five datasets", nrow(five)),
+    checked("five datasets, RCT to non-RCT", sum(five$label_after == "non-RCT")),
+    checked("CREAT, RCT to non-RCT", sum(creat$label_after == "non-RCT")),
+    checked("CREAT, non-RCT to RCT", sum(creat$label_after == "RCT"))
   )
 }
 
@@ -50,10 +50,10 @@ check_reassessed <- function(records) {
   reassessed <- records %>%
     semi_join(read_data("audit_weights.csv"), by = c("cohort", "pmid"))
   bind_rows(
-    checked("records reassessed", 733, nrow(reassessed)),
-    checked("corrected RCT reports among them", 158, sum(reassessed$corrected_rct == "1")),
+    checked("records reassessed", nrow(reassessed)),
+    checked("corrected RCT reports among them", sum(reassessed$corrected_rct == "1")),
     checked(
-      "corrected RCT reports in five datasets", 1771,
+      "corrected RCT reports in five datasets",
       sum(records$corrected_rct == "1" & records$cohort %in% FIVE_DATASETS)
     )
   )
@@ -66,12 +66,12 @@ check_missing_abstracts <- function(records) {
   balanced <- METHODS$balanced$keeps
   hedges <- records %>% filter(cohort == "Clinical Hedges")
   bind_rows(
-    checked("records without an abstract", 652, nrow(missing)),
-    checked("RCT reports without an abstract", 34, nrow(trials)),
-    checked("missed by Jev", 5, sum(!jev(trials))),
-    checked("missed by the balanced filter", 2, sum(!balanced(trials))),
+    checked("records without an abstract", nrow(missing)),
+    checked("RCT reports without an abstract", nrow(trials)),
+    checked("missed by Jev", sum(!jev(trials))),
+    checked("missed by the balanced filter", sum(!balanced(trials))),
     checked(
-      "Clinical Hedges, retained with all of them", 608,
+      "Clinical Hedges, retained with all of them",
       sum(hedges$has_abstract == "0" | jev(hedges))
     )
   )
@@ -85,28 +85,25 @@ check_medline <- function(records) {
   unindexed_trials <- unindexed %>% filter(corrected_rct == "1")
   indexed_trials <- records %>% filter(medline == "1", corrected_rct == "1")
   bind_rows(
-    checked("records without MEDLINE indexing", 1232, nrow(unindexed)),
-    checked("tagged among them", 0, sum(tag(unindexed))),
-    checked("RCT reports among them", 138, nrow(unindexed_trials)),
-    checked("retained by Jev", 137, sum(jev(unindexed_trials))),
-    checked("retained by the balanced filter", 127, sum(balanced(unindexed_trials))),
-    checked("indexed RCT reports", 1751, nrow(indexed_trials)),
-    checked("indexed, retained by the tag", 1613, sum(tag(indexed_trials))),
-    checked("indexed, retained by Jev", 1741, sum(jev(indexed_trials))),
-    checked("indexed, retained by the balanced filter", 1734, sum(balanced(indexed_trials)))
+    checked("records without MEDLINE indexing", nrow(unindexed)),
+    checked("tagged among them", sum(tag(unindexed))),
+    checked("RCT reports among them", nrow(unindexed_trials)),
+    checked("retained by Jev", sum(jev(unindexed_trials))),
+    checked("retained by the balanced filter", sum(balanced(unindexed_trials))),
+    checked("indexed RCT reports", nrow(indexed_trials)),
+    checked("indexed, retained by the tag", sum(tag(indexed_trials))),
+    checked("indexed, retained by Jev", sum(jev(indexed_trials))),
+    checked("indexed, retained by the balanced filter", sum(balanced(indexed_trials)))
   )
 }
 
-check_original_group <- function(records, group_name, cohorts, expected) {
-  methods <- METHODS[c("jev", "balanced", "high")[seq_along(expected$missed)]]
-  missed <- map_dbl(methods, \(method) count_missed(records, cohorts, method$keeps))
+check_original_group <- function(records, group_name, cohorts) {
+  keys <- c("jev", comparator_keys(cohorts))
+  missed <- map_dbl(METHODS[keys], \(method) count_missed(records, cohorts, method$keeps))
   in_group <- records %>% filter(cohort %in% cohorts)
   bind_rows(
-    checked(
-      paste(group_name, "original RCT labels"), expected$trials,
-      sum(in_group$corrected_rct == "1")
-    ),
-    checked(paste(group_name, "missed, original labels"), expected$missed, unname(missed))
+    checked(paste(group_name, "original RCT labels"), sum(in_group$corrected_rct == "1")),
+    checked(paste(group_name, "missed, original labels:", keys), unname(missed))
   )
 }
 
@@ -128,20 +125,11 @@ check_original_labels <- function(records) {
     }))
   })
   bind_rows(
-    check_original_group(
-      original, "Six datasets", SIX_GROUPS$Six,
-      list(trials = 2023, missed = c(152, 37))
-    ),
-    check_original_group(
-      original, "Four external", EXTERNAL_GROUPS[["Four external"]],
-      list(trials = 1448, missed = c(140, 26))
-    ),
-    check_original_group(
-      original, "Four without CREAT", SIX_GROUPS$Four,
-      list(trials = 1139, missed = c(38, 17, 10))
-    ),
-    checked("of the 152, judged not RCT reports", 141, nrow(now_other)),
-    checked("CREAT cutoffs matching the balanced filter in both", 0, sum(as_good))
+    check_original_group(original, "Six datasets", SIX_GROUPS$Six),
+    check_original_group(original, "Four external", EXTERNAL_GROUPS[["Four external"]]),
+    check_original_group(original, "Four without CREAT", SIX_GROUPS$Four),
+    checked("missed by Jev with original labels, changed to non-RCT", nrow(now_other)),
+    checked("CREAT cutoffs matching the balanced filter in both", sum(as_good))
   )
 }
 
@@ -167,11 +155,11 @@ check_versions <- function(records) {
   })
   p_value <- function(counts) binom.test(counts[[1]], sum(counts))$p.value
   bind_rows(
-    checked("AUC in five datasets, both versions", c("0.993", "0.993"), areas),
-    checked("RCT reports retained by one version only", c(5, 1), trials),
-    checked("McNemar P, RCT reports", "0.22", sprintf("%.2f", p_value(trials))),
-    checked("other records retained by one version only", c(235, 38), others),
-    checked("McNemar P below 0.001, other records", TRUE, p_value(others) < 0.001)
+    checked("AUC in five datasets, both versions", areas),
+    checked("RCT reports retained by one version only", trials),
+    checked("McNemar P, RCT reports", sprintf("%.2f", p_value(trials))),
+    checked("other records retained by one version only", others),
+    checked("McNemar P below 0.001, other records", p_value(others) < 0.001)
   )
 }
 
@@ -191,26 +179,26 @@ apply_development_rule <- function(records, comparator) {
 check_unblinded_changes <- function(records) {
   five <- records %>% filter(cohort %in% FIVE_DATASETS)
   jev <- METHODS$jev$keeps
-  to_other <- five %>% filter(first_review_rct == "1", corrected_rct == "0")
-  to_trial <- five %>% filter(first_review_rct == "0", corrected_rct == "1")
+  to_other <- five %>% filter(first_review_rct == "1", before_missed_review_rct == "0")
+  to_trial <- five %>% filter(first_review_rct == "0", before_missed_review_rct == "1")
   missed_after_first_review <- function(keeps) sum(five$first_review_rct == "1" & !keeps(five))
   protocols <- records %>%
-    filter(cohort == THROMBECTOMY, distributed_rct != corrected_rct) %>%
+    filter(cohort == THROMBECTOMY, distributed_rct == "1", corrected_rct == "0") %>%
     filter(!pmid %in% names(NOT_ONE_TRIAL))
   bind_rows(
-    checked("second look, RCT to non-RCT", 7, nrow(to_other)),
-    checked("of those, missed by Jev", 7, sum(!jev(to_other))),
-    checked("second look, non-RCT to RCT", 9, nrow(to_trial)),
-    checked("of those, retained by Jev", 9, sum(jev(to_trial))),
-    checked("missed by Jev before the second look", 18, missed_after_first_review(jev)),
+    checked("second look, RCT to non-RCT", nrow(to_other)),
+    checked("of those, missed by Jev", sum(!jev(to_other))),
+    checked("second look, non-RCT to RCT", nrow(to_trial)),
+    checked("of those, retained by Jev", sum(jev(to_trial))),
+    checked("missed by Jev before the second look", missed_after_first_review(jev)),
     checked(
-      "missed by the balanced filter before the second look", 28,
+      "missed by the balanced filter before the second look",
       missed_after_first_review(METHODS$balanced$keeps)
     ),
-    checked("thrombectomy protocols", 27, nrow(protocols)),
-    checked("protocols removed by Jev", 26, sum(!jev(protocols))),
-    checked("protocols kept by the balanced filter", 27, sum(METHODS$balanced$keeps(protocols))),
-    checked("protocols kept by the high-sensitivity filter", 27, sum(METHODS$high$keeps(protocols)))
+    checked("thrombectomy protocols", nrow(protocols)),
+    checked("protocols removed by Jev", sum(!jev(protocols))),
+    checked("protocols kept by the balanced filter", sum(METHODS$balanced$keeps(protocols))),
+    checked("protocols kept by the high-sensitivity filter", sum(METHODS$high$keeps(protocols)))
   )
 }
 
@@ -243,33 +231,22 @@ check_cutoffs <- function(records) {
     predictor = as.numeric(hedges$jev_1_14_0_score),
     levels = c(0L, 1L), direction = "<"
   )
-  # Stated in validation/README.md, not in the paper.
-  distributed <- use_distributed_thrombectomy(records)
-  distributed_matched <- c(
-    find_matched_cutoff(distributed, SIX_GROUPS$Six, METHODS$balanced$keeps),
-    find_matched_cutoff(distributed, SIX_GROUPS$Four, METHODS$balanced$keeps),
-    find_matched_cutoff(distributed, SIX_GROUPS$Four, METHODS$high$keeps)
-  )
   rule <- map_dbl(METHODS[c("balanced", "high")], function(method) {
     apply_development_rule(records, method$keeps)
   })
   bind_rows(
     checked(
-      "1.14.0 at 0.16 against the balanced filter, sensitivity",
-      c("92.5 vs 98.1", "89.1 vs 97.0", "100.0 vs 99.3"), at_primary
+      "1.14.0 at 0.16 against the balanced filter, sensitivity", at_primary
     ),
-    checked("weighted matched cutoffs", c(53, 31), weighted),
-    checked("unweighted matched cutoffs", c(30, 18), unweighted),
-    checked("cutoff of the rule fixed for 1.16.0", c(2, 2), unname(rule)),
+    checked("weighted matched cutoffs", weighted),
+    checked("unweighted matched cutoffs", unweighted),
+    checked("cutoff of the rule fixed for 1.16.0", unname(rule)),
     checked(
-      "README: matched cutoffs, thrombectomy as distributed", c(6, 4, 3), distributed_matched
-    ),
-    checked(
-      "StudyTypeTeller, specificity with no RCT missed", "96.9",
+      "StudyTypeTeller, specificity with no RCT missed",
       sprintf("%.1f", 100 * no_miss_rates[["specificity"]])
     ),
     checked(
-      "Clinical Hedges, AUC of the final question", "0.988",
+      "Clinical Hedges, AUC of the final question",
       sprintf("%.3f", as.numeric(pROC::auc(hedges_curve)))
     )
   )

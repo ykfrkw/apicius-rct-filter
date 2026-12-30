@@ -47,7 +47,20 @@ describe_version <- function(records, group, version, cutoff) {
   )
 }
 
+# Only records missed by Jev 1.16.0 or the balanced filter were reviewed last, so the comparison
+# of versions is also given without that review.
 compare_versions <- function(records) {
+  labelings <- list(
+    "corrected" = records,
+    "without the review of missed records" = use_labels_before_missed_review(records)
+  )
+  imap(labelings, function(labeled, labels) {
+    compare_versions_with(labeled) %>% mutate(labels = labels, .after = datasets)
+  }) %>%
+    bind_rows()
+}
+
+compare_versions_with <- function(records) {
   lower_cutoff <- find_cutoff_without_more_misses(records)
   settings <- list(
     list("1.14", RECOMMENDED_CUTOFF), list("1.16", RECOMMENDED_CUTOFF), list("1.16", lower_cutoff)

@@ -10,15 +10,17 @@
 # Inputs:  reference_local.csv, made by 01_rebuild_reference.R; your thrombectomy download
 #          (zip file or Final_evaluation.xlsx) as the first argument;
 #          data/{scores,thrombectomy_rows,label_changes}.csv.
-# Outputs: results/{six_datasets,external_datasets,pooled_sensitivity_analyses,auc,by_dataset}.csv.
-#          Pooled counts and rates only. No model is called.
-# Depends: scripts/00_prepare.R, utils/{thrombectomy,six_datasets}.R, pROC.
+# Outputs: results/{six_datasets,external_datasets,pooled_sensitivity_analyses,auc,by_dataset,
+#          matched_cutoffs,by_index_and_abstract,original_labels_by_dataset}.csv.
+#          Counts and rates only. No model is called.
+# Depends: scripts/00_prepare.R, utils/{thrombectomy,six_datasets,supplement_tables}.R, pROC.
 # Usage:   Rscript scripts/04_analyze_six_datasets.R path/to/download.zip
 
 #4. source() and library() -----
 source(here::here("scripts", "00_prepare.R"))
 source(here::here("utils", "thrombectomy.R"))
 source(here::here("utils", "six_datasets.R"))
+source(here::here("utils", "supplement_tables.R"))
 
 #5. Function definitions -----
 analyze_six <- function(thrombectomy_path) {
@@ -28,6 +30,9 @@ analyze_six <- function(thrombectomy_path) {
   write_result(build_area_table(records), "auc.csv")
   write_result(build_pooled_sensitivity_table(records), "pooled_sensitivity_analyses.csv")
   write_result(build_dataset_table(records), "by_dataset.csv")
+  write_result(build_matched_cutoff_table(records), "matched_cutoffs.csv")
+  write_result(build_subgroup_table(records), "by_index_and_abstract.csv")
+  write_result(build_original_dataset_table(records), "original_labels_by_dataset.csv")
   save_session_info()
 }
 

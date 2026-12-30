@@ -18,20 +18,20 @@
 ZIP_SHA256 <- "cb6a0e40ee2cf33832cc632a293469b0b4c45bb5a1eb3665040dec6de0e63a5f"
 WORKBOOK_SHA256 <- "c737ebf87f5af5cf663ba8da1872decfbf35b67fc6e5b2790b3897eaa76dd3dc"
 WORKBOOK_NAME <- "Final_evaluation.xlsx"
-# The rule of supplement section S3, applied to the records labeled as RCTs.
+# Titles that name a protocol, for one post hoc analysis of supplement S5.
 PROTOCOL_TITLE <- regex("\\bprotocol|\\brationale\\b|\\bdesign of\\b|\\band design\\b",
   ignore_case = TRUE
 )
-PROTOCOL_BY_ABSTRACT <- "37740419"
-# Other RCT-labeled records that the author judged not to report one randomized trial or its
-# secondary analysis.
+# RCT-labeled records changed because they do not report one randomized trial or its secondary
+# analysis. The other records changed from RCT to non-RCT are protocols.
 NOT_ONE_TRIAL <- c(
   "35169030" = "pooled analysis of several trials",
   "39462241" = "analysis of a cohort study"
 )
 THROMBECTOMY_RECORDS <- 2230
 THROMBECTOMY_LABELED_RCT <- 147
-THROMBECTOMY_RELABELED <- 29
+THROMBECTOMY_RCT_BEFORE_MISSED_REVIEW <- 123
+THROMBECTOMY_FINAL_RCT <- 121
 
 #5. Function definitions -----
 hash_bytes <- function(bytes) digest::digest(bytes, algo = "sha256", serialize = FALSE)
@@ -87,21 +87,34 @@ read_distributed_rows <- function(path) {
   )
 }
 
-# Our per-record results with the label as distributed, and with protocols and the two records of
-# NOT_ONE_TRIAL counted as non-RCT.
-label_records <- function(records, distributed) {
-  records %>%
+# Our per-record results with the label as distributed and the labels of label_changes.csv.
+# The title rule only serves the post hoc analysis of records left out by their title.
+label_records <- function(records, distributed, changes) {
+  listed <- changes %>% select(pmid, label_before, label_after, when)
+  labeled <- records %>%
     left_join(distributed, by = "distributor_row") %>%
+    left_join(listed, by = "pmid") %>%
     mutate(
-      has_protocol_title = str_detect(title, PROTOCOL_TITLE),
-      is_protocol = pmid == PROTOCOL_BY_ABSTRACT | has_protocol_title,
-      is_relabeled = is_labeled_rct & (pmid %in% names(NOT_ONE_TRIAL) | is_protocol),
       cohort = THROMBECTOMY,
       distributed_rct = if_else(is_labeled_rct, "1", "0"),
-      corrected_rct = if_else(is_labeled_rct & !is_relabeled, "1", "0"),
+      corrected_rct = if_else(
+        is.na(when), distributed_rct, if_else(label_after == "RCT", "1", "0")
+      ),
+      before_missed_review_rct =
+        if_else(when %in% "review of missed records", distributed_rct, corrected_rct),
+      has_protocol_title = str_detect(title, PROTOCOL_TITLE),
       classifier = if_else(is_kept_by_classifier, "1", "0")
-    ) %>%
-    select(!c(title, is_labeled_rct, is_kept_by_classifier, is_protocol, is_relabeled))
+    )
+  mismatched <- labeled %>%
+    filter(!is.na(when), (label_before == "RCT") != is_labeled_rct)
+  if (nrow(mismatched) > 0) {
+    stop(
+      "Thrombectomy, PMID ", mismatched$pmid[[1]],
+      ": label_changes.csv does not start from the distributed label"
+    )
+  }
+  labeled %>%
+    select(!c(title, is_labeled_rct, is_kept_by_classifier, label_before, label_after, when))
 }
 
 # Our per-record results with the row number of each record in the distributor's file.
@@ -110,30 +123,32 @@ read_our_thrombectomy_results <- function() {
   read_data("thrombectomy_rows.csv") %>% left_join(scored, by = "pmid")
 }
 
-check_thrombectomy_counts <- function(records) {
-  distributed_count <- sum(records$distributed_rct == "1")
-  corrected_count <- sum(records$corrected_rct == "1")
-  expected_corrected <- THROMBECTOMY_LABELED_RCT - THROMBECTOMY_RELABELED
-  is_expected <- nrow(records) == THROMBECTOMY_RECORDS &&
-    distributed_count == THROMBECTOMY_LABELED_RCT &&
-    corrected_count == expected_corrected
-  if (!is_expected) {
+check_thrombectomy_counts <- function(records, changes) {
+  found <- c(
+    nrow(records), sum(records$distributed_rct == "1"),
+    sum(records$before_missed_review_rct == "1"), sum(records$corrected_rct == "1")
+  )
+  expected <- c(
+    THROMBECTOMY_RECORDS, THROMBECTOMY_LABELED_RCT, THROMBECTOMY_RCT_BEFORE_MISSED_REVIEW,
+    THROMBECTOMY_FINAL_RCT
+  )
+  if (any(found != expected)) {
     stop(
-      "Expected ", THROMBECTOMY_RECORDS, " records with ", THROMBECTOMY_LABELED_RCT, " and ",
-      expected_corrected, " RCT reports, found ", nrow(records), " with ", distributed_count,
-      " and ", corrected_count
+      "Expected ", paste(expected, collapse = ", "), " records and RCT labels, found ",
+      paste(found, collapse = ", ")
     )
   }
-  listed <- read_data("label_changes.csv") %>% filter(dataset == THROMBECTOMY)
-  relabeled <- records %>% filter(distributed_rct != corrected_rct)
-  if (!setequal(relabeled$pmid, listed$pmid)) {
-    stop("The relabeled thrombectomy records differ from those in label_changes.csv")
+  if (!all(changes$pmid %in% records$pmid)) {
+    stop("label_changes.csv lists thrombectomy records that are not in the dataset")
   }
 }
 
 # The records of the main analysis.
 read_thrombectomy <- function(path) {
-  records <- label_records(read_our_thrombectomy_results(), read_distributed_rows(path))
-  check_thrombectomy_counts(records)
+  changes <- read_data("label_changes.csv") %>% filter(dataset == THROMBECTOMY)
+  records <- label_records(
+    read_our_thrombectomy_results(), read_distributed_rows(path), changes
+  )
+  check_thrombectomy_counts(records, changes)
   records
 }

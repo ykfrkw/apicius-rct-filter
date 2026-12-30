@@ -192,6 +192,16 @@ analyze_first_review <- function(records) {
     mutate(analysis = "First review only")
 }
 
+# five_datasets.csv and the weighted analysis without the review of missed records.
+analyze_without_missed_review <- function(records) {
+  labeled <- use_labels_before_missed_review(records)
+  unweighted <- analyze_five_datasets(labeled) %>%
+    mutate(analysis = "Without the review of missed records")
+  weighted <- analyze_weighted(labeled) %>%
+    mutate(analysis = "Weighted, without the review of missed records")
+  bind_rows(unweighted, weighted)
+}
+
 full_rows <- function(records, datasets, cohorts, analysis, method) {
   new_row(datasets, analysis, method) %>%
     bind_cols(describe_accuracy(records, cohorts, method$keeps))
@@ -205,6 +215,10 @@ analyze_cautious_cutoff <- function(records) {
       full_rows(
         use_first_review_labels(records), group, cohorts,
         "Development-rule cutoff, first review only", method
+      ),
+      full_rows(
+        use_labels_before_missed_review(records), group, cohorts,
+        "Development-rule cutoff, without the review of missed records", method
       )
     )
   }) %>%
@@ -230,6 +244,7 @@ analyze_without_hedges <- function(records) {
 analyze_filter_then_jev <- function(records) {
   labelings <- list(
     "corrected labels" = records,
+    "labels before the review of missed records" = use_labels_before_missed_review(records),
     "original labels" = records %>% mutate(corrected_rct = original_rct)
   )
   filter_then_jev <- new_method(
@@ -258,7 +273,8 @@ analyze_filter_then_jev <- function(records) {
 build_sensitivity_analyses <- function(records) {
   analyses <- list(
     analyze_references, analyze_missing_abstracts, analyze_weighted, analyze_first_review,
-    analyze_cautious_cutoff, analyze_without_hedges, analyze_filter_then_jev
+    analyze_without_missed_review, analyze_cautious_cutoff, analyze_without_hedges,
+    analyze_filter_then_jev
   )
   map(analyses, \(analyze) analyze(records)) %>%
     bind_rows() %>%

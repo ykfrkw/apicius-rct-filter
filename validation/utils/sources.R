@@ -64,7 +64,10 @@ SOURCE_FILES <- list(
 STUDY_TYPES_RCT <- c("Human-RCT-drug-intervention", "Human-RCT-non-drug-intervention")
 STUDY_TYPES_AMBIGUOUS <- c("Clinical-study-protocol", "Human-RCT-non-intervention", "")
 CREAT_LABEL_COLUMN <- 17
-DOWNLOAD_TIMEOUT_SECONDS <- 75
+# Limits on connecting and on a stalled transfer; a slow but moving download is not cut off.
+CONNECT_TIMEOUT_SECONDS <- 30
+LOW_SPEED_BYTES_PER_SECOND <- 1000
+LOW_SPEED_SECONDS <- 60
 
 #5. Function definitions -----
 hash_text <- function(text) digest::digest(text, algo = "sha256", serialize = FALSE)
@@ -75,7 +78,10 @@ fetch_source <- function(file_name, source_folder, may_download) {
   path <- file.path(source_folder, file_name)
   address <- paste0(SOURCE_FILES[[file_name]]$folder, "/", file_name)
   if (!file.exists(path) && may_download) {
-    handle <- curl::new_handle(timeout = DOWNLOAD_TIMEOUT_SECONDS, failonerror = TRUE)
+    handle <- curl::new_handle(
+      connecttimeout = CONNECT_TIMEOUT_SECONDS, low_speed_limit = LOW_SPEED_BYTES_PER_SECOND,
+      low_speed_time = LOW_SPEED_SECONDS, failonerror = TRUE
+    )
     curl::curl_download(url = address, destfile = path, mode = "wb", handle = handle)
   }
   if (!file.exists(path)) {

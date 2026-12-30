@@ -41,6 +41,11 @@ write_result <- function(results, name) {
   readr::write_csv(results, here::here("results", name), na = "", eol = "\n")
 }
 
+# Final labels minus the changes of the last step, the review of missed records.
+use_labels_before_missed_review <- function(records) {
+  records %>% mutate(corrected_rct = before_missed_review_rct)
+}
+
 # Adds the columns of scores.csv that reference_local.csv does not carry.
 read_reference <- function(path) {
   record_details <- read_scores() %>%
