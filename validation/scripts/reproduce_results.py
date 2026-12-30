@@ -1,4 +1,4 @@
-"""Purpose: Recalculate Tables S3, S4, S5 and S7 of the paper, and the ROC points of Figures S1 and S3.
+"""Purpose: Recalculate Table S4 (datasets without thrombectomy) and the version comparison of the paper, and results not in the paper.
 Inputs:  reference_local.csv, made by reconstruct_reference.py; ../data/scores.csv.
 Outputs: ../results/{original_labels_by_dataset,sensitivity_analyses,versions,five_datasets,roc_points}.csv.
 Depends: Python 3.12 standard library. No model is called.

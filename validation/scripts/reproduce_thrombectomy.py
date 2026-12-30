@@ -1,4 +1,4 @@
-"""Purpose: Recalculate Table S6 of the paper (the thrombectomy dataset on its own).
+"""Purpose: Recalculate the results of supplement section S5 (the thrombectomy dataset on its own).
 Inputs:  1 = the thrombectomy dataset, your own download (zip file or Final_evaluation.xlsx);
          ../data/{scores,thrombectomy_rows,label_changes}.csv.
 Outputs: ../results/{thrombectomy_planned,thrombectomy_without_protocols}.csv. Counts and rates only.

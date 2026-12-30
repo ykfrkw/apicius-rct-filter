@@ -6,6 +6,9 @@ Six,corrected,"Jev 0.12, no abstract: always retained",99.68,99.31,99.85,90.73,9
 Six,original,Jev 0.12,92.49,91.26,93.56,94.50,94.11,94.86,152,2023,2643,16049
 Six,original,Jev 0.02,99.11,98.60,99.44,82.94,82.31,83.55,18,2023,4398,16049
 Six,original,Cochrane balanced,98.17,97.49,98.67,87.46,86.90,88.00,37,2023,3745,16049
+Six,original in thrombectomy only,Jev 0.12,98.07,97.35,98.60,94.61,94.22,94.97,37,1918,2643,16049
+Six,original in thrombectomy only,Jev 0.02,100.00,99.80,100.00,82.45,81.81,83.07,0,1918,4398,16049
+Six,original in thrombectomy only,Cochrane balanced,98.44,97.78,98.90,86.86,86.29,87.41,30,1918,3745,16049
 Four,corrected,Jev 0.12,99.55,98.94,99.81,97.03,96.55,97.45,5,1104,1262,6595
 Four,corrected,Jev 0.02,100.00,99.65,100.00,87.22,86.31,88.07,0,1104,1806,6595
 Four,corrected,Cochrane balanced,99.00,98.22,99.44,89.24,88.39,90.03,11,1104,1684,6595
@@ -16,6 +19,10 @@ Four,original,Jev 0.12,96.66,95.45,97.56,97.05,96.57,97.47,38,1139,1262,6595
 Four,original,Jev 0.02,99.74,99.23,99.91,87.72,86.82,88.56,3,1139,1806,6595
 Four,original,Cochrane balanced,98.51,97.62,99.07,89.70,88.86,90.48,17,1139,1684,6595
 Four,original,Cochrane high-sensitivity filter,99.12,98.39,99.52,66.35,65.08,67.59,10,1139,2965,6595
+Four,original in thrombectomy only,Jev 0.12,97.26,96.14,98.07,97.07,96.59,97.49,31,1133,1262,6595
+Four,original in thrombectomy only,Jev 0.02,100.00,99.66,100.00,87.68,86.78,88.52,0,1133,1806,6595
+Four,original in thrombectomy only,Cochrane balanced,98.85,98.05,99.33,89.67,88.84,90.45,13,1133,1684,6595
+Four,original in thrombectomy only,Cochrane high-sensitivity filter,99.38,98.73,99.70,66.33,65.07,67.57,7,1133,2965,6595
 Four external,corrected,Jev 0.12,99.55,99.01,99.79,94.15,93.70,94.56,6,1320,1973,12576
 Four external,corrected,Jev 0.02,100.00,99.71,100.00,81.20,80.47,81.91,0,1320,3436,12576
 Four external,corrected,Cochrane balanced,98.48,97.67,99.02,85.28,84.61,85.92,20,1320,2957,12576
@@ -23,3 +30,6 @@ Four external,corrected,"Jev 0.12, no abstract: always retained",99.70,99.22,99.
 Four external,original,Jev 0.12,90.33,88.70,91.75,94.02,93.57,94.45,140,1448,1973,12576
 Four external,original,Jev 0.02,98.96,98.30,99.37,82.00,81.28,82.70,15,1448,3436,12576
 Four external,original,Cochrane balanced,98.20,97.38,98.77,86.21,85.55,86.83,26,1448,2957,12576
+Four external,original in thrombectomy only,Jev 0.12,97.63,96.67,98.31,94.16,93.71,94.58,32,1349,1973,12576
+Four external,original in thrombectomy only,Jev 0.02,100.00,99.72,100.00,81.41,80.68,82.12,0,1349,3436,12576
+Four external,original in thrombectomy only,Cochrane balanced,98.37,97.54,98.92,85.48,84.82,86.12,22,1349,2957,12576
