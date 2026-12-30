@@ -52,8 +52,9 @@ writes the versions it used to `session_info.txt`.
 that was there before the run, so a run from a clean checkout checks that the
 committed results are the ones these scripts give.
 
-Counts in `results/` that were made independently of these scripts, and the
-differences of supplement S5, can be checked without any source data:
+Tables 1, 2, S3 and S4 and supplement S5 can be checked against `results/`
+without any source data, as can counts that were made independently of these
+scripts:
 
 ```sh
 Rscript -e 'testthat::test_dir("tests")'
@@ -61,8 +62,9 @@ Rscript -e 'testthat::test_dir("tests")'
 
 The tests need the `zip` program on your `PATH`.
 
-The revised text of the paper has not yet been compared with these results.
-`06_check_paper.R` prints the numbers for that comparison and says it is pending.
+`06_check_paper.R` recalculates the numbers given in the text of the paper, and
+Tables S1 and S2 as far as the data here allow, and stops if one differs from the
+number as printed (`tests/paper/`).
 
 The results in this directory were calculated with R 4.5.1, dplyr 1.2.1,
 ggplot2 4.0.3, readxl 1.4.5, pROC 1.19.0.1, patchwork 1.3.2 and ragg 1.5.0.
@@ -83,7 +85,7 @@ Figures use Arial where it is installed.
 | Matched cutoffs of the six datasets and their subsets | `results/matched_cutoffs.csv` | `04_analyze_six_datasets.R` |
 | Results by MEDLINE indexing and abstract | `results/by_index_and_abstract.csv` | `04_analyze_six_datasets.R` |
 | Each dataset with its original labels | `results/original_labels_by_dataset.csv` | `04_analyze_six_datasets.R` |
-| Selected numbers in the text of the main paper and supplement | printed on the console | `06_check_paper.R` |
+| Numbers in the text of the main paper and supplement, Tables S1 and S2 | compared on the console | `06_check_paper.R` |
 
 `sensitivity_analyses.csv`, `five_datasets.csv`, `versions.csv` and `auc.csv`
 also hold rows that are not in the paper.
@@ -96,6 +98,8 @@ any result. Functions shared by the scripts are in `utils/`.
 - Figure S1, the flow of the dataset search, and the numbers of that search
   (supplement S2), including the agreement between the two AI reviewers.
 - The numbers of records excluded from each dataset (Table S1).
+- In Table S2, which thrombectomy records were reviewed, and the split of the
+  RCT-labeled records of the five datasets by the AI flag (their sum is checked).
 - The judgments of the six AI models: the 175 flagged records, the agreement
   columns of Table S2, the 157 unanimous changes, the 18 that the clinician
   first declined and the 334 sampled records below 0.12 (supplement S3), and
