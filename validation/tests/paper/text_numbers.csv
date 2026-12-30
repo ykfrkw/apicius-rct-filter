@@ -277,3 +277,20 @@ classifier specificity,74.08
 "without all relabeled, classifier missed and RCT reports [2]",118
 "RCT labels in the CREAT file, random",617
 "RCT labels in the CREAT file, cancer",315
+"corrected labels, classifier [1]",2
+"corrected labels, classifier [2]",98.35
+"corrected labels, classifier [3]",94.17
+"corrected labels, classifier [4]",99.55
+"corrected labels, classifier [5]",73.16
+"corrected labels, classifier [6]",71.23
+"corrected labels, classifier [7]",75.01
+"corrected labels, Jev [1]",0
+"corrected labels, Jev [2]",100.00
+"corrected labels, Jev [3]",96.92
+"corrected labels, Jev [4]",100.00
+"corrected labels, Jev [5]",98.58
+"corrected labels, Jev [6]",97.98
+"corrected labels, Jev [7]",99.00
+"corrected labels, difference from the classifier [1]",1.65
+"corrected labels, difference from the classifier [2]",-1.48
+"corrected labels, difference from the classifier [3]",5.83

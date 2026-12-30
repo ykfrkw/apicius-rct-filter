@@ -71,7 +71,29 @@ check_thrombectomy <- function(records, thrombectomy_path) {
     checked("protocols found by title", nrow(by_title)),
     checked("records relabeled as non-RCT", nrow(relabeled)),
     checked("distributed rows", nrow(read_distributed_rows(thrombectomy_path))),
-    check_planned_results()
+    check_planned_results(),
+    check_corrected_results()
+  )
+}
+
+# The classifier and Jev with the corrected labels (Discussion and S5).
+check_corrected_results <- function() {
+  corrected <- read_table(here::here("results", "thrombectomy_corrected_labels.csv"))
+  rate_columns <- c(
+    "rct_missed", "sensitivity_percent", "sensitivity_percent_ci_low",
+    "sensitivity_percent_ci_high", "specificity_percent", "specificity_percent_ci_low",
+    "specificity_percent_ci_high"
+  )
+  difference_columns <- c("difference_points", "difference_ci_low", "difference_ci_high")
+  classifier <- corrected %>% filter(method == "Cochrane RCT Classifier")
+  jev <- corrected %>% filter(method == "Jev 0.12")
+  bind_rows(
+    checked("corrected labels, classifier", unname(unlist(classifier[rate_columns]))),
+    checked("corrected labels, Jev", unname(unlist(jev[rate_columns]))),
+    checked(
+      "corrected labels, difference from the classifier",
+      unname(unlist(classifier[difference_columns]))
+    )
   )
 }
 

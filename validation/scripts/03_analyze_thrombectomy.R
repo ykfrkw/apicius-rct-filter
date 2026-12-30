@@ -9,10 +9,11 @@
 # Purpose: Recalculate supplement section S5 (the thrombectomy dataset on its own).
 #          thrombectomy_planned.csv is the planned analysis with the labels as distributed; only
 #          its main analysis of 2,230 records is recalculated.
-#          thrombectomy_without_protocols.csv is post hoc.
+#          thrombectomy_without_protocols.csv and thrombectomy_corrected_labels.csv are post hoc.
 # Inputs:  Your own download (zip file or Final_evaluation.xlsx) as the first argument;
 #          data/{scores,thrombectomy_rows,label_changes}.csv.
-# Outputs: results/{thrombectomy_planned,thrombectomy_without_protocols}.csv. Counts and rates.
+# Outputs: results/{thrombectomy_planned,thrombectomy_without_protocols,
+#          thrombectomy_corrected_labels}.csv. Counts and rates.
 # Depends: scripts/00_prepare.R, utils/{thrombectomy,paired}.R.
 # Usage:   Rscript scripts/03_analyze_thrombectomy.R path/to/download.zip
 
@@ -121,10 +122,20 @@ analyze_without_protocols <- function(records) {
     bind_rows()
 }
 
+# The same comparison with the final labels. The decision rule was fixed for the labels as
+# distributed, so no verdict is given. describe_block() reads the reference from distributed_rct.
+analyze_corrected_labels <- function(records) {
+  records %>%
+    mutate(distributed_rct = corrected_rct) %>%
+    describe_block("Corrected labels") %>%
+    select(!verdict)
+}
+
 analyze_thrombectomy <- function(path) {
   records <- read_thrombectomy(path)
   write_result(describe_block(records, "Main analysis"), "thrombectomy_planned.csv")
   write_result(analyze_without_protocols(records), "thrombectomy_without_protocols.csv")
+  write_result(analyze_corrected_labels(records), "thrombectomy_corrected_labels.csv")
   save_session_info()
 }
 
