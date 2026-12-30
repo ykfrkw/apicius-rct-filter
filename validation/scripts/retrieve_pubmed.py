@@ -1,12 +1,11 @@
 """Purpose: Fetch the current title and abstract of the benchmark records from PubMed, for your own use.
-Inputs:  one CSV from ../data; an email address, which NCBI asks for.
-Outputs: one JSON line per record, with a check against the text that was scored.
+Inputs:  ../data/scores.csv or a part of it; an email address, which NCBI asks for.
+Outputs: one JSON line per record.
 Depends: Python 3.12 standard library. No model is called.
 
-Example: python retrieve_pubmed.py ../data/study_type_teller.csv --email you@example.org --out local_input.jsonl
+Example: python retrieve_pubmed.py ../data/scores.csv --email YOUR_ADDRESS --out local_input.jsonl
 """
 import argparse
-import hashlib
 import json
 import time
 import urllib.parse
@@ -51,9 +50,7 @@ def described(record, articles):
     if record["pmid"] not in articles:
         return {"pmid": record["pmid"], "status": "not retrieved"}
     title, abstract = articles[record["pmid"]]
-    fingerprint = hashlib.sha256(f"{title}\n{abstract}".encode()).hexdigest()[:16]
-    return {"pmid": record["pmid"], "title": title, "abstract": abstract, "same_text_as_scored": fingerprint == record["input_sha256_prefix16"],
-            "retrieved_utc": datetime.now(UTC).isoformat()}
+    return {"pmid": record["pmid"], "title": title, "abstract": abstract, "retrieved_utc": datetime.now(UTC).isoformat()}
 
 
 def main():

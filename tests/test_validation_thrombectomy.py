@@ -1,6 +1,5 @@
 """Purpose: Test the reader of the thrombectomy dataset with made-up records.
 Inputs:  temporary files.  Outputs: test results.  Depends: pytest and validation/scripts."""
-import csv
 import hashlib
 import sys
 import zipfile
@@ -47,12 +46,6 @@ def test_only_protocols_labeled_as_rct_are_relabeled():
     assert [r["corrected_rct"] for r in rows] == ["0", "1", "0", "0"]
     assert [r["distributed_rct"] for r in rows] == ["1", "1", "0", "1"]
     assert [r["classifier"] for r in rows] == ["1", "0", "1", "1"]
-
-
-def test_distributed_file_of_thrombectomy_has_no_labels_or_text():
-    with (VALIDATION / "data" / "thrombectomy.csv").open(encoding="utf-8", newline="") as source:
-        header = next(csv.reader(source))
-    assert header == ["distributor_row", "pmid", "jev_1_16_0_score", "balanced", "high_sensitivity", "rct_tag", "medline"]
 
 
 def test_paired_interval_is_symmetric_and_has_width_without_discordant_pairs():

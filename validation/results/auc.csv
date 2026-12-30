@@ -1,0 +1,15 @@
+datasets,labels,records,rct_reports,auc,auc_ci_low,auc_ci_high
+Six,corrected,16049,1889,0.99376,0.99286,0.99465
+Four,corrected,6595,1104,0.99833,0.99771,0.99895
+Four external,corrected,12576,1320,0.99304,0.99197,0.99412
+Two external,corrected,3122,535,0.99912,0.99839,0.99984
+Two development,corrected,3473,569,0.99730,0.99623,0.99836
+Six,thrombectomy as distributed,16049,1918,0.99258,0.99157,0.99359
+Four,thrombectomy as distributed,6595,1133,0.99713,0.99633,0.99794
+Four external,thrombectomy as distributed,12576,1349,0.99123,0.98994,0.99253
+Two external,thrombectomy as distributed,3122,564,0.99720,0.99608,0.99832
+Six,original,16049,2023,0.98396,0.98167,0.98625
+Four,original,6595,1139,0.99562,0.99408,0.99716
+Four external,original,12576,1448,0.97999,0.97695,0.98303
+Two external,original,3122,564,0.99706,0.99591,0.99822
+Two development,original,3473,575,0.99462,0.99209,0.99714

@@ -1,0 +1,185 @@
+dataset,pmid,doi,label_before,label_after,when,reason
+CREAT cancer,23497934,10.1016/j.rmr.2012.10.601,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,23617696,10.1186/1471-2407-13-201,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,23676979,10.3779/j.issn.1009-3419.2013.05.04,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,23843853,10.4048/jbc.2013.16.2.198,non-RCT,RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,23919671,10.1186/1745-6215-14-244,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,24063578,10.1186/1745-6215-14-310,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,24209423,10.1186/1471-2458-13-1057,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,24309632,10.1007/s00784-013-1155-4,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,24833692,10.1136/bmjopen-2014-004990,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,25256813,10.1111/iju.12609,non-RCT,RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,25349070,10.1177/1054773814553298,non-RCT,RCT,second look,clinician confirmed the change proposed by six AI models
+CREAT cancer,25372556,10.1080/01635581.2015.965333,non-RCT,RCT,second look,clinician confirmed the change proposed by six AI models
+CREAT cancer,25428164,10.1186/1745-6215-15-461,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,25796417,10.1016/j.surg.2015.01.022,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,25908311,10.1186/s12885-015-1316-8,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,25962889,10.1016/j.cct.2015.04.015,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,25977821,10.1155/2015/192579,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,27289238,10.1007/s00345-016-1863-x,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,27895393,10.3748/wjg.v22.i41.9039,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,28330753,10.1016/j.cct.2017.03.006,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,28619777,10.1136/bmjopen-2016-015291,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,28623122,10.1016/j.cllc.2017.05.012,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,28693515,10.1186/s12885-017-3437-8,RCT,non-RCT,second look,clinician confirmed the change proposed by six AI models
+CREAT cancer,29075780,10.1001/jamaoncol.2017.3168,non-RCT,RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,29483070,10.2196/resprot.9118,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,29696197,10.1016/j.conctc.2017.08.006,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,30049011,10.1055/a-0650-8073,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,30206162,10.1158/1078-0432.CCR-18-2491,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,30485492,10.1002/jcb.28028,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,30783388,10.5114/wo.2018.82643,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,31444180,10.1136/bmjopen-2018-027860,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,31640763,10.1186/s13063-019-3683-y,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,31729964,10.1186/s12885-019-6289-6,RCT,non-RCT,second look,clinician confirmed the change proposed by six AI models
+CREAT cancer,31823654,10.2217/fon-2019-0611,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,31941523,10.1186/s13063-019-3643-6,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,32087750,10.1186/s13063-020-4157-y,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,32299515,10.1186/s13063-020-4180-z,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,32537238,10.1186/s40814-020-00629-7,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,32593918,10.1016/j.lungcan.2020.06.023,non-RCT,RCT,second look,clinician confirmed the change proposed by six AI models
+CREAT cancer,33221037,10.1016/j.rvsc.2020.11.007,RCT,non-RCT,second look,clinician confirmed the change proposed by six AI models
+CREAT cancer,33237877,10.2196/24264,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,33357231,10.1186/s13058-020-01364-w,non-RCT,RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,33617184,10.1097/CM9.0000000000001329,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,33638278,10.1111/codi.15602,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,33892676,10.1186/s12885-021-08203-x,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,34530750,10.1186/s12885-021-08757-w,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,34692757,10.3389/fsurg.2021.649822,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,34786998,10.1177/03000605211058364,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,34950585,10.3389/fonc.2021.775079,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,35873227,10.3389/fpsyt.2022.892573,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,36417026,10.1007/s10278-022-00732-6,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,36444211,10.1016/j.eclinm.2022.101753,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT cancer,36527425,10.1002/jmri.28570,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,23826760,10.1186/1745-6215-14-196,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,23894038,10.1093/annonc/mdt276,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,23949147,10.1159/000351672,non-RCT,RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,24064124,,RCT,non-RCT,second look,clinician confirmed the change proposed by six AI models
+CREAT random,24096188,10.1016/j.cct.2013.09.016,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,24246819,10.1016/j.cct.2013.11.003,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,24509190,10.1097/SLA.0000000000000499,non-RCT,RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,24571403,10.1111/edt.12103,RCT,non-RCT,second look,clinician confirmed the change proposed by six AI models
+CREAT random,24675507,10.1700/1430.15834,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,24709016,10.1016/j.jad.2014.01.005,non-RCT,RCT,second look,clinician confirmed the change proposed by six AI models
+CREAT random,25134497,10.1186/1472-6882-14-307,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,25231240,10.1186/1472-6874-14-112,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,25384814,10.1370/afm.1710,non-RCT,RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,25497749,10.1016/j.bjan.2014.03.004,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,25888525,10.1186/s12879-015-0873-4,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,25907621,10.1016/j.urolonc.2015.03.013,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,26001913,10.1007/s00415-015-7784-6,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,26075440,10.2217/fon.15.68,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,26083026,10.1371/journal.pone.0129108,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,26257415,10.4103/0019-5049.160946,non-RCT,RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,26678640,10.1016/j.ahj.2015.09.019,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,26858582,10.1186/s12912-016-0130-1,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,26883504,10.1186/s13063-016-1222-7,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,26956161,10.1136/bmjopen-2015-009594,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,27063499,10.1016/j.spinee.2015.12.002,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,27067894,10.1136/bmjopen-2015-010602,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,27399735,10.3390/ijerph13070682,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,27788550,10.1055/s-0042-118070,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,28193189,10.1186/s12884-017-1244-5,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,28323804,10.1097/BOT.0000000000000791,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,28327096,10.1186/s12875-017-0618-0,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,28428892,10.1186/s40814-017-0131-1,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,28450272,10.2196/resprot.6430,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,28508983,10.1007/s13730-016-0230-5,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,28515369,10.1253/circj.CJ-16-1253,non-RCT,RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,28835059,10.3760/cma.j.issn.0376-2491.2017.32.009,non-RCT,RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,28849338,10.1007/s11121-017-0835-8,non-RCT,RCT,second look,clinician confirmed the change proposed by six AI models
+CREAT random,29136453,10.1093/jjco/hyx063,RCT,non-RCT,second look,clinician confirmed the change proposed by six AI models
+CREAT random,29447787,10.1016/j.ahj.2017.12.002,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,29533303,10.1097/QAI.0000000000001679,non-RCT,RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,29696216,10.1016/j.conctc.2017.08.014,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,29788080,10.1093/aje/kwy103,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,30103692,10.1186/s12877-018-0869-1,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,30339722,10.1002/imhj.21749,non-RCT,RCT,second look,clinician confirmed the change proposed by six AI models
+CREAT random,30346987,10.1371/journal.pone.0206042,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,30488231,10.1007/s40259-018-0320-3,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,30904875,10.1136/bmjopen-2018-026608,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,31083192,10.1097/MD.0000000000015507,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,31132996,10.1186/s12888-019-2135-2,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,31145324,10.1097/MD.0000000000015829,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,31217004,10.1186/s12913-019-4235-6,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,31300025,10.1186/s13063-019-3535-9,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,31413541,10.2147/BTT.S175034,RCT,non-RCT,second look,clinician confirmed the change proposed by six AI models
+CREAT random,31420397,10.1136/bmjopen-2019-030648,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,31429811,10.1186/s13063-019-3562-6,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,31765987,10.1016/j.ejca.2019.10.023,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,31965532,10.1007/s11606-020-05658-9,non-RCT,RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,31985067,10.1002/nur.22010,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,31996267,10.1186/s13063-019-4030-z,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,32049857,10.1097/MD.0000000000019197,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,32093742,10.1186/s13063-020-4144-3,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,32211438,10.1183/23120541.00308-2019,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,32311976,10.1097/MD.0000000000019757,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,32332635,10.1097/MD.0000000000019842,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,32546129,10.1186/s12888-020-02697-8,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,32546256,10.1186/s13063-020-04427-7,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,32562057,10.1007/164_2020_365,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,32571859,10.1136/bmjopen-2019-035344,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,32669869,10.2147/JPR.S247182,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,32855968,10.1155/2020/6820179,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,33243811,10.1136/bmjopen-2020-041605,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,33328735,10.2147/TCRM.S272748,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,33347012,10.2106/JBJS.20.01665,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,33912695,10.1016/j.ctro.2021.03.012,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,34570042,10.1097/NNR.0000000000000554,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,34815282,10.1136/bmjopen-2021-051966,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,34922616,10.1186/s13063-021-05897-z,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,35172779,10.1186/s12885-022-09276-y,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,35190406,10.1136/bmjopen-2020-047622,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,35195533,10.2196/26405,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,35222506,10.1159/000519867,non-RCT,RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,35603590,10.1080/09637486.2022.2079117,non-RCT,RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,35636772,10.1136/bmj.o1217,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,35889171,10.3390/microorganisms10071452,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,35997234,10.1080/17461391.2022.2115404,non-RCT,RCT,second look,clinician confirmed the change proposed by six AI models
+CREAT random,36273950,10.1016/j.meddos.2022.09.004,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,36292497,10.3390/healthcare10102050,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+CREAT random,36448651,10.1177/17455057221139673,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+Clinical Hedges,10675072,10.1016/S0140-6736(99)05218-6,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+Clinical Hedges,10675115,10.1016/s0140-6736(99)03097-4,non-RCT,RCT,first review,clinician confirmed the change proposed by six AI models
+Clinical Hedges,10870534,10.5694/j.1326-5377.2000.tb124038.x,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+Clinical Hedges,11004351,10.1016/s0029-7844(00)00958-3,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+Clinical Hedges,11009268,10.1016/s0002-9149(00)01004-3,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+Clinical Hedges,11066187,10.1001/jama.284.18.2361,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+Clinical Hedges,11147612,10.1002/1097-0142(20001201)89:11+<2356::aid-cncr8>3.3.co;2-q,non-RCT,RCT,second look,clinician confirmed the change proposed by six AI models
+Seven journals,31961417,10.1001/jama.2019.20747,non-RCT,RCT,first review,clinician confirmed the change proposed by six AI models
+Seven journals,36112399,10.1056/NEJMoa2208343,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+StudyTypeTeller,22315948,10.1186/1471-2377-12-3,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+StudyTypeTeller,24606601,10.1186/1745-6215-15-74,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+StudyTypeTeller,30071830,10.1186/s12887-018-1190-z,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+StudyTypeTeller,36563534,10.1016/j.jbtep.2022.101833,non-RCT,RCT,second look,clinician confirmed the change proposed by six AI models
+StudyTypeTeller,37550718,10.1186/s13063-023-07521-8,RCT,non-RCT,first review,clinician confirmed the change proposed by six AI models
+Thrombectomy,39491572,10.1016/j.ahj.2024.10.016,RCT,non-RCT,after the results,"protocol, by title"
+Thrombectomy,38134136,10.1371/journal.pone.0289719,RCT,non-RCT,after the results,"protocol, by title"
+Thrombectomy,37350574,10.1177/17474930231186039,RCT,non-RCT,after the results,"protocol, by title"
+Thrombectomy,35169030,10.1136/neurintsurg-2021-018214,RCT,non-RCT,after the results,pooled analysis of several trials
+Thrombectomy,37740419,10.1177/17474930231205213,RCT,non-RCT,after the results,"protocol, by abstract"
+Thrombectomy,37462028,10.1177/17474930231191033,RCT,non-RCT,after the results,"protocol, by title"
+Thrombectomy,37231682,10.1177/23969873231166194,RCT,non-RCT,after the results,"protocol, by title"
+Thrombectomy,39651401,10.2147/VHRM.S486834,RCT,non-RCT,after the results,"protocol, by title"
+Thrombectomy,37474136,10.1136/svn-2023-002433,RCT,non-RCT,after the results,"protocol, by title"
+Thrombectomy,37703948,10.1016/j.ahj.2023.09.002,RCT,non-RCT,after the results,"protocol, by title"
+Thrombectomy,35971654,10.1177/17474930221121429,RCT,non-RCT,after the results,"protocol, by title"
+Thrombectomy,36894360,10.1016/j.carrev.2023.02.012,RCT,non-RCT,after the results,"protocol, by title"
+Thrombectomy,39462241,10.1002/acn3.52236,RCT,non-RCT,after the results,analysis of a cohort study
+Thrombectomy,38569682,10.1136/bmjopen-2023-079197,RCT,non-RCT,after the results,"protocol, by title"
+Thrombectomy,37231688,10.1177/23969873231164790,RCT,non-RCT,after the results,"protocol, by title"
+Thrombectomy,37021200,10.1177/23969873221146383,RCT,non-RCT,after the results,"protocol, by title"
+Thrombectomy,37515459,10.1177/17474930231185275,RCT,non-RCT,after the results,"protocol, by title"
+Thrombectomy,38538057,10.1136/jnis-2024-021502,RCT,non-RCT,after the results,"protocol, by title"
+Thrombectomy,39435713,10.1161/JAHA.124.036765,RCT,non-RCT,after the results,"protocol, by title"
+Thrombectomy,39638275,10.1016/j.ahj.2024.11.016,RCT,non-RCT,after the results,"protocol, by title"
+Thrombectomy,35924814,10.1177/17474930221120345,RCT,non-RCT,after the results,"protocol, by title"
+Thrombectomy,38835061,10.1186/s13063-024-08181-y,RCT,non-RCT,after the results,"protocol, by title"
+Thrombectomy,38124230,10.1136/jnis-2023-021076,RCT,non-RCT,after the results,"protocol, by title"
+Thrombectomy,38439027,10.1186/s13063-024-08015-x,RCT,non-RCT,after the results,"protocol, by title"
+Thrombectomy,39500603,10.1136/bmjopen-2024-091059,RCT,non-RCT,after the results,"protocol, by title"
+Thrombectomy,36329307,10.1007/s12028-022-01618-9,RCT,non-RCT,after the results,"protocol, by title"
+Thrombectomy,39806586,10.1136/bmjopen-2024-093443,RCT,non-RCT,after the results,"protocol, by title"
+Thrombectomy,37949622,10.1136/bmjopen-2023-076476,RCT,non-RCT,after the results,"protocol, by title"
+Thrombectomy,37169399,10.1136/svn-2023-002377,RCT,non-RCT,after the results,"protocol, by title"

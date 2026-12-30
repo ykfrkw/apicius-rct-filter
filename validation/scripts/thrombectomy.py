@@ -1,6 +1,6 @@
 """Purpose: Read the labels of the thrombectomy dataset from your own download and join them to our results.
 Inputs:  the distributor's zip file, or Final_evaluation.xlsx taken from it (https://doi.org/10.17632/2mnnrd7nwb.1,
-         CC BY-NC 4.0); ../data/thrombectomy.csv.
+         CC BY-NC 4.0); ../data/{scores,thrombectomy_rows,label_changes}.csv.
 Outputs: rows in memory only. No title, abstract, label or classifier decision is written.
 Depends: Python 3.12, openpyxl. No model is called."""
 import hashlib
@@ -9,7 +9,7 @@ import re
 import zipfile
 from pathlib import Path
 
-from benchmark import DATA, read_csv
+from benchmark import DATA, THROMBECTOMY, read_csv, read_scores
 
 ZIP_SHA256 = "cb6a0e40ee2cf33832cc632a293469b0b4c45bb5a1eb3665040dec6de0e63a5f"
 WORKBOOK_SHA256 = "c737ebf87f5af5cf663ba8da1872decfbf35b67fc6e5b2790b3897eaa76dd3dc"
@@ -17,7 +17,12 @@ WORKBOOK_NAME = "Final_evaluation.xlsx"
 # The rule of supplement section S9, applied to the records labeled as RCTs.
 PROTOCOL_TITLE = re.compile(r"\bprotocol|\brationale\b|\bdesign of\b|\band design\b", re.IGNORECASE)
 PROTOCOL_BY_ABSTRACT = "37740419"
-RECORDS, LABELED_RCT, PROTOCOLS = 2230, 147, 27
+# Other RCT-labeled records that the author judged not to report one randomized trial or its secondary analysis.
+NOT_ONE_TRIAL = {
+    "35169030": "pooled analysis of several trials",
+    "39462241": "analysis of a cohort study",
+}
+RECORDS, LABELED_RCT, RELABELED = 2230, 147, 29
 
 
 def workbook_bytes(path):
@@ -54,20 +59,29 @@ def is_protocol(pmid, title):
 
 
 def labeled(records, given):
-    """Our per-record results with the label as distributed and with protocols counted as non-RCT."""
+    """Our per-record results with the label as distributed and with protocols and the two records of NOT_ONE_TRIAL counted as non-RCT."""
     rows = []
     for record in records:
         title, is_rct, is_kept_by_classifier = given[int(record["distributor_row"])]
-        is_relabeled = is_rct and is_protocol(record["pmid"], title)
-        rows.append({**record, "cohort": "Thrombectomy", "distributed_rct": str(int(is_rct)), "corrected_rct": str(int(is_rct and not is_relabeled)),
+        is_relabeled = is_rct and (record["pmid"] in NOT_ONE_TRIAL or is_protocol(record["pmid"], title))
+        rows.append({**record, "cohort": THROMBECTOMY, "distributed_rct": str(int(is_rct)), "corrected_rct": str(int(is_rct and not is_relabeled)),
                      "classifier": str(int(is_kept_by_classifier)), "has_protocol_title": bool(PROTOCOL_TITLE.search(title))})
     return rows
 
 
+def our_results():
+    """Our per-record results with the row number of each record in the distributor's file."""
+    scored = {r["pmid"]: r for r in read_scores(THROMBECTOMY)}
+    return [{**scored[r["pmid"]], **r} for r in read_csv(DATA / "thrombectomy_rows.csv")]
+
+
 def thrombectomy_rows(path):
     """The records of the main analysis."""
-    rows = labeled(read_csv(DATA / "thrombectomy.csv"), distributed_rows(workbook_bytes(path)))
+    rows = labeled(our_results(), distributed_rows(workbook_bytes(path)))
     found = tuple(sum(r[column] == "1" for r in rows) for column in ("distributed_rct", "corrected_rct"))
-    if (len(rows), *found) != (RECORDS, LABELED_RCT, LABELED_RCT - PROTOCOLS):
-        raise SystemExit(f"Expected {RECORDS} records with {LABELED_RCT} and {LABELED_RCT - PROTOCOLS} RCT reports, found {len(rows)} with {found}")
+    if (len(rows), *found) != (RECORDS, LABELED_RCT, LABELED_RCT - RELABELED):
+        raise SystemExit(f"Expected {RECORDS} records with {LABELED_RCT} and {LABELED_RCT - RELABELED} RCT reports, found {len(rows)} with {found}")
+    listed = {r["pmid"] for r in read_csv(DATA / "label_changes.csv") if r["dataset"] == THROMBECTOMY}
+    if {r["pmid"] for r in rows if r["distributed_rct"] != r["corrected_rct"]} != listed:
+        raise SystemExit("The relabeled thrombectomy records differ from those in label_changes.csv")
     return rows

@@ -1,5 +1,5 @@
 """Purpose: Shared names and calculations for the benchmark scripts.
-Inputs:  rows of reference_local.csv, made by reconstruct_reference.py.
+Inputs:  ../data/scores.csv; rows of reference_local.csv, made by reconstruct_reference.py.
 Outputs: functions only.
 Depends: Python 3.12 standard library."""
 import csv
@@ -10,6 +10,7 @@ VALIDATION = Path(__file__).resolve().parent.parent
 DATA = VALIDATION / "data"
 FIVE = ("StudyTypeTeller", "Clinical Hedges", "Seven journals", "CREAT random", "CREAT cancer")
 Z_95 = 1.959963984540054
+THROMBECTOMY = "Thrombectomy"
 DATASET_GROUPS = {"Five": FIVE, "Three unconditioned": FIVE[:3], "Three external": FIVE[2:]}
 SCORE_COLUMN = {"1.16": "jev_1_16_0_score", "1.14": "jev_1_14_0_score"}
 ACCURACY_HEADER = [f"{name}{end}" for name in ("sensitivity_percent", "specificity_percent") for end in ("", "_ci_low", "_ci_high")]
@@ -19,6 +20,12 @@ ACCURACY_HEADER += ["rct_reports_missed", "rct_reports", "retained", "records"]
 def read_csv(path):
     with Path(path).open(encoding="utf-8-sig", newline="") as source:
         return list(csv.DictReader(source))
+
+
+def read_scores(dataset=None):
+    """The rows of scores.csv, for one dataset or for all of them."""
+    rows = read_csv(DATA / "scores.csv")
+    return rows if dataset is None else [r for r in rows if r["dataset"] == dataset]
 
 
 def write_csv(name, header, rows):

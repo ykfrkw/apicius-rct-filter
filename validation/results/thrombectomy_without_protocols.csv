@@ -7,3 +7,7 @@ Without all 27 protocols,Jev 0.12,120,0,30,2053,100.00,96.90,100.00,98.56,97.95,
 Without all 27 protocols,Cochrane balanced,117,3,258,1825,97.50,92.91,99.15,87.61,86.13,88.96,375,2.50,-0.68,7.09,at least as good
 Without all 27 protocols,Cochrane high-sensitivity,119,1,844,1239,99.17,95.43,99.85,59.48,57.36,61.57,963,0.83,-2.29,4.57,inconclusive
 Without all 27 protocols,Cochrane RCT Classifier,118,2,540,1543,98.33,94.13,99.54,74.08,72.15,75.91,658,1.67,-1.49,5.87,
+Without all 29 records relabeled as non-RCT,Jev 0.12,118,0,30,2053,100.00,96.85,100.00,98.56,97.95,98.99,148,,,,
+Without all 29 records relabeled as non-RCT,Cochrane balanced,117,1,258,1825,99.15,95.36,99.85,87.61,86.13,88.96,375,0.85,-2.33,4.64,inconclusive
+Without all 29 records relabeled as non-RCT,Cochrane high-sensitivity,118,0,844,1239,100.00,96.85,100.00,59.48,57.36,61.57,962,0.00,-3.15,3.15,inconclusive
+Without all 29 records relabeled as non-RCT,Cochrane RCT Classifier,116,2,540,1543,98.31,94.03,99.53,74.08,72.15,75.91,656,1.69,-1.51,5.97,
