@@ -26,7 +26,7 @@ KNOWN_SHA256 <- hash_bytes(WORKBOOK)
 # A zip file holding one member, in a new temporary folder.
 zip_one_file <- function(member, content) {
   folder <- tempfile()
-  dir.create(file.path(folder, dirname(member)), recursive = TRUE)
+  dir.create(file.path(folder, dirname(member)), recursive = TRUE, showWarnings = FALSE)
   writeBin(content, file.path(folder, member))
   archive <- file.path(folder, "download.zip")
   previous <- setwd(folder)
@@ -51,7 +51,7 @@ test_that("another version is refused", {
   expect_error(suppressMessages(read_workbook_bytes(archive, KNOWN_SHA256)), "version")
 })
 
-test_that("only protocols labeled as RCT are relabeled", {
+test_that("labels follow label_changes.csv, not the wording of titles", {
   records <- tibble(distributor_row = as.character(2:5), pmid = c("1", "2", "3", "37740419"))
   given <- tibble(
     distributor_row = as.character(2:5),
@@ -59,10 +59,20 @@ test_that("only protocols labeled as RCT are relabeled", {
     is_labeled_rct = c(TRUE, TRUE, FALSE, TRUE),
     is_kept_by_classifier = c(TRUE, FALSE, TRUE, TRUE)
   )
-  rows <- label_records(records, given)
-  expect_identical(rows$corrected_rct, c("0", "1", "0", "0"))
+  changes <- tibble(
+    pmid = c("2", "3", "37740419"), label_before = c("RCT", "non-RCT", "RCT"),
+    label_after = c("non-RCT", "RCT", "non-RCT"),
+    when = c("first review", "first review", "review of missed records")
+  )
+  rows <- label_records(records, given, changes)
+  # The first title names a protocol but is not listed, so its label stays.
+  expect_identical(rows$corrected_rct, c("1", "0", "1", "0"))
+  expect_identical(rows$before_missed_review_rct, c("1", "0", "1", "1"))
   expect_identical(rows$distributed_rct, c("1", "1", "0", "1"))
+  expect_identical(rows$has_protocol_title, c(TRUE, FALSE, TRUE, FALSE))
   expect_identical(rows$classifier, c("1", "0", "1", "1"))
+  wrong_start <- changes %>% mutate(label_before = "non-RCT")
+  expect_error(label_records(records, given, wrong_start), "does not start")
 })
 
 test_that("the paired interval is symmetric and has width without discordant pairs", {

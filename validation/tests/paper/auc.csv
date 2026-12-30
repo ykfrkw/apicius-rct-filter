@@ -1,5 +1,0 @@
-datasets,auc,auc_ci_low,auc_ci_high
-Six,0.994,0.993,0.995
-Four,0.998,0.998,0.999
-Four external,0.993,0.992,0.994
-Two external,0.999,0.998,1.000

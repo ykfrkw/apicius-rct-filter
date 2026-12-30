@@ -43,12 +43,12 @@ test_that("every thrombectomy record has a row number", {
 test_that("label changes", {
   changes <- read_data("label_changes.csv")
   expect_true(all(key_records(changes) %in% key_records(read_scores())))
-  expect_identical(nrow(changes), 184L)
+  expect_identical(nrow(changes), 196L)
   expect_identical(anyDuplicated(key_records(changes)), 0L)
   counts <- c(table(changes$when))
   expect_identical(
-    counts[c("first review", "second look", "after the results")],
-    c("first review" = 139L, "second look" = 16L, "after the results" = 29L)
+    counts[c("first review", "second look", "review of missed records")],
+    c("first review" = 169L, "second look" = 16L, "review of missed records" = 11L)
   )
   expect_length(counts, 3)
   is_swapped <- map2_lgl(changes$label_before, changes$label_after, function(before, after) {
