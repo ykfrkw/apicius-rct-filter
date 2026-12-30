@@ -21,6 +21,39 @@ The filter looks for reports of trial results. Protocols without results and
 ongoing trials are meant to score low, so search for them separately, for
 example in trial registries.
 
+## Quick start: ask an AI assistant
+
+You need your own API key for Jev, the AI model that does the scoring. Create
+one in the [TypeSafe console](https://console.typesafe.ai/keys). Use of Jev is
+charged to your account there, separately from ChatGPT or Claude.
+
+Then paste this into an assistant that can run commands on your computer, such
+as Claude Code or Codex. In an ordinary ChatGPT or Claude chat, it can only
+guide you while you run the commands yourself.
+
+```text
+Help me find reports of randomized trials in my reference list with APICIUS RCT
+Filter: https://github.com/ykfrkw/apicius-rct-filter
+
+1. Read the README in that repository and follow it.
+2. Check that I have Python 3.12 or later, then install the filter in a virtual
+   environment.
+3. Tell me how to set my Jev API key as the environment variable
+   TYPESAFE_AI_API_KEY in my own terminal. Never ask me to paste the key into
+   this chat, and do not print it or save it in a file.
+4. Ask me where my reference file is (RIS, NBIB, CSV, TSV, or a list of PMIDs or
+   DOIs).
+5. Run "rct-filter score" on it. Show me the estimated cost and wait for my yes
+   before you accept it.
+6. Split the results at the recommended cutoff of 0.12. Ask me first whether the
+   file holds all of my search results.
+7. Tell me how many records were kept, left out and held, and which file to
+   import into my screening tool. Remind me that a cutoff can miss trials and
+   that protocols and ongoing trials need a separate search.
+```
+
+The assistant may read your reference file, so check that you may share it.
+
 ## Install
 
 Use Python 3.12 or later. Run these commands in a virtual environment.
