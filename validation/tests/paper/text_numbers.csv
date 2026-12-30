@@ -1,0 +1,279 @@
+name,paper
+Six AUC and 95% CI [1],0.994
+Six AUC and 95% CI [2],0.993
+Six AUC and 95% CI [3],0.995
+Four AUC and 95% CI [1],0.999
+Four AUC and 95% CI [2],0.998
+Four AUC and 95% CI [3],0.999
+Four external AUC and 95% CI [1],0.993
+Four external AUC and 95% CI [2],0.992
+Four external AUC and 95% CI [3],0.994
+Two external AUC and 95% CI [1],0.999
+Two external AUC and 95% CI [2],0.998
+Two external AUC and 95% CI [3],1.000
+Six jev sensitivity and specificity [1],99.79
+Six jev sensitivity and specificity [2],94.61
+"Six jev missed, RCT reports, retained, records [1]",4
+"Six jev missed, RCT reports, retained, records [2]",1883
+"Six jev missed, RCT reports, retained, records [3]",2643
+"Six jev missed, RCT reports, retained, records [4]",16049
+Six balanced sensitivity and specificity [1],98.83
+Six balanced sensitivity and specificity [2],86.70
+"Six balanced missed, RCT reports, retained, records [1]",22
+"Six balanced missed, RCT reports, retained, records [2]",1883
+"Six balanced missed, RCT reports, retained, records [3]",3745
+"Six balanced missed, RCT reports, retained, records [4]",16049
+Six tag sensitivity and specificity [1],85.77
+Six tag sensitivity and specificity [2],96.85
+"Six tag missed, RCT reports, retained, records [1]",268
+"Six tag missed, RCT reports, retained, records [2]",1883
+"Six tag missed, RCT reports, retained, records [3]",2061
+"Six tag missed, RCT reports, retained, records [4]",16049
+Four jev sensitivity and specificity [1],99.82
+Four jev sensitivity and specificity [2],97.09
+"Four jev missed, RCT reports, retained, records [1]",2
+"Four jev missed, RCT reports, retained, records [2]",1104
+"Four jev missed, RCT reports, retained, records [3]",1262
+"Four jev missed, RCT reports, retained, records [4]",6595
+Four balanced sensitivity and specificity [1],99.28
+Four balanced sensitivity and specificity [2],89.29
+"Four balanced missed, RCT reports, retained, records [1]",8
+"Four balanced missed, RCT reports, retained, records [2]",1104
+"Four balanced missed, RCT reports, retained, records [3]",1684
+"Four balanced missed, RCT reports, retained, records [4]",6595
+Four high sensitivity and specificity [1],99.64
+Four high sensitivity and specificity [2],66.04
+"Four high missed, RCT reports, retained, records [1]",4
+"Four high missed, RCT reports, retained, records [2]",1104
+"Four high missed, RCT reports, retained, records [3]",2965
+"Four high missed, RCT reports, retained, records [4]",6595
+Four tag sensitivity and specificity [1],94.47
+Four tag sensitivity and specificity [2],98.65
+"Four tag missed, RCT reports, retained, records [1]",61
+"Four tag missed, RCT reports, retained, records [2]",1104
+"Four tag missed, RCT reports, retained, records [3]",1117
+"Four tag missed, RCT reports, retained, records [4]",6595
+Four external jev sensitivity and specificity [1],99.85
+Four external jev sensitivity and specificity [2],94.16
+"Four external jev missed, RCT reports, retained, records [1]",2
+"Four external jev missed, RCT reports, retained, records [2]",1317
+"Four external jev missed, RCT reports, retained, records [3]",1973
+"Four external jev missed, RCT reports, retained, records [4]",12576
+Four external balanced sensitivity and specificity [1],98.71
+Four external balanced sensitivity and specificity [2],85.28
+"Four external balanced missed, RCT reports, retained, records [1]",17
+"Four external balanced missed, RCT reports, retained, records [2]",1317
+"Four external balanced missed, RCT reports, retained, records [3]",2957
+"Four external balanced missed, RCT reports, retained, records [4]",12576
+Four external tag sensitivity and specificity [1],81.32
+Four external tag sensitivity and specificity [2],96.47
+"Four external tag missed, RCT reports, retained, records [1]",246
+"Four external tag missed, RCT reports, retained, records [2]",1317
+"Four external tag missed, RCT reports, retained, records [3]",1469
+"Four external tag missed, RCT reports, retained, records [4]",12576
+Two external jev sensitivity and specificity [1],100.00
+Two external jev sensitivity and specificity [2],97.91
+"Two external jev missed, RCT reports, retained, records [1]",0
+"Two external jev missed, RCT reports, retained, records [2]",538
+"Two external jev missed, RCT reports, retained, records [3]",592
+"Two external jev missed, RCT reports, retained, records [4]",3122
+Two external balanced sensitivity and specificity [1],99.44
+Two external balanced sensitivity and specificity [2],86.03
+"Two external balanced missed, RCT reports, retained, records [1]",3
+"Two external balanced missed, RCT reports, retained, records [2]",538
+"Two external balanced missed, RCT reports, retained, records [3]",896
+"Two external balanced missed, RCT reports, retained, records [4]",3122
+Two external high sensitivity and specificity [1],100.00
+Two external high sensitivity and specificity [2],57.74
+"Two external high missed, RCT reports, retained, records [1]",0
+"Two external high missed, RCT reports, retained, records [2]",538
+"Two external high missed, RCT reports, retained, records [3]",1630
+"Two external high missed, RCT reports, retained, records [4]",3122
+Two external tag sensitivity and specificity [1],92.75
+Two external tag sensitivity and specificity [2],98.99
+"Two external tag missed, RCT reports, retained, records [1]",39
+"Two external tag missed, RCT reports, retained, records [2]",538
+"Two external tag missed, RCT reports, retained, records [3]",525
+"Two external tag missed, RCT reports, retained, records [4]",3122
+"Six, percent fewer than balanced",29
+"Four, percent fewer than high filter",57
+"Four external, percent fewer than balanced",33
+"Four, more specific than both filters",TRUE
+"Two external, more specific than both filters",TRUE
+"Four, sensitivity CIs overlap with both filters",TRUE
+tag has the highest specificity in six,TRUE
+tag misses one in how many,7
+"cutoff 0.02, missed and retained [1]",0
+"cutoff 0.02, missed and retained [2]",4398
+cutoff 0.02 retains more than balanced,TRUE
+one decimal in the discussion [1],99.8
+one decimal in the discussion [2],94.6
+one decimal in the discussion [3],98.8
+one decimal in the discussion [4],86.7
+"matched cutoffs: six balanced, four high [1]",0.31
+"matched cutoffs: six balanced, four high [2]",0.25
+every matched cutoff above 0.12,TRUE
+percent without an abstract,4.1
+all retained: missed,2
+all retained: retained,3196
+all retained: sensitivity and specificity [1],99.89
+all retained: sensitivity and specificity [2],90.72
+all retained: percent fewer than balanced,15
+all retained: records added,553
+"Clinical Hedges, retained by the balanced filter",468
+"without review: Jev missed, RCT reports [1]",11
+"without review: Jev missed, RCT reports [2]",1894
+without review: balanced missed,30
+without review: sensitivity of Jev and balanced [1],99.42
+without review: sensitivity of Jev and balanced [2],98.42
+filter then Jev: sensitivity and specificity [1],99.46
+filter then Jev: sensitivity and specificity [2],97.45
+weighted: above balanced in both,TRUE
+weighted: above high filter in both,TRUE
+"weighted, all retained: less specific than balanced",TRUE
+"datasets, external datasets [1]",6
+"datasets, external datasets [2]",4
+records in the two CREAT datasets,9454
+original CREAT RCT labels,884
+open-license abstracts,2405
+changes confirmed without blinding,16
+labels changed in all,196
+RCT to non-RCT,168
+non-RCT to RCT,28
+confirmed in the first review,169
+confirmed in the second look,16
+changed in five datasets,164
+"five datasets, RCT to non-RCT",139
+"CREAT, RCT to non-RCT",126
+"CREAT, non-RCT to RCT",21
+changed in the first step,185
+changed in the review of missed records,11
+"confirmed in the first review, five datasets",139
+thrombectomy labels changed,32
+"thrombectomy, confirmed in the first step",30
+"thrombectomy, protocols among them",27
+"thrombectomy, changed to RCT",3
+PMIDs of the pooled analysis and the cohort study [1],35169030
+PMIDs of the pooled analysis and the cohort study [2],39462241
+missed records reviewed,37
+missed records relabeled,11
+"relabeled, missed by both",4
+"relabeled, missed by Jev only",3
+"relabeled, missed by the balanced filter only",4
+records reassessed,733
+corrected RCT reports among them,149
+corrected RCT reports in five datasets,1762
+records without an abstract,652
+RCT reports without an abstract,31
+missed by Jev,2
+missed by the balanced filter,0
+"Clinical Hedges, retained with all of them",608
+records without MEDLINE indexing,1232
+tagged among them,0
+RCT reports among them,136
+retained by Jev,135
+retained by the balanced filter,127
+indexed RCT reports,1747
+"indexed, retained by the tag",1615
+"indexed, retained by Jev",1744
+"indexed, retained by the balanced filter",1734
+Six datasets original RCT labels,2023
+"Six datasets missed, original labels: jev [1]",152
+"Six datasets missed, original labels: balanced [2]",37
+Four external original RCT labels,1448
+"Four external missed, original labels: jev [1]",140
+"Four external missed, original labels: balanced [2]",26
+Four without CREAT original RCT labels,1139
+"Four without CREAT missed, original labels: jev [1]",38
+"Four without CREAT missed, original labels: balanced [2]",17
+"Four without CREAT missed, original labels: high [3]",10
+"missed by Jev with original labels, changed to non-RCT",148
+CREAT cutoffs matching the balanced filter in both,0
+"versions, five datasets, final: missed, RCT reports, retained [1]",5
+"versions, five datasets, final: missed, RCT reports, retained [2]",1762
+"versions, five datasets, final: missed, RCT reports, retained [3]",2718
+"versions, five datasets, final: missed, RCT reports, retained [4]",4
+"versions, five datasets, final: missed, RCT reports, retained [5]",1762
+"versions, five datasets, final: missed, RCT reports, retained [6]",2492
+"versions, seven journals and CREAT, final: missed, RCT reports, retained [1]",2
+"versions, seven journals and CREAT, final: missed, RCT reports, retained [2]",1196
+"versions, seven journals and CREAT, final: missed, RCT reports, retained [3]",2023
+"versions, seven journals and CREAT, final: missed, RCT reports, retained [4]",2
+"versions, seven journals and CREAT, final: missed, RCT reports, retained [5]",1196
+"versions, seven journals and CREAT, final: missed, RCT reports, retained [6]",1822
+"versions, five datasets, without review: missed, RCT reports, retained [1]",8
+"versions, five datasets, without review: missed, RCT reports, retained [2]",1771
+"versions, five datasets, without review: missed, RCT reports, retained [3]",2718
+"versions, five datasets, without review: missed, RCT reports, retained [4]",11
+"versions, five datasets, without review: missed, RCT reports, retained [5]",1771
+"versions, five datasets, without review: missed, RCT reports, retained [6]",2492
+"versions, seven journals and CREAT, without review: missed, RCT reports, retained [1]",2
+"versions, seven journals and CREAT, without review: missed, RCT reports, retained [2]",1202
+"versions, seven journals and CREAT, without review: missed, RCT reports, retained [3]",2023
+"versions, seven journals and CREAT, without review: missed, RCT reports, retained [4]",6
+"versions, seven journals and CREAT, without review: missed, RCT reports, retained [5]",1202
+"versions, seven journals and CREAT, without review: missed, RCT reports, retained [6]",1822
+"AUC in five datasets, both versions [1]",0.993
+"AUC in five datasets, both versions [2]",0.993
+RCT reports retained by one version only [1],1
+RCT reports retained by one version only [2],1
+"McNemar P, RCT reports",1.00
+other records retained by one version only [1],239
+other records retained by one version only [2],38
+"McNemar P below 0.001, other records",TRUE
+"second look, RCT to non-RCT",7
+"of those, missed by Jev",7
+"second look, non-RCT to RCT",9
+"of those, retained by Jev",9
+"1.14.0 at 0.16 against the balanced filter, sensitivity [1]",92.5 vs 98.1
+"1.14.0 at 0.16 against the balanced filter, sensitivity [2]",89.1 vs 97.0
+"1.14.0 at 0.16 against the balanced filter, sensitivity [3]",100.0 vs 99.3
+weighted matched cutoffs [1],58
+weighted matched cutoffs [2],58
+unweighted matched cutoffs [1],31
+unweighted matched cutoffs [2],25
+cutoff of the rule fixed for 1.16.0 [1],2
+cutoff of the rule fixed for 1.16.0 [2],2
+"StudyTypeTeller, specificity with no RCT missed",96.9
+"Clinical Hedges, balanced filter with original labels [1]",97.4
+"Clinical Hedges, balanced filter with original labels [2]",90.3
+"Clinical Hedges, AUC of the final question",0.988
+thrombectomy records labeled RCT,147
+labeled RCT and missed by Jev,26
+"of those, protocols",26
+labeled RCT and missed by the balanced filter,3
+labeled RCT and missed by the high filter,1
+labeled RCT and missed by the classifier,2
+protocols,27
+protocols removed by Jev,26
+protocols kept by the balanced filter,27
+protocols kept by the high filter,27
+protocols found by title,26
+records relabeled as non-RCT,29
+distributed rows,2252
+"planned difference, balanced [1]",-15.65
+"planned difference, balanced [2]",-22.97
+"planned difference, balanced [3]",-9.23
+"planned difference, high [1]",-17.01
+"planned difference, high [2]",-24.09
+"planned difference, high [3]",-11.24
+"planned difference, classifier [1]",-16.33
+"planned difference, classifier [2]",-23.53
+"planned difference, classifier [3]",-10.21
+classifier specificity,74.08
+"without all relabeled, balanced [1]",0.85
+"without all relabeled, balanced [2]",-2.33
+"without all relabeled, balanced [3]",4.64
+"without all relabeled, high [1]",0.00
+"without all relabeled, high [2]",-3.15
+"without all relabeled, high [3]",3.15
+"without protocols, balanced [1]",2.50
+"without protocols, balanced [2]",-0.68
+"without protocols, balanced [3]",7.09
+"without those found by title, balanced [1]",1.65
+"without those found by title, balanced [2]",-2.34
+"without those found by title, balanced [3]",6.33
+"without all relabeled, classifier missed and RCT reports [1]",2
+"without all relabeled, classifier missed and RCT reports [2]",118
+"RCT labels in the CREAT file, random",617
+"RCT labels in the CREAT file, cancer",315

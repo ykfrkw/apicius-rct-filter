@@ -1,15 +1,15 @@
 datasets,method,cutoff,sensitivity_percent,sensitivity_percent_ci_low,sensitivity_percent_ci_high,specificity_percent,specificity_percent_ci_low,specificity_percent_ci_high,rct_reports_missed,rct_reports,retained,records
-Five,Cochrane balanced,,98.48,97.79,98.95,86.73,86.11,87.32,27,1771,3343,13819
-Five,"Jev, title alone if no abstract (recommended)",0.12,99.38,98.89,99.65,93.92,93.48,94.34,11,1771,2492,13819
-Five,"Jev, always retained if no abstract (optional)",0.12,99.66,99.26,99.84,89.38,88.81,89.91,6,1771,3045,13819
-Five,Jev (matched to balanced),0.30,98.48,97.79,98.95,95.39,95.00,95.75,27,1771,2300,13819
-Three unconditioned,Cochrane balanced,,98.99,98.14,99.45,90.94,89.93,91.87,10,986,1282,4365
-Three unconditioned,Cochrane high-sensitivity filter,,99.39,98.68,99.72,70.55,68.99,72.07,6,986,1975,4365
-Three unconditioned,"Jev, title alone if no abstract (recommended)",0.12,99.49,98.82,99.78,96.15,95.45,96.75,5,986,1111,4365
-Three unconditioned,"Jev, always retained if no abstract (optional)",0.12,99.80,99.26,99.94,91.45,90.46,92.34,2,986,1273,4365
-Three unconditioned,Jev (matched to balanced),0.31,98.99,98.14,99.45,97.22,96.61,97.72,10,986,1070,4365
-Three unconditioned,Jev (matched to high-sensitivity filter),0.18,99.39,98.68,99.72,96.57,95.90,97.13,6,986,1096,4365
-Three external,Cochrane balanced,,98.42,97.54,98.99,85.00,84.25,85.71,19,1202,2555,10346
-Three external,"Jev, title alone if no abstract (recommended)",0.12,99.50,98.92,99.77,93.15,92.62,93.65,6,1202,1822,10346
-Three external,"Jev, always retained if no abstract (optional)",0.12,99.67,99.15,99.87,88.89,88.23,89.52,4,1202,2214,10346
-Three external,Jev (matched to balanced),0.33,98.42,97.54,98.99,94.85,94.38,95.28,19,1202,1654,10346
+Five,Cochrane balanced,,98.81,98.18,99.22,86.71,86.10,87.31,21,1762,3343,13819
+Five,"Jev, title alone if no abstract (recommended)",0.12,99.77,99.42,99.91,93.91,93.47,94.33,4,1762,2492,13819
+Five,"Jev, always retained if no abstract (optional)",0.12,99.89,99.59,99.97,89.34,88.78,89.88,2,1762,3045,13819
+Five,Jev (matched to balanced),0.31,98.81,98.18,99.22,95.43,95.04,95.79,21,1762,2292,13819
+Three unconditioned,Cochrane balanced,,99.29,98.54,99.65,90.95,89.94,91.87,7,983,1282,4365
+Three unconditioned,Cochrane high-sensitivity filter,,99.59,98.96,99.84,70.55,68.99,72.06,4,983,1975,4365
+Three unconditioned,"Jev, title alone if no abstract (recommended)",0.12,99.80,99.26,99.94,96.16,95.45,96.75,2,983,1111,4365
+Three unconditioned,"Jev, always retained if no abstract (optional)",0.12,100.00,99.61,100.00,91.43,90.43,92.32,0,983,1273,4365
+Three unconditioned,Jev (matched to balanced),0.31,99.29,98.54,99.65,97.22,96.61,97.72,7,983,1070,4365
+Three unconditioned,Jev (matched to high-sensitivity filter),0.25,99.59,98.96,99.84,96.95,96.32,97.48,4,983,1082,4365
+Three external,Cochrane balanced,,98.66,97.84,99.17,84.97,84.23,85.69,16,1196,2555,10346
+Three external,"Jev, title alone if no abstract (recommended)",0.12,99.83,99.39,99.95,93.14,92.60,93.64,2,1196,1822,10346
+Three external,"Jev, always retained if no abstract (optional)",0.12,99.83,99.39,99.95,88.85,88.19,89.48,2,1196,2214,10346
+Three external,Jev (matched to balanced),0.33,98.75,97.94,99.24,94.83,94.36,95.27,15,1196,1654,10346

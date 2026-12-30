@@ -159,15 +159,16 @@ and abstracts in plain text. Protect the output folder.
 ## Validation
 
 The paper pools six datasets (16,049 records). The main pooled analysis was added
-after the results were known. It counts 29 thrombectomy records, which their
-dataset labels as randomized trials, as other records: 27 protocols, 1 pooled
-analysis and 1 analysis of a cohort study. In the other five datasets, only 155
-label changes confirmed by a clinician were applied; most labels were not
-reviewed.
+after the results were known. It uses labels changed in 196 records, after
+results had been seen: six AI models and then the author checked records of all
+six datasets, and the author then judged the records that Jev at 0.12 or the
+balanced filter missed. That last step looked only at missed records, so it
+favors both; results without it are given. Most labels were not
+reviewed by a person.
 
 On the thrombectomy dataset alone, the planned analysis with its original labels
 did not meet our criterion for being at least as good as either Cochrane filter.
-In post hoc analyses, the criterion against the balanced filter was met with only
+In post hoc analyses that leave records out, the criterion against the balanced filter was met with only
 the 27 protocols left out, but not with only the 26 found by title, and the
 comparison was inconclusive with all 29 left out.
 

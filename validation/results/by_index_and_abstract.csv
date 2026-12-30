@@ -1,0 +1,169 @@
+datasets,labels,subgroup,method,sensitivity_percent,sensitivity_percent_ci_low,sensitivity_percent_ci_high,specificity_percent,specificity_percent_ci_low,specificity_percent_ci_high,rct_reports_missed,rct_reports,retained,records
+Six,corrected,indexed in MEDLINE,PubMed RCT tag,92.44,91.11,93.59,96.59,96.26,96.89,132,1747,2061,14817
+Six,corrected,indexed in MEDLINE,Cochrane balanced,99.26,98.73,99.56,87.16,86.58,87.72,13,1747,3412,14817
+Six,corrected,indexed in MEDLINE,Jev (recommended),99.83,99.50,99.94,94.70,94.30,95.07,3,1747,2437,14817
+Six,corrected,not indexed in MEDLINE,PubMed RCT tag,0.00,0.00,2.75,100.00,99.65,100.00,136,136,0,1232
+Six,corrected,not indexed in MEDLINE,Cochrane balanced,93.38,87.90,96.48,81.20,78.78,83.41,9,136,333,1232
+Six,corrected,not indexed in MEDLINE,Jev (recommended),99.26,95.95,99.87,93.52,91.91,94.83,1,136,206,1232
+Six,corrected,with an abstract,PubMed RCT tag,86.66,85.04,88.14,96.74,96.43,97.03,247,1852,2046,15397
+Six,corrected,with an abstract,Cochrane balanced,98.81,98.21,99.21,86.49,85.90,87.05,22,1852,3660,15397
+Six,corrected,with an abstract,Jev (recommended),99.89,99.61,99.97,94.88,94.49,95.24,2,1852,2544,15397
+Six,corrected,without an abstract,PubMed RCT tag,32.26,18.57,49.86,99.19,98.13,99.66,21,31,15,652
+Six,corrected,without an abstract,Cochrane balanced,100.00,88.97,100.00,91.30,88.83,93.27,0,31,85,652
+Six,corrected,without an abstract,Jev (recommended),93.55,79.28,98.21,88.73,86.00,90.98,2,31,99,652
+Four,corrected,indexed in MEDLINE,PubMed RCT tag,94.65,93.16,95.83,98.65,98.30,98.92,59,1102,1117,6567
+Four,corrected,indexed in MEDLINE,Cochrane balanced,99.27,98.57,99.63,89.24,88.39,90.03,8,1102,1682,6567
+Four,corrected,indexed in MEDLINE,Cochrane high-sensitivity filter,99.64,99.07,99.86,65.97,64.70,67.21,4,1102,2958,6567
+Four,corrected,indexed in MEDLINE,Jev (recommended),99.82,99.34,99.95,97.07,96.59,97.49,2,1102,1260,6567
+Four,corrected,not indexed in MEDLINE,PubMed RCT tag,0.00,0.00,65.76,100.00,87.13,100.00,2,2,0,28
+Four,corrected,not indexed in MEDLINE,Cochrane balanced,100.00,34.24,100.00,100.00,87.13,100.00,0,2,2,28
+Four,corrected,not indexed in MEDLINE,Cochrane high-sensitivity filter,100.00,34.24,100.00,80.77,62.12,91.49,0,2,7,28
+Four,corrected,not indexed in MEDLINE,Jev (recommended),100.00,34.24,100.00,100.00,87.13,100.00,0,2,2,28
+Four,corrected,with an abstract,PubMed RCT tag,94.53,93.02,95.72,98.63,98.28,98.91,60,1096,1109,6419
+Four,corrected,with an abstract,Cochrane balanced,99.27,98.57,99.63,89.05,88.18,89.86,8,1096,1671,6419
+Four,corrected,with an abstract,Cochrane high-sensitivity filter,99.64,99.07,99.86,65.32,64.03,66.59,4,1096,2938,6419
+Four,corrected,with an abstract,Jev (recommended),100.00,99.65,100.00,97.14,96.66,97.56,0,1096,1248,6419
+Four,corrected,without an abstract,PubMed RCT tag,87.50,52.91,97.76,99.40,96.71,99.89,1,8,8,176
+Four,corrected,without an abstract,Cochrane balanced,100.00,67.56,100.00,97.02,93.22,98.72,0,8,13,176
+Four,corrected,without an abstract,Cochrane high-sensitivity filter,100.00,67.56,100.00,88.69,83.01,92.64,0,8,27,176
+Four,corrected,without an abstract,Jev (recommended),75.00,40.93,92.85,95.24,90.89,97.57,2,8,14,176
+Four external,corrected,indexed in MEDLINE,PubMed RCT tag,90.69,88.89,92.21,96.09,95.69,96.45,110,1181,1469,11348
+Four external,corrected,indexed in MEDLINE,Cochrane balanced,99.32,98.67,99.66,85.73,85.03,86.39,8,1181,2624,11348
+Four external,corrected,indexed in MEDLINE,Jev (recommended),99.92,99.52,99.99,94.23,93.76,94.66,1,1181,1767,11348
+Four external,corrected,not indexed in MEDLINE,PubMed RCT tag,0.00,0.00,2.75,100.00,99.65,100.00,136,136,0,1228
+Four external,corrected,not indexed in MEDLINE,Cochrane balanced,93.38,87.90,96.48,81.14,78.71,83.35,9,136,333,1228
+Four external,corrected,not indexed in MEDLINE,Jev (recommended),99.26,95.95,99.87,93.50,91.88,94.81,1,136,206,1228
+Four external,corrected,with an abstract,PubMed RCT tag,82.53,80.37,84.51,96.35,95.98,96.69,226,1294,1462,12099
+Four external,corrected,with an abstract,Cochrane balanced,98.69,97.91,99.18,85.12,84.43,85.78,17,1294,2885,12099
+Four external,corrected,with an abstract,Jev (recommended),99.85,99.44,99.96,94.48,94.04,94.90,2,1294,1888,12099
+Four external,corrected,without an abstract,PubMed RCT tag,13.04,4.54,32.13,99.12,97.76,99.66,20,23,7,477
+Four external,corrected,without an abstract,Cochrane balanced,100.00,85.69,100.00,89.21,86.02,91.74,0,23,72,477
+Four external,corrected,without an abstract,Jev (recommended),100.00,85.69,100.00,86.34,82.88,89.20,0,23,85,477
+Two external,corrected,indexed in MEDLINE,PubMed RCT tag,93.10,90.63,94.95,98.99,98.52,99.31,37,536,525,3098
+Two external,corrected,indexed in MEDLINE,Cochrane balanced,99.44,98.37,99.81,85.91,84.51,87.20,3,536,894,3098
+Two external,corrected,indexed in MEDLINE,Cochrane high-sensitivity filter,100.00,99.29,100.00,57.53,55.61,59.43,0,536,1624,3098
+Two external,corrected,indexed in MEDLINE,Jev (recommended),100.00,99.29,100.00,97.89,97.26,98.38,0,536,590,3098
+Two external,corrected,not indexed in MEDLINE,PubMed RCT tag,0.00,0.00,65.76,100.00,85.13,100.00,2,2,0,24
+Two external,corrected,not indexed in MEDLINE,Cochrane balanced,100.00,34.24,100.00,100.00,85.13,100.00,0,2,2,24
+Two external,corrected,not indexed in MEDLINE,Cochrane high-sensitivity filter,100.00,34.24,100.00,81.82,61.48,92.69,0,2,6,24
+Two external,corrected,not indexed in MEDLINE,Jev (recommended),100.00,34.24,100.00,100.00,85.13,100.00,0,2,2,24
+Two external,corrected,with an abstract,PubMed RCT tag,92.75,90.24,94.65,98.99,98.53,99.31,39,538,525,3121
+Two external,corrected,with an abstract,Cochrane balanced,99.44,98.37,99.81,86.02,84.63,87.31,3,538,896,3121
+Two external,corrected,with an abstract,Cochrane high-sensitivity filter,100.00,99.29,100.00,57.72,55.81,59.62,0,538,1630,3121
+Two external,corrected,with an abstract,Jev (recommended),100.00,99.29,100.00,97.91,97.28,98.39,0,538,592,3121
+Two external,corrected,without an abstract,PubMed RCT tag,,,,100.00,20.65,100.00,0,0,0,1
+Two external,corrected,without an abstract,Cochrane balanced,,,,100.00,20.65,100.00,0,0,0,1
+Two external,corrected,without an abstract,Cochrane high-sensitivity filter,,,,100.00,20.65,100.00,0,0,0,1
+Two external,corrected,without an abstract,Jev (recommended),,,,100.00,20.65,100.00,0,0,0,1
+Six,without the review of missed records,indexed in MEDLINE,PubMed RCT tag,91.97,90.61,93.15,96.59,96.26,96.88,141,1756,2061,14817
+Six,without the review of missed records,indexed in MEDLINE,Cochrane balanced,98.92,98.32,99.31,87.18,86.59,87.74,19,1756,3412,14817
+Six,without the review of missed records,indexed in MEDLINE,Jev (recommended),99.43,98.95,99.69,94.71,94.31,95.08,10,1756,2437,14817
+Six,without the review of missed records,not indexed in MEDLINE,PubMed RCT tag,0.00,0.00,2.71,100.00,99.65,100.00,138,138,0,1232
+Six,without the review of missed records,not indexed in MEDLINE,Cochrane balanced,92.03,86.29,95.49,81.17,78.75,83.38,11,138,333,1232
+Six,without the review of missed records,not indexed in MEDLINE,Jev (recommended),99.28,96.01,99.87,93.69,92.09,94.99,1,138,206,1232
+Six,without the review of missed records,with an abstract,PubMed RCT tag,86.29,84.65,87.78,96.74,96.43,97.03,255,1860,2046,15397
+Six,without the review of missed records,with an abstract,Cochrane balanced,98.49,97.83,98.96,86.50,85.91,87.06,28,1860,3660,15397
+Six,without the review of missed records,with an abstract,Jev (recommended),99.68,99.30,99.85,94.90,94.52,95.26,6,1860,2544,15397
+Six,without the review of missed records,without an abstract,PubMed RCT tag,29.41,16.83,46.17,99.19,98.12,99.65,24,34,15,652
+Six,without the review of missed records,without an abstract,Cochrane balanced,94.12,80.91,98.37,91.42,88.95,93.38,2,34,85,652
+Six,without the review of missed records,without an abstract,Jev (recommended),85.29,69.87,93.55,88.67,85.93,90.94,5,34,99,652
+Four,without the review of missed records,indexed in MEDLINE,PubMed RCT tag,94.22,92.68,95.45,98.64,98.30,98.92,64,1107,1117,6567
+Four,without the review of missed records,indexed in MEDLINE,Cochrane balanced,98.83,98.00,99.31,89.23,88.38,90.03,13,1107,1682,6567
+Four,without the review of missed records,indexed in MEDLINE,Cochrane high-sensitivity filter,99.37,98.70,99.69,65.97,64.70,67.22,7,1107,2958,6567
+Four,without the review of missed records,indexed in MEDLINE,Jev (recommended),99.55,98.95,99.81,97.11,96.63,97.52,5,1107,1260,6567
+Four,without the review of missed records,not indexed in MEDLINE,PubMed RCT tag,0.00,0.00,65.76,100.00,87.13,100.00,2,2,0,28
+Four,without the review of missed records,not indexed in MEDLINE,Cochrane balanced,100.00,34.24,100.00,100.00,87.13,100.00,0,2,2,28
+Four,without the review of missed records,not indexed in MEDLINE,Cochrane high-sensitivity filter,100.00,34.24,100.00,80.77,62.12,91.49,0,2,7,28
+Four,without the review of missed records,not indexed in MEDLINE,Jev (recommended),100.00,34.24,100.00,100.00,87.13,100.00,0,2,2,28
+Four,without the review of missed records,with an abstract,PubMed RCT tag,94.18,92.64,95.42,98.63,98.28,98.91,64,1100,1109,6419
+Four,without the review of missed records,with an abstract,Cochrane balanced,98.91,98.10,99.37,89.04,88.17,89.85,12,1100,1671,6419
+Four,without the review of missed records,with an abstract,Cochrane high-sensitivity filter,99.36,98.69,99.69,65.31,64.02,66.58,7,1100,2938,6419
+Four,without the review of missed records,with an abstract,Jev (recommended),99.82,99.34,99.95,97.18,96.70,97.59,2,1100,1248,6419
+Four,without the review of missed records,without an abstract,PubMed RCT tag,77.78,45.26,93.68,99.40,96.69,99.89,2,9,8,176
+Four,without the review of missed records,without an abstract,Cochrane balanced,88.89,56.50,98.01,97.01,93.18,98.71,1,9,13,176
+Four,without the review of missed records,without an abstract,Cochrane high-sensitivity filter,100.00,70.09,100.00,89.22,83.61,93.07,0,9,27,176
+Four,without the review of missed records,without an abstract,Jev (recommended),66.67,35.42,87.94,95.21,90.83,97.55,3,9,14,176
+Four external,without the review of missed records,indexed in MEDLINE,PubMed RCT tag,90.23,88.41,91.79,96.08,95.69,96.44,116,1187,1469,11348
+Four external,without the review of missed records,indexed in MEDLINE,Cochrane balanced,99.07,98.35,99.48,85.75,85.06,86.42,11,1187,2624,11348
+Four external,without the review of missed records,indexed in MEDLINE,Jev (recommended),99.58,99.02,99.82,94.24,93.77,94.68,5,1187,1767,11348
+Four external,without the review of missed records,not indexed in MEDLINE,PubMed RCT tag,0.00,0.00,2.71,100.00,99.65,100.00,138,138,0,1228
+Four external,without the review of missed records,not indexed in MEDLINE,Cochrane balanced,92.03,86.29,95.49,81.10,78.67,83.31,11,138,333,1228
+Four external,without the review of missed records,not indexed in MEDLINE,Jev (recommended),99.28,96.01,99.87,93.67,92.07,94.97,1,138,206,1228
+Four external,without the review of missed records,with an abstract,PubMed RCT tag,82.15,79.98,84.14,96.35,95.98,96.69,232,1300,1462,12099
+Four external,without the review of missed records,with an abstract,Cochrane balanced,98.38,97.54,98.94,85.13,84.44,85.79,21,1300,2885,12099
+Four external,without the review of missed records,with an abstract,Jev (recommended),99.69,99.21,99.88,94.52,94.07,94.93,4,1300,1888,12099
+Four external,without the review of missed records,without an abstract,PubMed RCT tag,12.00,4.17,29.96,99.12,97.75,99.66,22,25,7,477
+Four external,without the review of missed records,without an abstract,Cochrane balanced,96.00,80.46,99.29,89.38,86.20,91.90,1,25,72,477
+Four external,without the review of missed records,without an abstract,Jev (recommended),92.00,75.03,97.78,86.28,82.80,89.15,2,25,85,477
+Two external,without the review of missed records,indexed in MEDLINE,PubMed RCT tag,92.75,90.24,94.65,98.98,98.52,99.31,39,538,525,3098
+Two external,without the review of missed records,indexed in MEDLINE,Cochrane balanced,99.07,97.84,99.60,85.90,84.50,87.19,5,538,894,3098
+Two external,without the review of missed records,indexed in MEDLINE,Cochrane high-sensitivity filter,99.81,98.95,99.97,57.54,55.61,59.44,1,538,1624,3098
+Two external,without the review of missed records,indexed in MEDLINE,Jev (recommended),100.00,99.29,100.00,97.97,97.35,98.45,0,538,590,3098
+Two external,without the review of missed records,not indexed in MEDLINE,PubMed RCT tag,0.00,0.00,65.76,100.00,85.13,100.00,2,2,0,24
+Two external,without the review of missed records,not indexed in MEDLINE,Cochrane balanced,100.00,34.24,100.00,100.00,85.13,100.00,0,2,2,24
+Two external,without the review of missed records,not indexed in MEDLINE,Cochrane high-sensitivity filter,100.00,34.24,100.00,81.82,61.48,92.69,0,2,6,24
+Two external,without the review of missed records,not indexed in MEDLINE,Jev (recommended),100.00,34.24,100.00,100.00,85.13,100.00,0,2,2,24
+Two external,without the review of missed records,with an abstract,PubMed RCT tag,92.41,89.86,94.35,98.99,98.53,99.31,41,540,525,3121
+Two external,without the review of missed records,with an abstract,Cochrane balanced,99.07,97.85,99.60,86.01,84.62,87.30,5,540,896,3121
+Two external,without the review of missed records,with an abstract,Cochrane high-sensitivity filter,99.81,98.96,99.97,57.73,55.81,59.62,1,540,1630,3121
+Two external,without the review of missed records,with an abstract,Jev (recommended),100.00,99.29,100.00,97.99,97.37,98.46,0,540,592,3121
+Two external,without the review of missed records,without an abstract,PubMed RCT tag,,,,100.00,20.65,100.00,0,0,0,1
+Two external,without the review of missed records,without an abstract,Cochrane balanced,,,,100.00,20.65,100.00,0,0,0,1
+Two external,without the review of missed records,without an abstract,Cochrane high-sensitivity filter,,,,100.00,20.65,100.00,0,0,0,1
+Two external,without the review of missed records,without an abstract,Jev (recommended),,,,100.00,20.65,100.00,0,0,0,1
+Six,original,indexed in MEDLINE,PubMed RCT tag,87.82,86.26,89.23,96.73,96.41,97.02,227,1864,2061,14817
+Six,original,indexed in MEDLINE,Cochrane balanced,98.55,97.90,99.00,87.84,87.27,88.39,27,1864,3412,14817
+Six,original,indexed in MEDLINE,Jev (recommended),93.08,91.84,94.15,94.58,94.18,94.96,129,1864,2437,14817
+Six,original,not indexed in MEDLINE,PubMed RCT tag,0.00,0.00,2.36,100.00,99.64,100.00,159,159,0,1232
+Six,original,not indexed in MEDLINE,Cochrane balanced,93.71,88.81,96.55,82.85,80.48,84.99,10,159,333,1232
+Six,original,not indexed in MEDLINE,Jev (recommended),85.53,79.23,90.16,93.48,91.84,94.80,23,159,206,1232
+Six,original,with an abstract,PubMed RCT tag,81.96,80.21,83.59,96.88,96.57,97.16,358,1985,2046,15397
+Six,original,with an abstract,Cochrane balanced,98.24,97.56,98.73,87.25,86.68,87.80,35,1985,3660,15397
+Six,original,with an abstract,Jev (recommended),92.75,91.52,93.81,94.76,94.37,95.12,144,1985,2544,15397
+Six,original,without an abstract,PubMed RCT tag,26.32,14.97,42.01,99.19,98.11,99.65,28,38,15,652
+Six,original,without an abstract,Cochrane balanced,94.74,82.71,98.54,92.02,89.61,93.91,2,38,85,652
+Six,original,without an abstract,Jev (recommended),78.95,63.65,88.93,88.76,86.02,91.02,8,38,99,652
+Four,original,indexed in MEDLINE,PubMed RCT tag,91.64,89.89,93.12,98.62,98.27,98.90,95,1137,1117,6567
+Four,original,indexed in MEDLINE,Cochrane balanced,98.50,97.62,99.06,89.65,88.81,90.43,17,1137,1682,6567
+Four,original,indexed in MEDLINE,Cochrane high-sensitivity filter,99.12,98.39,99.52,66.28,65.01,67.53,10,1137,2958,6567
+Four,original,indexed in MEDLINE,Jev (recommended),96.66,95.45,97.56,97.03,96.55,97.45,38,1137,1260,6567
+Four,original,not indexed in MEDLINE,PubMed RCT tag,0.00,0.00,65.76,100.00,87.13,100.00,2,2,0,28
+Four,original,not indexed in MEDLINE,Cochrane balanced,100.00,34.24,100.00,100.00,87.13,100.00,0,2,2,28
+Four,original,not indexed in MEDLINE,Cochrane high-sensitivity filter,100.00,34.24,100.00,80.77,62.12,91.49,0,2,7,28
+Four,original,not indexed in MEDLINE,Jev (recommended),100.00,34.24,100.00,100.00,87.13,100.00,0,2,2,28
+Four,original,with an abstract,PubMed RCT tag,91.59,89.83,93.07,98.60,98.25,98.88,95,1130,1109,6419
+Four,original,with an abstract,Cochrane balanced,98.58,97.71,99.13,89.47,88.61,90.27,16,1130,1671,6419
+Four,original,with an abstract,Cochrane high-sensitivity filter,99.12,98.38,99.52,65.63,64.34,66.90,10,1130,2938,6419
+Four,original,with an abstract,Jev (recommended),96.90,95.72,97.76,97.11,96.62,97.53,35,1130,1248,6419
+Four,original,without an abstract,PubMed RCT tag,77.78,45.26,93.68,99.40,96.69,99.89,2,9,8,176
+Four,original,without an abstract,Cochrane balanced,88.89,56.50,98.01,97.01,93.18,98.71,1,9,13,176
+Four,original,without an abstract,Cochrane high-sensitivity filter,100.00,70.09,100.00,89.22,83.61,93.07,0,9,27,176
+Four,original,without an abstract,Jev (recommended),66.67,35.42,87.94,95.21,90.83,97.55,3,9,14,176
+Four external,original,indexed in MEDLINE,PubMed RCT tag,84.72,82.65,86.58,96.25,95.86,96.61,197,1289,1469,11348
+Four external,original,indexed in MEDLINE,Cochrane balanced,98.76,97.99,99.23,86.57,85.89,87.22,16,1289,2624,11348
+Four external,original,indexed in MEDLINE,Jev (recommended),90.92,89.23,92.37,94.08,93.61,94.53,117,1289,1767,11348
+Four external,original,not indexed in MEDLINE,PubMed RCT tag,0.00,0.00,2.36,100.00,99.64,100.00,159,159,0,1228
+Four external,original,not indexed in MEDLINE,Cochrane balanced,93.71,88.81,96.55,82.79,80.41,84.93,10,159,333,1228
+Four external,original,not indexed in MEDLINE,Jev (recommended),85.53,79.23,90.16,93.45,91.81,94.78,23,159,206,1228
+Four external,original,with an abstract,PubMed RCT tag,76.74,74.48,78.87,96.51,96.14,96.84,330,1419,1462,12099
+Four external,original,with an abstract,Cochrane balanced,98.24,97.41,98.80,86.04,85.37,86.68,25,1419,2885,12099
+Four external,original,with an abstract,Jev (recommended),90.49,88.85,91.91,94.34,93.89,94.77,135,1419,1888,12099
+Four external,original,without an abstract,PubMed RCT tag,10.34,3.58,26.39,99.11,97.73,99.65,26,29,7,477
+Four external,original,without an abstract,Cochrane balanced,96.55,82.82,99.39,90.18,87.07,92.60,1,29,72,477
+Four external,original,without an abstract,Jev (recommended),82.76,65.45,92.40,86.38,82.90,89.25,5,29,85,477
+Two external,original,indexed in MEDLINE,PubMed RCT tag,88.43,85.53,90.82,98.90,98.41,99.24,65,562,525,3098
+Two external,original,indexed in MEDLINE,Cochrane balanced,98.93,97.69,99.51,86.67,85.29,87.94,6,562,894,3098
+Two external,original,indexed in MEDLINE,Cochrane high-sensitivity filter,99.82,99.00,99.97,58.08,56.15,59.99,1,562,1624,3098
+Two external,original,indexed in MEDLINE,Jev (recommended),95.37,93.31,96.82,97.87,97.23,98.36,26,562,590,3098
+Two external,original,not indexed in MEDLINE,PubMed RCT tag,0.00,0.00,65.76,100.00,85.13,100.00,2,2,0,24
+Two external,original,not indexed in MEDLINE,Cochrane balanced,100.00,34.24,100.00,100.00,85.13,100.00,0,2,2,24
+Two external,original,not indexed in MEDLINE,Cochrane high-sensitivity filter,100.00,34.24,100.00,81.82,61.48,92.69,0,2,6,24
+Two external,original,not indexed in MEDLINE,Jev (recommended),100.00,34.24,100.00,100.00,85.13,100.00,0,2,2,24
+Two external,original,with an abstract,PubMed RCT tag,88.12,85.19,90.54,98.90,98.42,99.24,67,564,525,3121
+Two external,original,with an abstract,Cochrane balanced,98.94,97.70,99.51,86.78,85.41,88.04,6,564,896,3121
+Two external,original,with an abstract,Cochrane high-sensitivity filter,99.82,99.00,99.97,58.27,56.35,60.17,1,564,1630,3121
+Two external,original,with an abstract,Jev (recommended),95.39,93.33,96.83,97.89,97.25,98.38,26,564,592,3121
+Two external,original,without an abstract,PubMed RCT tag,,,,100.00,20.65,100.00,0,0,0,1
+Two external,original,without an abstract,Cochrane balanced,,,,100.00,20.65,100.00,0,0,0,1
+Two external,original,without an abstract,Cochrane high-sensitivity filter,,,,100.00,20.65,100.00,0,0,0,1
+Two external,original,without an abstract,Jev (recommended),,,,100.00,20.65,100.00,0,0,0,1

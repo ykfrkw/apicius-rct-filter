@@ -1,0 +1,22 @@
+datasets,records,analysis,jev_0_12,jev_0_02,balanced,high_sensitivity
+Six,16049,Main analysis,99.79/94.61,100.00/82.25,98.83/86.70,NE
+Six,16049,Original labels,92.49/94.50,99.11/82.94,98.17/87.46,NE
+Six,16049,Without the review of missed records,99.42/94.63,100.00/82.31,98.42/86.71,NE
+Six,16049,No abstract: always retained,99.89/90.72,—,98.83/86.70,NE
+Four,6595,Main analysis,99.82/97.09,100.00/87.22,99.28/89.29,99.64/66.04
+Four,6595,Original labels,96.66/97.05,99.74/87.72,98.51/89.70,99.12/66.35
+Four,6595,Without the review of missed records,99.55/97.12,100.00/87.29,98.83/89.28,99.37/66.04
+Four,6595,No abstract: always retained,100.00/94.17,—,99.28/89.29,99.64/66.04
+Four,6595,"High-sensitivity filter, then Jev",99.46/97.45,—,99.28/89.29,99.64/66.04
+Four external,12576,Main analysis,99.85/94.16,100.00/81.18,98.71/85.28,NE
+Four external,12576,Original labels,90.33/94.02,98.96/82.00,98.20/86.21,NE
+Four external,12576,Without the review of missed records,99.55/94.19,100.00/81.24,98.34/85.30,NE
+Four external,12576,No abstract: always retained,99.85/90.67,—,98.71/85.28,NE
+Five,13819,Corrected labels,99.77/93.91,100.00/80.97,98.81/86.71,NE
+Five,13819,Without the second look,98.98/93.85,99.83/80.99,98.42/86.71,NE
+Five,13819,Weighted,99.89/96.14,100.00/79.81,98.72/88.54,NE
+Five,13819,Weighted; no abstract: always retained,99.94/83.57,—,98.72/88.54,NE
+Three unconditioned,4365,Corrected labels,99.80/96.16,100.00/85.75,99.29/90.95,99.59/70.55
+Three unconditioned,4365,Without the second look,99.49/96.10,100.00/85.77,98.98/90.89,99.39/70.51
+Three unconditioned,4365,Weighted,99.92/97.38,100.00/79.66,99.46/90.23,99.69/60.85
+Three unconditioned,4365,Weighted; no abstract: always retained,100.00/79.06,—,99.46/90.23,99.69/60.85

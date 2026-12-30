@@ -1,0 +1,16 @@
+datasets,stratum,records,reviewed
+Five,"RCT-labeled, flagged as potential non-RCT",175,175
+Five,"Other RCT-labeled, removed by one or both",28,28
+Five,"Other RCT-labeled, retained by both",1673,60
+Five,"Non-RCT-labeled, retained by both",541,90
+Five,"Non-RCT-labeled, retained by Jev only",354,90
+Five,"Non-RCT-labeled, retained by the balanced filter only",960,90
+Five,"Non-RCT-labeled, removed by both",10088,200
+Five,Total,13819,733
+Thrombectomy,"RCT-labeled, removed by one or both",29,29
+Thrombectomy,"RCT-labeled, retained by both",118,118
+Thrombectomy,"Non-RCT-labeled, retained by both",15,15
+Thrombectomy,"Non-RCT-labeled, retained by Jev only",15,15
+Thrombectomy,"Non-RCT-labeled, retained by the balanced filter only",243,90
+Thrombectomy,"Non-RCT-labeled, removed by both",1810,200
+Thrombectomy,Total,2230,467

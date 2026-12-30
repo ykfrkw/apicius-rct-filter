@@ -1,7 +1,13 @@
-datasets,version,cutoff,sensitivity_percent,specificity_percent,rct_reports_missed,retained
-Five,1.14.0,0.12,99.55,92.07,8,2718
-Five,1.16.0,0.12,99.38,93.92,11,2492
-Five,1.16.0,0.07,99.66,92.36,6,2686
-Three external,1.14.0,0.12,99.83,91.00,2,2023
-Three external,1.16.0,0.12,99.50,93.15,6,1822
-Three external,1.16.0,0.07,99.75,91.36,3,1989
+datasets,labels,version,cutoff,sensitivity_percent,specificity_percent,rct_reports_missed,retained
+Five,corrected,1.14.0,0.12,99.72,92.03,5,2718
+Five,corrected,1.16.0,0.12,99.77,93.91,4,2492
+Five,corrected,1.16.0,0.13,99.77,94.08,4,2472
+Three external,corrected,1.14.0,0.12,99.83,90.94,2,2023
+Three external,corrected,1.16.0,0.12,99.83,93.14,2,1822
+Three external,corrected,1.16.0,0.13,99.83,93.32,2,1805
+Five,without the review of missed records,1.14.0,0.12,99.55,92.07,8,2718
+Five,without the review of missed records,1.16.0,0.12,99.38,93.92,11,2492
+Five,without the review of missed records,1.16.0,0.07,99.66,92.36,6,2686
+Three external,without the review of missed records,1.14.0,0.12,99.83,91.00,2,2023
+Three external,without the review of missed records,1.16.0,0.12,99.50,93.15,6,1822
+Three external,without the review of missed records,1.16.0,0.07,99.75,91.36,3,1989

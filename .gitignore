@@ -13,3 +13,4 @@ reference_local.csv
 Final_evaluation.xlsx
 *.zip
 local_input.jsonl
+validation/session_info.txt
