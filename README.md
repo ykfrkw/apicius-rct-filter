@@ -162,8 +162,8 @@ The paper pools six datasets (16,049 records). The main pooled analysis was adde
 after the results were known. It uses labels changed in 196 records, after
 results had been seen: six AI models and then the author checked records of all
 six datasets, and the author then judged the records that Jev at 0.12 or the
-balanced filter missed. That last step looked only at missed records, so it could
-only raise sensitivity; results without it are given. Most labels were not
+balanced filter missed. That last step looked only at missed records, so it
+favors both; results without it are given. Most labels were not
 reviewed by a person.
 
 On the thrombectomy dataset alone, the planned analysis with its original labels

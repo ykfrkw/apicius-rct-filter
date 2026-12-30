@@ -102,9 +102,11 @@ any result. Functions shared by the scripts are in `utils/`.
   RCT-labeled records of the five datasets by the AI flag (their sum is checked).
 - The judgments of the six AI models: the 175 flagged records, the agreement
   columns of Table S2, the 157 unanimous changes, the 18 that the clinician
-  first declined and the 334 sampled records below 0.12 (supplement S3), and
-  their judgments on the thrombectomy records.
-- The split of the 120 CREAT records into 81 protocols or design papers and 39
+  first declined and the 334 records of the five datasets sampled below 0.12
+  (624 in all six; supplement S3), and their judgments on the thrombectomy
+  records. The totals of 1,200 records and 188 changes are therefore not
+  checked either.
+- The split of the 126 CREAT records into 81 protocols or design papers and 45
   others.
 - The other questions compared during development, and the RobotSearch results
   (supplement S1.1). Their scores are not included.
@@ -202,10 +204,12 @@ all 147 records labeled RCT and 320 of the others: all 15 retained by both Jev a
 0.12 and the balanced filter, all 15 retained by Jev only, 90 of 243 retained by
 the balanced filter only and 200 of 1,810 retained by neither (seed 20261230).
 The author judged the 31 records on which all six disagreed with the label,
-blinded to the label, the score, the filter decision and the votes. The author
-confirmed 27 changes to non-RCT (all protocols) and 3 to RCT (PMID 38165676,
-38511330 and 39758043), and declined 1 (PMID 35428739). These 30 changes are
-marked `first review`.
+without being shown the label, the score, the filter decision or the votes. The
+author confirmed 27 changes to non-RCT (all protocols) and 3 to RCT (PMID
+38165676, 38511330 and 39758043), and declined 1 (PMID 35428739). An AI
+assistant had already identified the 27 protocols in an earlier search, using a
+rule set by the author, so the author was not fully blinded to them. These 30
+changes are marked `first review`.
 
 ### Step 2: review of the missed records
 
@@ -216,8 +220,15 @@ became non-RCT: 9 in the five datasets, and in the thrombectomy dataset a pooled
 analysis of several trials (PMID 35169030) and an analysis of a cohort study
 (PMID 39462241).
 
-This review looked only at records that a method had missed, so only false
-negatives could be removed: it can raise a sensitivity but not lower it. The
+Blinding was incomplete. An AI assistant had given the author its view of the 11
+records that Jev had missed before this review. The 2 thrombectomy records above
+had been judged earlier, with knowledge of the results; the author had first kept
+PMID 39462241 as an RCT report and changed this after being told that keeping it
+favored Jev.
+
+This review could remove only missed records from the RCT reports, and the RCT
+reports that both Jev and the balanced filter had retained were not all reviewed.
+It therefore favors both methods, and both sensitivities may be too high. The
 results without it are given beside the main results, as rows or a `labels`
 value named "without the review of missed records" (the final labels minus
 these 11).
