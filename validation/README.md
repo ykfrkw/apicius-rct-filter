@@ -13,51 +13,85 @@ the same datasets and from our living systematic review, and adopted it for
 
 ## Recalculate the results
 
-Use Python 3.12 or later. From this directory:
+The scripts are written in R. You need R 4.5 or later and these packages:
 
-```sh
-python -m pip install openpyxl matplotlib
-python scripts/reconstruct_reference.py --source-dir original_sources --download --out reference_local.csv
-python scripts/reproduce_results.py reference_local.csv
-python scripts/draw_figures.py
+```r
+install.packages(c("tidyverse", "here", "digest", "curl", "jsonlite", "readxl",
+                   "stringi", "pROC", "patchwork", "ragg", "testthat"))
 ```
 
-The first script fetches the five original datasets from their public addresses,
-checks that they are the versions used in the study, and rebuilds the reference
-labels on your computer. No model is called and nothing is charged.
-
-For the thrombectomy dataset, first download it yourself from its distributor
+Download the thrombectomy dataset yourself from its distributor
 ([Vallamchetla and Patel](https://doi.org/10.17632/2mnnrd7nwb.1), CC BY-NC 4.0).
-Then run, with the path to your download:
+Then, from this directory (`validation/`), run every stage with one command:
 
 ```sh
-python scripts/reproduce_thrombectomy.py path/to/download.zip
-python scripts/reproduce_six_datasets.py reference_local.csv path/to/download.zip
+Rscript scripts/run_all.R path/to/download.zip
 ```
 
-Both scripts also accept `Final_evaluation.xlsx` taken from the zip file. They
-check the SHA-256 of the file, read the labels and classifier decisions, apply the
-rule for protocols (supplement section S3) and write counts and rates only.
+Or run one stage at a time, in this order:
 
-| In the paper | Output | Script |
+```sh
+Rscript scripts/01_rebuild_reference.R --download
+Rscript scripts/02_analyze_five_datasets.R
+Rscript scripts/03_analyze_thrombectomy.R path/to/download.zip
+Rscript scripts/04_analyze_six_datasets.R path/to/download.zip
+Rscript scripts/05_draw_figures.R path/to/download.zip
+Rscript scripts/06_check_paper.R path/to/download.zip
+```
+
+The first script fetches the five original datasets from their public addresses
+into `original_sources/`, checks that they are the versions used in the study,
+and rebuilds the reference labels on your computer (`reference_local.csv`). No
+model is called and nothing is charged. Stages 03 to 06 also accept
+`Final_evaluation.xlsx` taken from the zip file. They check the SHA-256 of the
+file, read the labels and classifier decisions, apply the rule for protocols
+(supplement section S3) and write counts and rates only. Each analysis stage
+writes the versions it used to `session_info.txt`.
+
+The tables of the paper can be checked against `results/` without any source
+data:
+
+```sh
+Rscript -e 'testthat::test_dir("tests")'
+```
+
+The results in this directory were calculated with R 4.5.1, dplyr 1.2.1,
+ggplot2 4.0.3, readxl 1.4.5, pROC 1.19.0.1, patchwork 1.3.2 and ragg 1.5.0.
+Figures use Arial where it is installed.
+
+| In the paper | Output | Script in `scripts/` |
 |---|---|---|
-| Table 1, Figure 1 | `results/six_datasets.csv`, `figures/figure1.png` | `reproduce_six_datasets.py` |
-| Table 2, Figure 2 | `results/external_datasets.csv`, `figures/figure2.png` | `reproduce_six_datasets.py` |
-| AUCs with 95% CIs (DeLong) | `results/auc.csv` | `reproduce_six_datasets.py` |
-| Table S3 | `results/by_dataset.csv` | `reproduce_six_datasets.py` |
-| Table S4, datasets with thrombectomy | `results/pooled_sensitivity_analyses.csv` | `reproduce_six_datasets.py` |
-| Table S4, datasets without thrombectomy | `results/sensitivity_analyses.csv` | `reproduce_results.py` |
-| Supplement S4, versions of Jev | `results/versions.csv` | `reproduce_results.py` |
-| Supplement S5 | `results/thrombectomy_planned.csv`, `results/thrombectomy_without_protocols.csv` | `reproduce_thrombectomy.py` |
+| Table 1 | `results/six_datasets.csv` | `04_analyze_six_datasets.R` |
+| Table 2 | `results/external_datasets.csv` | `04_analyze_six_datasets.R` |
+| Figures 1 and 2 | `figures/figure1.png`, `figures/figure2.png` | `05_draw_figures.R` |
+| AUCs with 95% CIs (DeLong) | `results/auc.csv` | `04_analyze_six_datasets.R` |
+| Table S3 | `results/by_dataset.csv` | `04_analyze_six_datasets.R` |
+| Table S4, datasets with thrombectomy | `results/pooled_sensitivity_analyses.csv` | `04_analyze_six_datasets.R` |
+| Table S4, datasets without thrombectomy | `results/sensitivity_analyses.csv` | `02_analyze_five_datasets.R` |
+| Supplement S4, matched cutoffs 0.30 and 0.18 without weights | `results/five_datasets.csv` | `02_analyze_five_datasets.R` |
+| Supplement S4, versions of Jev | `results/versions.csv` | `02_analyze_five_datasets.R` |
+| Supplement S5 | `results/thrombectomy_planned.csv`, `results/thrombectomy_without_protocols.csv` | `03_analyze_thrombectomy.R` |
+| Numbers in the text of the main paper and supplement | printed on the console | `06_check_paper.R` |
 
-These further results are not in the paper:
+`sensitivity_analyses.csv`, `five_datasets.csv`, `versions.csv` and `auc.csv`
+also hold rows that are not in the paper.
 
-| Contents | Output | Script |
-|---|---|---|
-| Five datasets without thrombectomy | `results/five_datasets.csv`, `figures/figureS3.*` | `reproduce_results.py`, `draw_figures.py` |
-| Five datasets, original labels, with a cutoff of 0.02 | `results/original_labels_by_dataset.csv` | `reproduce_results.py` |
-| ROC curves of both Jev versions | `figures/figureS1.*` (points in `results/roc_points.csv`) | `draw_figures.py` |
-| Six datasets, thrombectomy labels as distributed | `results/six_datasets_labels_as_distributed.csv`, `figures/figureS4.png` | `reproduce_six_datasets.py` |
+`07_retrieve_pubmed.R` and `08_write_manifest.R` are not needed to reproduce
+any result. Functions shared by the scripts are in `utils/`.
+
+## What this repository does not reproduce
+
+- Figure S1, the flow of the dataset search, and the numbers of that search
+  (supplement S2), including the agreement between the two AI reviewers.
+- The numbers of records excluded from each dataset (Table S1).
+- The judgments of the six AI models: the 175 flagged records, the agreement
+  columns of Table S2, the 157 unanimous changes, the 18 that the clinician
+  first declined and the 334 sampled records below 0.12 (supplement S3).
+- The split of the 120 CREAT records into 81 protocols or design papers and 39
+  others.
+- The other questions compared during development, and the RobotSearch results
+  (supplement S1.1). Their scores are not included.
+- The analysis of all 2,252 distributed thrombectomy rows (supplement S5).
 
 ## Data files
 
@@ -94,7 +128,13 @@ Columns of `label_changes.csv`:
 `open_license_abstracts.csv` gives title, authors, journal, year, abstract,
 license and the evidence for the license. An article that is not in it may still
 have an abstract. The text may differ slightly from the text that was scored.
-`scripts/retrieve_pubmed.py` fetches current abstracts for your own use.
+`scripts/07_retrieve_pubmed.R` fetches current abstracts for your own use. It
+needs the packages `httr2` and `xml2`, and an email address, which NCBI asks
+for:
+
+```sh
+Rscript scripts/07_retrieve_pubmed.R data/scores.csv YOUR_ADDRESS local_input.jsonl
+```
 
 ## Datasets
 
@@ -146,8 +186,11 @@ labels and the author judged them. Two were relabeled (PMID 35169030 and
 ### The six datasets pooled
 
 This analysis was added after the results were known. `six_datasets.csv` counts
-the 29 relabeled thrombectomy records as other records;
-`six_datasets_labels_as_distributed.csv` keeps their labels as distributed.
+the 29 relabeled thrombectomy records as other records. The rows "original in
+thrombectomy only" of `pooled_sensitivity_analyses.csv` keep their labels as
+distributed. With those labels, the cutoffs that matched the filters were below
+0.12: 0.06 (balanced filter, six datasets), 0.04 (balanced filter, four datasets)
+and 0.03 (high-sensitivity filter, four datasets).
 
 ### The thrombectomy dataset on its own
 

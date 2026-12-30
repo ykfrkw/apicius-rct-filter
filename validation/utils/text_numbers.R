@@ -243,6 +243,13 @@ check_cutoffs <- function(records) {
     predictor = as.numeric(hedges$jev_1_14_0_score),
     levels = c(0L, 1L), direction = "<"
   )
+  # Stated in validation/README.md, not in the paper.
+  distributed <- use_distributed_thrombectomy(records)
+  distributed_matched <- c(
+    find_matched_cutoff(distributed, SIX_GROUPS$Six, METHODS$balanced$keeps),
+    find_matched_cutoff(distributed, SIX_GROUPS$Four, METHODS$balanced$keeps),
+    find_matched_cutoff(distributed, SIX_GROUPS$Four, METHODS$high$keeps)
+  )
   rule <- map_dbl(METHODS[c("balanced", "high")], function(method) {
     apply_development_rule(records, method$keeps)
   })
@@ -254,6 +261,9 @@ check_cutoffs <- function(records) {
     checked("weighted matched cutoffs", c(53, 31), weighted),
     checked("unweighted matched cutoffs", c(30, 18), unweighted),
     checked("cutoff of the rule fixed for 1.16.0", c(2, 2), unname(rule)),
+    checked(
+      "README: matched cutoffs, thrombectomy as distributed", c(6, 4, 3), distributed_matched
+    ),
     checked(
       "StudyTypeTeller, specificity with no RCT missed", "96.9",
       sprintf("%.1f", 100 * no_miss_rates[["specificity"]])
