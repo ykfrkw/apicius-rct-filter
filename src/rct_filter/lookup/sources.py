@@ -18,6 +18,7 @@ from ..identifiers import normalize_doi, normalize_pmid
 from ..markup import plain_text
 from ..notices import Evidence, crossref_evidence, pubmed_evidence
 from ..transport import BeforeSend, Request, Transport, exchange, retry_delay
+from .patience import Patience
 
 
 @dataclass(frozen=True, slots=True)
@@ -94,28 +95,44 @@ class Sources:
     limiter: RateLimiter
     ncbi_key: str | None = field(default=None, repr=False)
     cancelled: Callable[[], bool] = field(default=lambda: False, repr=False)
+    # Without it, every group gets all of its attempts.
+    patience: Patience | None = field(default=None, repr=False)
 
     def _read(self, request: Request, *, crossref: bool = False) -> bytes | None:
+        service = "crossref" if crossref else "pubmed"
+        patience = self.patience
         for attempt in range(4):
-            if self.cancelled():
+            if self.cancelled() or (patience and patience.is_spent(service)):
                 return None
             self.limiter.acquire(
                 1 if crossref else 10 if self.ncbi_key else 3, crossref
             )
             if self.cancelled():
                 return None
+            sent_at = self.limiter.clock()
             try:
                 response = exchange(self.transport, request)
             except BeforeSend:
                 response = None
-            if response is not None:
-                if response.status == 200:
-                    return response.body
-                if response.status != 429 and response.status < 500:
-                    return None
+            if (
+                response is not None
+                and response.status != 429
+                and response.status < 500
+            ):
+                if patience:
+                    patience.answered(service)
+                return response.body if response.status == 200 else None
+            if patience:
+                patience.lose(service, self.limiter.clock() - sent_at)
             if attempt == 3 or self.cancelled():
                 return None
             delay = retry_delay(response.retry_after if response else None, attempt)
+            if patience:
+                # Asking before the service allows it is not an option: stop instead.
+                if patience.failed[service] + delay >= patience.limit:
+                    patience.give_up(service)
+                    return None
+                patience.lose(service, delay)
             if delay > 86400:
                 return None
             while delay > 0 and not self.cancelled():

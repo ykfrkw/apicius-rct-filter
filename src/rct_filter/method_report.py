@@ -18,6 +18,10 @@ from .state import FileStore, Import
 PRODUCT = "APICIUS RCT Filter"
 
 
+def counted(number: int, noun: str) -> str:
+    return f"{number:,} {noun}{'' if number == 1 else 's'}"
+
+
 def method_report(
     imported: Import,
     store: FileStore,
@@ -58,13 +62,13 @@ def method_report(
         )
     unreadable = len(imported.unreadable)
     if unreadable:
-        noun = "record" if unreadable == 1 else "records"
         methods.append(
-            f"{unreadable:,} input {noun} could not be read and "
+            f"{counted(unreadable, 'input record')} could not be read and "
             f"{'was' if unreadable == 1 else 'were'} not scored."
         )
     methods.append(
-        f"We obtained scores for {totals.scored:,} of {totals.unique:,} unique records "
+        f"We obtained scores for {totals.scored:,} of "
+        f"{counted(totals.unique, 'unique record')} "
         f"using {recipe.MODEL} with a fixed question about randomized trials in humans. "
         "The model received the title, when available, and the full abstract. "
         "Scores are not probabilities."
@@ -73,26 +77,24 @@ def method_report(
         item.id in run.scores and not has_abstract(item) for item in run.records
     )
     if by_title:
-        noun = "record" if by_title == 1 else "records"
         methods.append(
-            f"These include {by_title:,} {noun} without an abstract, scored from the "
-            "title alone and selected in the same way."
+            f"These include {counted(by_title, 'record')} without an abstract, scored from the "
+            "title alone and selected in the same way. Trials are easier to miss from "
+            "the title alone."
         )
     titles = len(run.title_scores)
     unscored = held["no_abstract"]
     if unscored and not titles:
-        noun = "record" if unscored == 1 else "records"
         methods.append(
-            f"We kept {unscored:,} {noun} without an abstract for screening."
+            f"We kept {counted(unscored, 'record')} without an abstract for screening."
         )
     if titles:
-        noun = "record" if titles == 1 else "records"
         methods.append(
-            f"For reference, we also scored {titles:,} {noun} without an abstract by "
+            f"For reference, we also scored {counted(titles, 'record')} without an abstract by "
             "title alone. We kept these on hold for screening whatever their scores."
         )
     if reused:
-        methods.append(f"We reused {len(reused):,} previous scores.")
+        methods.append(f"We reused {counted(len(reused), 'previous score')}.")
     if cutoff is not None:
         choice = (
             f"We applied the cutoff of {cutoff} recommended by the tool."
@@ -101,8 +103,10 @@ def method_report(
         )
         methods.append(
             f"{choice} We retained scores at or above "
-            f"this cutoff and all {totals.held:,} held records for screening. "
-            f"We left out {totals.below:,} records with scores below the cutoff."
+            f"this cutoff and {'the' if totals.held == 1 else 'all'} "
+            f"{counted(totals.held, 'held record')} for screening. "
+            f"We left out {counted(totals.below, 'record')} with "
+            f"{'a score' if totals.below == 1 else 'scores'} below the cutoff."
         )
         if cutoff == recipe.RECOMMENDED_CUTOFF:
             methods.append(

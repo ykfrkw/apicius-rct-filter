@@ -76,8 +76,8 @@ def test_doi_search_joins_by_returned_doi_only():
         '"10.1234/a"[doi] OR "10.1234/b"[doi] OR "10.1234/c"[doi]'
     ]
     assert query(third) == {
-        "filter": ["doi:10.1234/a,doi:10.1234/b,doi:10.1234/c"],
-        "rows": ["3"],
+        "filter": ["doi:10.1234/a,doi:10.1234/c"],
+        "rows": ["2"],
     }
     assert all(
         item.headers["User-Agent"] == "rct-filter/0.1.0" for item in script.requests
@@ -170,13 +170,9 @@ def test_full_three_thousand_matching_identifiers():
         )
         for start in range(1, 3001, 200)
     ]
-    replies = [
-        works(*({"DOI": doi} for doi in identifiers[start : start + 50]))
-        for start in range(0, 3000, 50)
-    ]
-    script = Script(*searches, *fetches, *replies)
+    script = Script(*searches, *fetches)
     result = script.run("\n".join(identifiers).encode())
-    assert len(script.requests) == 135 and script.now < 180
+    assert len(script.requests) == 75 and script.now < 60
     assert [item.pmid for item in result.records] == list(map(str, range(1, 3001)))
     assert not any(result.unavailable.values())
 
