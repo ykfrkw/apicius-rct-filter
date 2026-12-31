@@ -227,8 +227,8 @@ def lookup(
     """Check every identified record for notices, even when none of its fields is missing.
 
     Crossref takes most of the time, so it is asked only about records that PubMed
-    does not have or did not answer about, or that have no title or abstract after
-    PubMed has answered.
+    does not have or did not answer about, whose details differ from those in
+    PubMed, or that have no title or abstract after PubMed has answered.
     With `answers`, a lookup that was interrupted asks only what is still missing.
     `max_singles` limits the DOIs that need a request of their own.
     `patience` stops asking a service that only fails, and counts the rest as unavailable.
