@@ -79,7 +79,7 @@ def query(request):
 
 def test_doi_search_and_regroup_prefer_later_input_preserve_all_sources():
     script = Script(
-        search("7"), xml(article(title="Tr<i>ial</i>", abstract="My abstract")), work()
+        search("7"), xml(article(title="Tr<i>ial</i>", abstract="My abstract"))
     )
     result = script.run(
         b"title,abstract,doi,pmid\n,,10.1234/a,\nTRIAL!, My abstract ,,7"
@@ -91,18 +91,18 @@ def test_doi_search_and_regroup_prefer_later_input_preserve_all_sources():
     assert (record.title, record.abstract) == ("TRIAL!", " My abstract ")
     assert record.provenance == {"title": 3, "abstract": 3, "doi": 2, "pmid": 3}
     assert set(result.provenance[1].values()) == {"input"}
-    first, second, third = script.requests
+    first, second = script.requests
     assert query(first)["term"] == ['"10.1234/a"[doi]']
     assert query(second)["id"] == ["7"]
-    assert query(third) == {"filter": ["doi:10.1234/a"], "rows": ["1"]}
-    assert not result.notices[1].unchecked
+    assert result.notices[1].unchecked == ("crossref",)
+    assert not result.unavailable["crossref"]
     assert all(
         request.body is None and "TRIAL" not in request.path
         for request in script.requests
     )
 
 
-def test_pubmed_nested_text_multiple_sections_and_crossref_outage():
+def test_pubmed_nested_text_and_retraction_without_asking_crossref():
     script = Script(
         xml(
             article(
@@ -110,8 +110,7 @@ def test_pubmed_nested_text_multiple_sections_and_crossref_outage():
                 abstract="First <b>word</b></AbstractText><AbstractText>Second",
                 links='<CommentsCorrections RefType="RetractionIn"/>',
             )
-        ),
-        *[BeforeSend() for _ in range(4)],
+        )
     )
     result = script.run(b"7")
     (record,) = result.records
@@ -128,8 +127,43 @@ def test_pubmed_nested_text_multiple_sections_and_crossref_outage():
     }
     assert result.notices[1].status == "retracted"
     assert result.notices[1].unchecked == ("crossref",)
+    assert not result.unavailable["crossref"]
+    assert len(script.requests) == 1 and "efetch" in script.requests[0].path
+
+
+@pytest.mark.parametrize("is_known", [False, True])
+def test_crossref_is_asked_only_for_what_pubmed_lacks(is_known):
+    complete = b"title,abstract,pmid,doi\nTrial,Text,7,10.1234/a"
+    pubmed = xml(article()) if is_known else xml()
+    updates = []
+    script = Script(pubmed, work(**{"updated-by": [{"type": "retraction"}]}))
+    result = lookup(
+        deduplicate(parse(complete).rows),
+        script,
+        limiter=RateLimiter(lambda: script.now, script.advance),
+        progress=lambda *counts: updates.append(counts),
+    )
+    assert len(script.requests) == (1 if is_known else 2)
+    assert result.notices[1].status == ("none_found" if is_known else "retracted")
+    assert updates[-1] == (1, 1)
+
+
+@pytest.mark.parametrize(
+    "found", [article(title="Unrelated"), article(doi="10.1234/other")]
+)
+def test_an_article_that_does_not_match_does_not_replace_crossref(found):
+    script = Script(xml(found), work(**{"updated-by": [{"type": "retraction"}]}))
+    result = script.run(b"title,pmid,doi\nTrial,7,10.1234/a")
+    assert len(script.requests) == 2
+    assert result.records[0].hold_reason == "conflicting_details"
+    assert result.notices[1].status == "retracted"
+
+
+def test_crossref_outage_for_a_record_without_an_abstract():
+    script = Script(xml(article(abstract="")), *[BeforeSend() for _ in range(4)])
+    result = script.run(b"7")
     assert result.unavailable["crossref"] == frozenset({1})
-    assert len(script.requests) == 5 and "efetch" in script.requests[0].path
+    assert len(script.requests) == 5
 
 
 @pytest.mark.parametrize(
@@ -163,7 +197,7 @@ def test_no_unique_search_match_falls_back_to_crossref(replies):
     "pubmed, crossref",
     [
         (article(title="Different"), work()),
-        (article(), work(title=["Different"])),
+        (article(abstract=""), work(title=["Different"])),
         (article(doi="10.1234/b"), work()),
     ],
 )

@@ -16,6 +16,7 @@ from ..notices import Notice, assess
 from ..records import SourceRow, UniqueRecord
 from ..transport import HttpsTransport, Transport
 from .answers import Answers, Remembered
+from .patience import Patience
 from .sources import Match, RateLimiter, Sources
 
 _LIMITER = RateLimiter()
@@ -43,6 +44,19 @@ def _conflict(record: UniqueRecord, match: Match, effort: Effort) -> bool:
             and match.title
             and not titles_match(record.title, match.title, effort, resolving=True)
         )
+    )
+
+
+def _is_settled(record: UniqueRecord, pubmed: Match | None, effort: Effort) -> bool:
+    """PubMed also reports retractions, so Crossref is left for what PubMed lacks.
+
+    An article that does not match the record says nothing about it.
+    """
+    return bool(
+        pubmed
+        and not _conflict(record, pubmed, effort)
+        and (record.title or pubmed.title)
+        and (record.abstract or pubmed.abstract)
     )
 
 
@@ -208,15 +222,24 @@ def lookup(
     cancelled: Callable[[], bool] | Event | None = None,
     answers: Answers | None = None,
     max_singles: int | None = None,
+    patience: Patience | None = None,
 ) -> LookupResult:
-    """Refresh both notice sources even when all bibliographic fields are present.
+    """Check every identified record for notices, even when none of its fields is missing.
 
+    Crossref takes most of the time, so it is asked only about records that PubMed
+    does not have or did not answer about, whose details differ from those in
+    PubMed, or that have no title or abstract after PubMed has answered.
     With `answers`, a lookup that was interrupted asks only what is still missing.
     `max_singles` limits the DOIs that need a request of their own.
+    `patience` stops asking a service that only fails, and counts the rest as unavailable.
     """
     stop = cancelled.is_set if isinstance(cancelled, Event) else cancelled
     sources = Sources(
-        transport or HttpsTransport(), limiter, ncbi_key, stop or (lambda: False)
+        transport or HttpsTransport(),
+        limiter,
+        ncbi_key,
+        stop or (lambda: False),
+        patience,
     )
     if answers is not None:
         sources = Remembered(sources, answers)
@@ -238,10 +261,20 @@ def lookup(
     unavailable = {"pubmed": set(), "crossref": set()}
     articles = _pubmed(eligible, sources, unavailable["pubmed"], finished)
     owners = defaultdict(list)
+    settled = 0
+    # Apart from the one below, so that asking less never changes how records are matched.
+    settling = Effort()
     for item in eligible:
         match = articles.get(item.id)
-        if doi := item.doi or (match and match.doi):
+        doi = item.doi or (match and match.doi)
+        if not doi:
+            continue
+        if _is_settled(item, match, settling):
+            settled += 1
+        else:
             owners[doi].append(item.id)
+    if settled:
+        finished(settled)
 
     works = {}
     singles = [(doi,) for doi in owners if "," in doi]

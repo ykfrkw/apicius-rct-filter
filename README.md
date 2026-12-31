@@ -189,10 +189,16 @@ as ineligible by automation tools".
 
 ## What leaves your computer
 
-Lookup sends PMIDs and DOIs to PubMed and DOIs to Crossref before the cost
-prompt. Scoring sends the title and full abstract of each eligible record, or
-the title alone with `--score-titles`, to Jev with the fixed question and model
-identifier, using your key for authentication. Author fields, affiliations and notes are not sent separately.
+Lookup sends PMIDs and DOIs to PubMed before the cost prompt, and to Crossref
+the DOIs of records that PubMed lacks or could not answer about, whose details
+differ from those in PubMed, or that still have no title or abstract. For the
+other records, a retraction or correction that only Crossref knows of is therefore
+not noticed.
+
+Scoring sends the title and full abstract of each eligible record, or the title
+alone with `--score-titles`, with the fixed question and model identifier to
+Jev, using your key for authentication. Author fields, affiliations and notes
+are not sent separately.
 Check that you may share the text. Local files contain the original references
 and abstracts in plain text. Protect the output folder.
 
