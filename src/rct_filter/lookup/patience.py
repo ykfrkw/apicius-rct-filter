@@ -15,7 +15,7 @@ class Patience:
     One request is not shortened: a silent service costs at least its full timeout.
     """
 
-    # Seconds for one service. Both together stay close to two minutes.
+    # Seconds for one service. Its last request may run past this by its own timeout.
     limit: float = 60
     # Above this, both services and the waits between attempts, nothing is repeated.
     repeat_limit: float = 100

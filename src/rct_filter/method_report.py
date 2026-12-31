@@ -91,7 +91,8 @@ def method_report(
     if titles:
         methods.append(
             f"For reference, we also scored {counted(titles, 'record')} without an abstract by "
-            "title alone. We kept these on hold for screening whatever their scores."
+            f"title alone. We kept {'it' if titles == 1 else 'these'} on hold for "
+            f"screening whatever {'its score' if titles == 1 else 'their scores'}."
         )
     if reused:
         methods.append(f"We reused {counted(len(reused), 'previous score')}.")

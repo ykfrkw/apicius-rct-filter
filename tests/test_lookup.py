@@ -148,6 +148,17 @@ def test_crossref_is_asked_only_for_what_pubmed_lacks(is_known):
     assert updates[-1] == (1, 1)
 
 
+@pytest.mark.parametrize(
+    "found", [article(title="Unrelated"), article(doi="10.1234/other")]
+)
+def test_an_article_that_does_not_match_does_not_replace_crossref(found):
+    script = Script(xml(found), work(**{"updated-by": [{"type": "retraction"}]}))
+    result = script.run(b"title,pmid,doi\nTrial,7,10.1234/a")
+    assert len(script.requests) == 2
+    assert result.records[0].hold_reason == "conflicting_details"
+    assert result.notices[1].status == "retracted"
+
+
 def test_crossref_outage_for_a_record_without_an_abstract():
     script = Script(xml(article(abstract="")), *[BeforeSend() for _ in range(4)])
     result = script.run(b"7")

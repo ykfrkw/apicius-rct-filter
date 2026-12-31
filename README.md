@@ -190,9 +190,9 @@ as ineligible by automation tools".
 ## What leaves your computer
 
 Lookup sends PMIDs and DOIs to PubMed before the cost prompt, and to Crossref
-the DOIs of records that PubMed lacks, or that still have no title or abstract.
-A retraction that only Crossref knows of is therefore not noticed for a record
-that PubMed has.
+the DOIs of records that PubMed lacks or could not answer about, or that still
+have no title or abstract. For the other records, a retraction or correction that
+only Crossref knows of is therefore not noticed.
 
 Scoring sends the title and full abstract of each eligible record, or the title
 alone with `--score-titles`, with the fixed question and model identifier to
